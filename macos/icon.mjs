@@ -1,5 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { Resvg } from "@resvg/resvg-js"
+import { PNG } from "pngjs"
+import { lensMap, refract, specular } from "./glass.mjs"
+
 const read = (name) => readFileSync(new URL(name, import.meta.url))
 const svg = (body) =>
 	`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">${body}</svg>`
@@ -44,12 +47,73 @@ const sky = `<defs>
 </linearGradient>
 <g id="sky"><rect width="1024" height="1024" fill="url(#blue)"/><path d="${clouds(8)}" fill="#f8fbff"/></g>
 </defs><use xlink:href="#sky"/>`
-writeFileSync(
-	new URL("Sky.png", import.meta.url),
-	render(svg(sky), 1024).asPng(),
-)
-
-const cursor = read("Cursor.svg").toString()
+const source = render(svg(sky), 1024)
+writeFileSync(new URL("Sky.png", import.meta.url), source.asPng())
+const shape = read("Cursor.svg").toString()
+const map = lensMap(shape, 1024)
+const data = refract(source.pixels, map, 1024)
+specular(data, map)
+const lens = PNG.sync
+	.write({ width: 1024, height: 1024, data })
+	.toString("base64")
+const cursor = `
+<defs>
+  ${shape}
+  <clipPath id="lens"><use xlink:href="#pointer"/></clipPath>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <filter id="polish" x="-40%" y="-70%" width="180%" height="240%">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+  <linearGradient id="base" x1=".14" y1=".23" x2=".6" y2=".96">
+    <stop stop-color="#0276f9"/>
+    <stop offset=".52" stop-color="#0355d8"/>
+    <stop offset=".76" stop-color="#37ccff"/>
+    <stop offset=".88" stop-color="#0578ed"/>
+    <stop offset="1" stop-color="#87f6ff"/>
+  </linearGradient>
+  <radialGradient id="dome" cx=".27" cy=".16" r=".82">
+    <stop stop-color="white" stop-opacity=".43"/>
+    <stop offset=".6" stop-color="#e5fbff" stop-opacity=".04"/>
+    <stop offset=".83" stop-color="#0143cb" stop-opacity=".20"/>
+    <stop offset="1" stop-color="#16ceff" stop-opacity=".21"/>
+  </radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2=".65" y2="1">
+    <stop stop-color="white" stop-opacity=".61"/>
+    <stop offset=".42" stop-color="#dcfaff" stop-opacity=".28"/>
+    <stop offset=".78" stop-color="#84dfff" stop-opacity=".17"/>
+    <stop offset="1" stop-color="white" stop-opacity=".42"/>
+  </linearGradient>
+  <linearGradient id="rim" x1=".2" y1="0" x2=".7" y2=".97">
+    <stop stop-color="white"/>
+    <stop offset=".3" stop-color="#bdefff" stop-opacity=".72"/>
+    <stop offset=".54" stop-color="#5ce2ff" stop-opacity=".38"/>
+    <stop offset=".79" stop-color="white"/>
+    <stop offset="1" stop-color="#87ffff"/>
+  </linearGradient>
+</defs>
+<g transform="translate(0 -9)">
+<use xlink:href="#pointer" y="51" fill="#00105e" opacity=".55" filter="url(#shadow)"/>
+<use xlink:href="#pointer" y="27" fill="#001469" opacity=".52" filter="url(#glow)"/>
+<use xlink:href="#pointer" y="19" fill="url(#base)" stroke="#81dfff" stroke-width="3"/>
+<use xlink:href="#pointer" y="9" fill="url(#base)" filter="url(#glow)"/>
+<g clip-path="url(#lens)">
+  <image width="1024" height="1024" xlink:href="data:image/png;base64,${lens}"/>
+  <use xlink:href="#pointer" fill="url(#glass)"/>
+  <use xlink:href="#pointer" fill="url(#dome)"/>
+  <path d="M296 374 Q296 277 414 296 Q318 306 296 374" fill="white" opacity=".93" filter="url(#polish)"/>
+  <path d="M424 299 Q524 327 617 375 Q502 333 424 299" fill="white" opacity=".63" filter="url(#polish)"/>
+  <path d="M713 430 Q792 467 761 524 Q774 480 713 430" fill="white" opacity=".84" filter="url(#polish)"/>
+  <path d="M427 718 Q480 798 548 743 Q479 820 427 718" fill="#bcffff" filter="url(#glow)"/>
+  <use xlink:href="#pointer" fill="none" stroke="url(#rim)" stroke-width="23" filter="url(#glow)"/>
+  <use xlink:href="#pointer" y="-16" fill="none" stroke="#7affff" stroke-width="15" filter="url(#glow)" opacity=".76"/>
+</g>
+<use xlink:href="#pointer" fill="none" stroke="url(#rim)" stroke-width="5"/>
+</g>`
 
 // The macOS template has a centered 824-point surface on a 1024-point canvas.
 const icon = svg(`<defs><clipPath id="tile">

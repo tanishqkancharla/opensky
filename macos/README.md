@@ -42,6 +42,9 @@ it. Old Cua Driver grants apply only to the standalone app. In
 Run `npm run icon` to regenerate the two 1024 px assets. The renderer samples
 [cloud artwork](Clouds.png) on a 128 × 128 grid and applies an 8 × 8 Bayer
 matrix to produce [Sky.png](Sky.png), the cursor-free dithered background.
-[Cursor.svg](Cursor.svg) clips a displaced copy of that sky to the pointer,
-then layers the translucent fill, highlights and shadows. The macOS build
-converts [OpenSky.png](OpenSky.png) to a multi-resolution ICNS file.
+[Cursor.svg](Cursor.svg) defines the lens shape. [glass.mjs](glass.mjs)
+adapts the displacement technique in [Aave’s Building Glass for the Web](https://aave.com/design/building-glass-for-the-web)
+to a static image. The gradient of the smoothed silhouette bends the sky
+pixels per color channel and determines where the highlights fall. The
+[compositor](icon.mjs) adds a domed surface, a translucent lip and a soft
+shadow. The macOS build converts [OpenSky.png](OpenSky.png) to ICNS.
