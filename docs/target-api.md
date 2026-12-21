@@ -12,6 +12,10 @@ use it directly. OpenSky is useful when the next decision depends on what the
 agent just saw. A persistent session retains ordinary JavaScript bindings
 between decisions.
 
+When the harness already runs code, use [OpenSky MCP](mcp.md). One
+connection retains handles and observations across calls. The harness
+can filter structured controls and return just the relevant changes.
+
 ## First session
 
 Install upstream Cua Driver following its platform instructions. For a source

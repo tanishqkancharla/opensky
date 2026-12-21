@@ -2,7 +2,7 @@
 
 # OpenSky
 
-OpenSky gives an agent a persistent JavaScript session for computer use.
+OpenSky gives agents compact, stateful computer use through MCP, a JavaScript REPL or the SDK.
 Bind a window once, act on numbered controls and read only what changed.
 [Upstream Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
 handles input and capture.
@@ -10,7 +10,23 @@ handles input and capture.
 On macOS, [build OpenSky.app](macos/README.md) to manage permissions under
 the OpenSky name. The standalone driver is also supported.
 
-## Run from this checkout
+## MCP for code-mode clients
+
+Install Cua Driver or build the macOS app above. From this checkout, use
+Node.js 22.19+ and register OpenSky with Pi.
+
+```sh
+npm ci
+node dist/cli.js doctor
+pi mcp add opensky --exposure codemode -- node "$PWD/dist/cli.js" mcp
+pi --tools +codemode
+```
+
+The client runs code. OpenSky keeps window handles and returns compact
+changes over stdio. See the [MCP guide](docs/mcp.md) for other clients,
+a Pi script and the nine tools.
+
+## Run the REPL from this checkout
 
 Install Cua Driver using its platform instructions. Use Node.js 20+ for the
 SDK and Node.js 22.19+ for development. From the repository root, run

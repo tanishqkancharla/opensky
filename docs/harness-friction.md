@@ -6983,3 +6983,18 @@ upstream driver with `--embedded` and a dedicated socket. On macOS with
 Both grants were off. This verifies attribution before consent, leaving
 the system prompt appearance and post-grant desktop actions unverified.
 Explicit driver and socket overrides still select standalone operation.
+
+### UP-10 — Let the client orchestrate desktop calls
+
+A code-mode client using the REPL had to manage a second evaluator and
+parse outlines to filter controls. The stdio MCP server keeps bindings per
+connection and exposes structured controls on request. Clients must retain
+handles and explicitly observe after input. The upstream connection still
+uses `mcp --legacy-mcp` for the full driver tool set (369bc5d).
+
+**Fixture-confirmed.** Pi 1.10 discovered nine tools and its code mode
+returned a Calculator display diff after a scripted click. SDK tests cover
+stale controls, isolation, tab routing, images and session cleanup.
+**Live-confirmed.** A scripted MCP client completed the choice, form and
+route tasks in SkyBench on macOS with Cua Driver 0.82.1. This checks
+native behavior only. It measures neither model cost nor agent speed.

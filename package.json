@@ -13,6 +13,7 @@
     "dist",
     "skills",
     "docs/target-api.md",
+    "docs/mcp.md",
     "README.md"
   ],
   "engines": {
@@ -24,8 +25,8 @@
     "opensky": "node --import tsx src/cli.ts",
     "prepare": "tsc",
     "test:agent": "node --import tsx --test test/agent*.test.ts test/cli.test.ts test/driver-install.test.ts test/driver-assets.test.ts",
-    "format": "oxfmt --write src test/agent*.test.ts test/cli.test.ts",
-    "format:check": "oxfmt --check src test/agent*.test.ts test/cli.test.ts",
+    "format": "oxfmt --write src test/agent*.test.ts test/cli.test.ts test/mcp.test.ts",
+    "format:check": "oxfmt --check src test/agent*.test.ts test/cli.test.ts test/mcp.test.ts",
     "build:mac": "bash macos/build.sh",
     "icon": "node macos/icon.mjs"
   },
@@ -56,6 +57,8 @@
     "typescript": "^5.8.2"
   },
   "dependencies": {
-    "acorn": "^8.18.0"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "acorn": "^8.18.0",
+    "zod": "^4.6.7"
   }
 }

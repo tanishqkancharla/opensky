@@ -10,6 +10,7 @@ export interface AgentSelector {
 interface Row {
 	id: number
 	sourceIndex: number
+	value: string
 	key: string
 	role: string
 	name: string
@@ -58,7 +59,7 @@ function parseRow(item: Record<string, unknown>) {
 	])
 	const token =
 		typeof item.element_token === "string" ? item.element_token : undefined
-	return { role, name, key, token, summary }
+	return { role, name, key, token, summary, value }
 }
 
 // Only unique identities can inherit an index. Tokens always come from the latest read.
@@ -81,6 +82,15 @@ export class AgentObservation {
 		if (!Number.isSafeInteger(this.maxChars) || this.maxChars < 32) {
 			throw invalidParams("maxChars must be an integer of at least 32")
 		}
+	}
+
+	get elements() {
+		return Array.from(this.rows.values(), ({ id, role, name, value }) => ({
+			id,
+			role,
+			name,
+			...(value ? { value } : {}),
+		}))
 	}
 
 	invalidate(): void {

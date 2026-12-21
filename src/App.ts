@@ -25,6 +25,10 @@ export class App {
 		this.#observation = new AgentObservation({ maxChars })
 	}
 
+	get elements() {
+		return this.#actionable ? this.#observation.elements : []
+	}
+
 	get state() {
 		return this.#state
 	}

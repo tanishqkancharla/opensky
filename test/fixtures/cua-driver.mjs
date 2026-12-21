@@ -13,7 +13,10 @@ const windows = [
 function call(args) {
 	const matches = windows.filter((w) => !args.app || args.app === w.app_name)
 	if (tool === "list_windows") return { windows: matches }
-	if (tool === "end_session") return { session: args.session, active: false }
+	if (tool === "end_session") {
+ writeFileSync(display+".ended","closed")
+ return { session: args.session, active: false }
+ }
 	const win = matches.find(
 		(w) => w.pid === args.pid && w.window_id === args.window_id,
 	)

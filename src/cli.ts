@@ -14,7 +14,7 @@ import {
 	serverAlive,
 	type ReplEvalResponse,
 } from "./repl-server.js"
-import { createAgent } from "./Agent.js"
+import { createAgent, type AgentOptions } from "./Agent.js"
 import {
 	installSkill,
 	skillDestinations,
@@ -29,6 +29,7 @@ Usage:
   opensky eval <code>         Evaluate async JavaScript (top-level await)
   opensky -e <code>           Same as eval
   opensky run <file>          Run a .js file as an async script
+  opensky mcp                Serve desktop tools to an MCP client over stdio
   opensky serve              Start a persistent REPL server for multi-turn eval
   opensky stop               Stop the persistent REPL server
   opensky doctor             Check Cua Driver setup and start its daemon if needed
@@ -96,6 +97,11 @@ async function main(argv = process.argv.slice(2)): Promise<number> {
 			return runEval(args.join(" "), flags)
 		case "run":
 			return runFile(args[0], flags)
+		case "mcp": {
+			const { serveMcp } = await import("./mcp.js")
+			await serveMcp(agentOptions(flags, true), await readVersion())
+			return 0
+		}
 		case "serve":
 			return runServe(flags)
 		case "stop":
@@ -350,10 +356,8 @@ async function runSkill(args: string[], flags: Flags): Promise<number> {
 	return 1
 }
 
-function createContext(flags: Flags, persistent = false) {
-	let output: ((text: string) => void) | undefined
-	const cua = createAgent({
-		emit: (text) => output?.(text),
+function agentOptions(flags: Flags, persistent: boolean): AgentOptions {
+	return {
 		session: process.env.OPENSKY_SESSION,
 		transport:
 			flags.transport ??
@@ -367,6 +371,14 @@ function createContext(flags: Flags, persistent = false) {
 				process.env.CUA_DRIVER_SOCKET,
 			autoStart: process.env.OPENSKY_AUTOSTART !== "0",
 		},
+	}
+}
+
+function createContext(flags: Flags, persistent = false) {
+	let output: ((text: string) => void) | undefined
+	const cua = createAgent({
+		...agentOptions(flags, persistent),
+		emit: (text) => output?.(text),
 	})
 	return {
 		close: () => cua.close(),
