@@ -81,3 +81,34 @@ diagnostic block, the complete matrix and the matched selection rerun.
 from the checked-in summaries. For a fresh campaign, use a new directory and
 run all nine arms. Only use compare.py's block substitution when reproducing
 the specific recorded comparison.
+
+## Compare two builds
+
+For a new complete matrix, pass its summary to the table generator with
+`python3 evals/live/compare.py evals/live/refactor.json`. Keep the proxy
+traces alongside the agent events until grading finishes. The summary checks
+both for tool errors, including those that the host turns into plain text.
+
+To separate SDK time from model latency, build the earlier revision in a
+temporary directory. Run from the repository root after preparing SkyBench
+and starting the dedicated daemon as above. Use a fresh baseline directory.
+
+```sh
+mkdir .tmp/before-56c0549
+git archive 56c0549 src tsconfig.json | tar -xf - -C .tmp/before-56c0549
+node_modules/.bin/tsc -p .tmp/before-56c0549
+npm run build
+cd .tmp/live
+node ../../evals/live/paired.mjs ../before-56c0549/dist/index.js ../../dist/index.js > pairs.jsonl
+node ../../evals/live/paired.mjs ../before-56c0549/dist/index.js ../../dist/index.js route 10 after > repeat.jsonl
+CuaDriver.app/Contents/MacOS/cua-driver --socket /tmp/opensky-live-821.sock stop
+```
+
+The default runs four rounds of all tasks, alternating which SDK goes first.
+Optional trailing arguments select one task, round count and first build.
+The script imports both SDKs once and gives every run its own app and agent.
+It checks the window PID before input, verifies the receipt and submitted
+status, and compares every returned string in each pair. Only compare complete
+pairs from a successful run. `work_ms` includes agent creation, binding
+(`bind_ms`), actions and the final observation. `close_ms` measures shutdown
+separately. Launch, model inference and grading are excluded.

@@ -6961,3 +6961,14 @@ text. The summary originally counted zero errors. It now joins serial requests
 to proxy replies by ID, counts a failed call once across both layers and uses
 both the receipt and UI status for printed pass counts. The new matrix records
 one native form error. Historical summaries retain their original accounting.
+
+### UP-08 — Separate model latency from SDK timing
+
+**Live-confirmed.** OpenSky agent wall time dropped by 2.07 s per task while
+tool time dropped by only 0.09 s. The paired SkyBench runner now compares
+the same calls and exact text across two SDK builds, alternating order with
+fresh app processes. All 22 pairs passed. The balanced 12 pairs differed
+by +0.83 ms on average. Ten additional route pairs showed a possible
++7.1 ms increase, concentrated in the first bind. This check omits inference
+and cannot measure model token consumption. See the
+[report](live-gui-benchmark.md#paired-sdk-measurements).

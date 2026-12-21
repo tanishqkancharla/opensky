@@ -1,5 +1,66 @@
 # Live macOS computer-use comparison
 
+## After the runtime refactor
+
+The [new nine-trial matrix](../evals/live/refactor.json) used the same model,
+CLI, native plugin, upstream daemon version, task order and verifier as the
+original December 21 comparison below. The SDK was built from `56a5582`.
+All nine trials produced the correct receipt, showed the expected Submitted
+status and returned the right final answer. Each interface had one agent
+trial per task. The table shows means per task.
+
+| Interface | Passed | Total tokens | Cached input | Output | Model steps | Tool calls | Tool time | Wall time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenSky | 3/3 | 55,680 | 46,410 | 178 | 4.67 | 2.67 | 0.66 s | 10.28 s |
+| Cua Driver | 3/3 | 106,271 | 89,580 | 239 | 5.33 | 3.33 | 0.66 s | 15.34 s |
+| Codex Computer Use | 3/3 | 97,704 | 82,863 | 218 | 6.00 | 4.00 | 9.18 s | 20.33 s |
+
+OpenSky used **47.6% fewer total tokens than raw Cua Driver** and **43.0%
+fewer than Codex Computer Use**. The native form run recovered from one
+unsupported indexed typing call on macOS. Raw Cua Driver made an initial
+script call without returning the state on all three tasks.
+
+Compared with the original OpenSky runs, total tokens changed by just 13
+across all three tasks, from 167,054 to 167,041. Both runs took 14 model
+steps and eight tool calls, returning 946 characters. The cache was colder.
+Mean total tokens minus cached input rose from 1,674 to 9,270. Cache hits
+were uncontrolled, so total tokens and uncached usage tell different stories.
+
+Mean OpenSky wall time fell from 12.35 to 10.28 seconds (16.7%). Only 0.09
+seconds of that difference appeared inside tool calls. The rest includes
+model and host timing. A separate paired test helps isolate SDK performance.
+
+### Paired SDK measurements
+
+We ran identical actions on fresh AppKit windows using the SDK from
+`56c0549` and the refactored SDK, alternating which ran first. Each build
+used the same upstream 0.82.1 daemon and started a separate MCP connection
+per trial. All [12 pairs](../evals/live/paired-results.jsonl) produced
+byte-for-byte identical observations and verified receipts. The table
+measures mean time from agent creation through the last read, excluding
+model inference, fixture launch, grading and shutdown.
+
+| Task | Pairs | Before | After | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Choice | 4 | 375.75 ms | 376.50 ms | +0.75 ms |
+| Form | 4 | 762.75 ms | 752.25 ms | −10.50 ms |
+| Route | 4 | 603.75 ms | 616.00 ms | +12.25 ms |
+| All tasks | 12 | 580.75 ms | 581.58 ms | +0.83 ms |
+
+Route showed the largest increase. We ran [10 more pairs](../evals/live/route-repeat.jsonl),
+starting with the newer build and alternating order. All 20 runs verified
+and every pair returned identical text. Route averaged 605.4 ms before and
+612.5 ms after (+7.1 ms). Binding accounted for 6.5 ms of that gap. The
+paired differences ranged from −18 to +57 ms with a median of +5.5 ms.
+The first pair alone accounted for 57 of the 71 extra milliseconds across
+the repeat. These results leave a small possible bind slowdown unresolved.
+They do not establish a runtime speedup or identify a code change to revert.
+
+[Reproduction instructions](../evals/live/README.md#compare-two-builds)
+cover the paired measurements and regenerating the full agent table.
+
+## Original agent comparison
+
 OpenSky used **42.6% fewer total tokens than raw Cua Driver** and **39.1%
 fewer than Codex Computer Use** across three matched tasks on December 21,
 2026. All nine trials passed. OpenSky and raw Cua Driver used the same number
@@ -10,7 +71,7 @@ It gives a concrete design signal about context size. Differences in end-to-end
 speed, particularly the 1.59 seconds between OpenSky and raw Cua Driver, need
 more repetitions before drawing conclusions about typical performance.
 
-## Results
+### Results
 
 The first table gives arithmetic means per task. Tokens include cached input,
 all agent instructions and tool descriptions seen by the model. Cached input
@@ -35,7 +96,7 @@ execution order within each block.
 | route | OpenSky | 59,815 | 5 | 3 | 0.82 s | 13.17 s | Yes |
 | route | Cua Driver | 126,239 | 6 | 4 | 0.80 s | 14.71 s | Yes |
 
-## What explains the difference
+### What explains the difference
 
 - **Context grew more slowly with OpenSky.** The first model step used about
   11,600 tokens for every interface. On the selection task, the fourth step
@@ -67,7 +128,7 @@ execution order within each block.
   not controlled. These numbers are neither a price estimate nor a cold-start
   comparison.
 
-## Protocol
+### Protocol
 
 SkyBench is a real AppKit window with a separate receipt written by each
 submission handler. The tasks were to choose Mango, enter Cedar into Project
@@ -94,7 +155,7 @@ before launching the Codex process and ends after shutdown. The shared driver
 startup, fixture launch and grading are excluded. Tool time sums durations
 reported by Codex. The native client retained its own review behavior.
 
-## Run history and evidence
+### Run history and evidence
 
 1. The initial noninteractive CLI pilot could not handle approval requests.
    App-server calibration then succeeded on all three selection attempts.

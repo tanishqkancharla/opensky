@@ -169,6 +169,7 @@ original characters. Character counts are a repeatable proxy for context.
    multimodal hosts, and additional input methods as upstream permits.
    Test each public workflow before implementing it.
 
-The [first live macOS comparison](live-gui-benchmark.md) covers three
-text-based GUI tasks on upstream 0.82.1. Repeated timing trials, broader
-application coverage, browser tasks and other platforms remain open.
+The [live macOS comparison](live-gui-benchmark.md) covers three text-based
+GUI tasks on upstream 0.82.1 and repeated paired SDK measurements across
+the refactor. Broader application coverage, browser tasks and other platforms
+remain open.
