@@ -2,7 +2,7 @@ import { createInterface } from "node:readline";
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createCuaReplToolRuntime } from "../cua-repl-tool.js";
-import { OpenSkyDriverClient } from "../../src/driver.js";
+import { CuaDriverClient } from "../../src/driver.js";
 import { detectTarget } from "../../src/platform.js";
 import { DesktopProgramPolicy } from "./desktop-program.js";
 import { configuredAdmission, limitResponse } from "./admission.js";
@@ -22,7 +22,7 @@ await verifyDriverRuntime({ binaryPath, socket, artifacts: homeDir,
 // actual driver's result before the public facade reduces it. Buffer in memory
 // so recording adds no filesystem wait between consecutive input calls.
 const inputResults: unknown[] = [];
-class InputReceiptDriver extends OpenSkyDriverClient {
+class InputReceiptDriver extends CuaDriverClient {
   override async call(tool: string, args: Record<string, unknown> = {}) {
     if (tool !== "type_text" && tool !== "press_key" && tool !== "hotkey") return super.call(tool, args);
     const startedAt = new Date().toISOString();
@@ -39,7 +39,7 @@ class InputReceiptDriver extends OpenSkyDriverClient {
   }
 }
 const recordInputResults = process.env.OPENSKY_RECORD_INPUT_RESULTS === "1";
-const Driver = recordInputResults ? InputReceiptDriver : OpenSkyDriverClient;
+const Driver = recordInputResults ? InputReceiptDriver : CuaDriverClient;
 const driver = new Driver({ binaryPath, socket, autoInstall: false, autoStart: false });
 const runtime = createCuaReplToolRuntime(driver, detectTarget(), { homeDir });
 const policy = process.env.PARITY_DESKTOP_SCOPE && new DesktopProgramPolicy(JSON.parse(process.env.PARITY_DESKTOP_SCOPE));

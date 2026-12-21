@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { contextBindings, isContextToken, renderContextDirections, renderContextProjection, validateContextBlock, validateQueryContexts, type ContextBlock } from "../src/browser-context.js";
-import { renderBrowserObservation } from "../src/opensky.js";
-import type { SnapshotElement } from "../src/types.js";
+import { contextBindings, isContextToken, renderContextDirections, renderContextProjection, validateContextBlock, validateQueryContexts, type ContextBlock } from "../evals/legacy/browser-context.js";
+import { renderBrowserObservation } from "../evals/legacy/opensky.js";
+import type { SnapshotElement } from "../evals/legacy/types.js";
 
 // Pure malformed/valid protocol fixtures; not real-driver acceptance.
 const element = (n: number, frame = "main"): SnapshotElement => ({ element_index: 100 + n, browser_ref: `p7:${n}`, browserFrame: frame, role: "region", label: "Same label", readOnly: true, actions: [] });

@@ -4,10 +4,10 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { createOpenSky } from "../src/opensky.js";
-import { SessionStore } from "../src/session-store.js";
-import { BrowserSessionLeaseStore } from "../src/browser-session-leases.js";
-import type { DriverClient, DriverResult } from "../src/types.js";
+import { createOpenSky } from "../evals/legacy/opensky.js";
+import { SessionStore } from "../evals/legacy/session-store.js";
+import { BrowserSessionLeaseStore } from "../evals/legacy/browser-session-leases.js";
+import type { DriverClient, DriverResult } from "../evals/legacy/types.js";
 
 // Contract-only adversarial boundary; no desktop helper is invoked.
 class SharedDriver implements DriverClient {

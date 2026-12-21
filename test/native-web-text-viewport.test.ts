@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {makeHarness} from "./harness.ts";
-import type {SnapshotElement} from "../src/types.js";
+import type {SnapshotElement} from "../evals/legacy/types.js";
 const tree='- [0] AXWindow "Dictionary"\n  - [1] AXWebArea (definition)\n    - [2] AXStaticText = "Visible definition"\n    - [3] AXStaticText = "Offscreen definition"\n  - [4] AXTextField "Search" [settable]';
 const frame=(y:number,h=20)=>({x:20,y,w:100,h});
 const elements:SnapshotElement[]=[{element_index:0,role:"AXWindow",frame:{x:0,y:0,w:400,h:300}},{element_index:1,role:"AXWebArea",frame:{x:10,y:50,w:350,h:2000}},{element_index:2,role:"AXStaticText",value:"Visible definition",frame:frame(60),selected:false,actions:["AXShowMenu","AXScrollToVisible"]},{element_index:3,role:"AXStaticText",value:"Offscreen definition",frame:frame(900),selected:false,actions:["AXShowMenu","AXScrollToVisible"]},{element_index:4,role:"AXTextField",label:"Search",settable:true,frame:frame(10)}];
@@ -14,7 +14,7 @@ test('native default omits only offscreen web text; all scope recovers fresh com
  }finally{await opensky.close();}
 });
 
-import {projectNativeWebText} from "../src/opensky.js";
+import {projectNativeWebText} from "../evals/legacy/opensky.js";
 test('exact window clip handles document-sized bounds and preserves menu controls outside document ancestry',()=>{
  const p=projectNativeWebText(tree,elements);assert.equal(p.hiddenIndices.size,1);assert(p.hiddenIndices.has(3));assert(!p.tree.includes('Offscreen definition'));assert(p.tree.includes('Visible definition'));assert(p.tree.includes('[4] AXTextField'));assert.match(p.tree,/collectionScope:"all"/);assert.strictEqual(p.elements[0],elements[0]);
 });

@@ -1,4 +1,4 @@
-import type { DriverClient, DriverResult } from "../src/types.js";
+import type { DriverClient, DriverResult } from "./legacy/types.js";
 import { OpenSkyError } from "../src/errors.js";
 
 export const DRIVER_TAPE_VERSION = 1 as const;

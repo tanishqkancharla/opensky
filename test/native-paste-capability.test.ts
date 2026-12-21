@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "../evals/legacy/opensky.js";
 import { makeHarness } from "./harness.ts";
 it("registry absence is actionable without native paste, typing or clipboard fallback", async () => {
   const { driver, dir, statePath } = await makeHarness();
@@ -45,7 +45,7 @@ it("registered X11 paste requires exact target-value and leave-clipboard evidenc
       const capability=(await sdk.get_capabilities()).nativePaste;
       assert.equal(capability.availability,"supported");assert.equal(capability.clipboard,"payload-left");
       assert.deepEqual(capability.formats,["text"]);
-      const {createCua}=await import("../src/cua.js");
+      const {createCua}=await import("../evals/legacy/cua.js");
       const app=await createCua(sdk,{emit:()=>undefined}).getApp("TextEdit");
       const original=sdk.driver.call.bind(sdk.driver);const calls:Array<{tool:string,args:Record<string,unknown>}>=[];
       sdk.driver.call=async(tool,args={})=>{calls.push({tool,args});if(tool==="native_paste")return {structured:outcome,text:"receipt",content:[]};return original(tool,args);};

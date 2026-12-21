@@ -24,4 +24,4 @@ The old status disappeared and a new one confirmed the submission. The live macO
 - [Save and verify](03-save.md) — Follow a selector to a driver token and the result back to the model.
 - [Trace the connection](04-connection.md) — Find the transport, session owner and browser path in the code.
 
-Source snapshot **8756dfb** on `feat/upstream-agent-runtime`. The examples use the native window API in [[src/agent.ts#createAgent]]. The benchmark results live in [[docs/live-gui-benchmark.md]].
+The live trace comes from **8756dfb**. The code links follow the current branch. The examples use the native window API in [[src/Agent.ts#createAgent]]. The benchmark results live in [[docs/live-gui-benchmark.md]].

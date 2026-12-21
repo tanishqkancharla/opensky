@@ -4,7 +4,7 @@ import {spawn,execFileSync} from "node:child_process";
 import {readFile,writeFile,mkdir,realpath,stat} from "node:fs/promises";
 import {join} from "node:path";
 import {setTimeout as sleep} from "node:timers/promises";
-import {createOpenSky,createCua} from "../../dist/index.js";
+import {createOpenSky,createCua} from "../../evals/legacy/index.mjs";
 const out=process.env.HALO_ARTIFACTS,binary=join(process.cwd(),"driver/libs/cua-driver/rust/target/release/cua-driver"),socket=join(process.env.XDG_RUNTIME_DIR,"rebind.sock");
 const evidence={sdk:process.env.GITHUB_SHA,driver:process.env.HALO_DRIVER_REF,node:process.version,phases:[],children:[],calls:[],modelCalls:0};
 let sdk;

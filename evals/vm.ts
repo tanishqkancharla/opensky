@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import type { OpenSkyTarget } from "../src/types.js";
+import type { OpenSkyTarget } from "./legacy/types.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const proxyScript = join(here, "scripts", "fleet_proxy.py");

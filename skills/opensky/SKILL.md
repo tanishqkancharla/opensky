@@ -49,4 +49,3 @@ switch windows to bypass a refusal or exceed the user's authorization.
 Stop only servers you started with `opensky stop`.
 
 See [CLI setup and output](references/cli.md) for setup and troubleshooting.
-The [legacy SDK](references/legacy-api.md) is separate from this compact API.

@@ -1,4 +1,4 @@
-import type { CuaDriverOptions } from "./driver.js";
+import type { CuaDriverOptions } from "../../src/driver.js";
 
 export type OpenSkyTarget = "mac" | "win" | "linux";
 
@@ -283,21 +283,8 @@ export interface DriverCall {
   args: Record<string, unknown>;
 }
 
-export interface DriverResult {
-  structured: unknown;
-  text: string;
-  raw: unknown;
-}
-
-export interface DriverClient {
-  /** Wrappers must preserve this metadata; it is correlation, not authority. */
-  readonly sessionOwnership?: { kind: "cli-explicit" } | { kind: "mcp-proxy"; instanceId: string };
-  call(tool: string, args?: Record<string, unknown>): Promise<DriverResult>;
-  /** Read the installed registry without input or daemon startup. */
-  listTools?(): Promise<string[]>;
-  status(): Promise<{ running: boolean; text: string }>;
-  ensureDaemon(): Promise<void>;
-}
+export type {DriverClient,DriverResult} from "../../src/driver.js"
+import type {DriverClient} from "../../src/driver.js"
 
 export interface ResolvedApp {
   /** Canonical opaque identity. App names and bundle ids are only aliases to this record. */

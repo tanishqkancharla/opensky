@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 const runFile=promisify(execFile);
 import {setTimeout as sleep} from 'node:timers/promises';
-import {CuaDriverClient,createOpenSky,createCua} from '../../dist/index.js';
+import {CuaDriverClient,createOpenSky,createCua} from '../../evals/legacy/index.mjs';
 const out=process.env.HALO_ARTIFACTS,pid=Number(process.env.HALO_GTK4_PID),windowId=Number(process.env.HALO_GTK4_WINDOW);
 const evidence={sdk:process.env.GITHUB_SHA,driver:process.env.HALO_DRIVER_REF,pid,windowId,accepted:false,calls:[],results:[],explicitForegroundAuthorized:true};
 const state=async()=>JSON.parse(await readFile(join(out,'state.json'),'utf8'));

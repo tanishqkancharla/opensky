@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { createCua, createOpenSky } from "../../../src/index.js";
+import { createCua, createOpenSky } from "../../legacy/index.js";
 import { assertDisposableLinuxDesktop, withOwnedLinuxApp } from "../linux-app.js";
 import { runCodex } from "../codex.js";
 import { prepareLinuxBenchmarkApp } from "../linux-benchmark-app.js";

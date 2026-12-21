@@ -7,8 +7,8 @@ import { describe, it } from "node:test";
 import { CuaDriverClient } from "../src/driver.js";
 import { OpenSkyError } from "../src/errors.js";
 
-import { createOpenSky, type OpenSky } from "../src/opensky.js";
-import type { DriverCall, DriverClient, DriverResult, PersistedSession } from "../src/types.js";
+import { createOpenSky, type OpenSky } from "../evals/legacy/opensky.js";
+import type { DriverCall, DriverClient, DriverResult, PersistedSession } from "../evals/legacy/types.js";
 
 /**
  * Pure contract fixtures for the library lifecycle boundary. These tests do

@@ -1,5 +1,5 @@
 import { parseDriverOutput } from "../src/driver.js";
-import type { DriverClient, DriverResult } from "../src/types.js";
+import type { DriverClient, DriverResult } from "./legacy/types.js";
 import type { EvalVm } from "./vm.js";
 
 export class FleetMcpDriver implements DriverClient {

@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { createOpenSky } from "../src/opensky.js";
-import type { AppState, OpenSkyTarget } from "../src/types.js";
+import { createOpenSky } from "./legacy/opensky.js";
+import type { AppState, OpenSkyTarget } from "./legacy/types.js";
 import {
   ReplayDriverClient,
   type DriverTape,

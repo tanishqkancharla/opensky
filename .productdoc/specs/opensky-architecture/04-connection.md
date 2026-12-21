@@ -4,24 +4,21 @@ The benchmark ran the agent inside a persistent JavaScript tool. A developer can
 
 ```mermaid [Runtime ownership]
 flowchart TD
-    A["SDK · createAgent"] -->|creates| O["OpenSky session"]
-    C["CLI · serve"] -->|creates| O
-    C -->|injects driver| G["Agent API"]
-    A --> G
-    G --> W["Native window"]
-    G --> B["Existing browser tab"]
-    W --> D["Session driver"]
+    C["CLI · serve"] --> A["createAgent"]
+    A --> G["Agent"]
+    G --> W["App · exact window"]
+    G --> B["Tab · existing browser tab"]
+    W --> D["Shared session"]
     B --> D
-    O -->|owns| D
     D --> M["Persistent MCP client"]
     D --> P["CLI subprocess per call"]
-    %% ref node:A [[src/agent.ts#createAgent]]
-    %% ref node:O [[src/opensky.ts#L134-L156]]
+    D --> I["Caller-supplied driver"]
+    %% ref node:A [[src/Agent.ts#createAgent]]
     %% ref node:C [[src/cli.ts#createContext]]
-    %% ref node:G [[src/agent.ts#L119-L135]]
-    %% ref node:W [[src/agent.ts#bindWindow]]
-    %% ref node:B [[src/agent-tab.ts#bindTab]]
-    %% ref node:D [[src/opensky.ts#L149-L181]]
+    %% ref node:G [[src/Agent.ts#Agent]]
+    %% ref node:W [[src/App.ts#App]]
+    %% ref node:B [[src/Tab.ts#Tab]]
+    %% ref node:D [[src/Session.ts#Session]]
     %% ref node:M [[src/mcp-driver.ts#StdioMcpDriverClient]]
     %% ref node:P [[src/driver.ts#CuaDriverClient.call]]
 ```
@@ -37,8 +34,8 @@ MCP is the Model Context Protocol. Its client reuses a process across calls. Oth
 
 ## Browser boundary
 
-`getTab({targetId, tabId})` requires a tab already bound in the same driver session. Browser actions use page references such as `p4:2`, which expire after input. The native diff engine only handles windows. [[src/agent-tab.ts#bindTab]]
+`getTab({targetId, tabId})` requires a tab already bound in the same driver session. Browser actions use page references such as `p4:2`, which expire after input. The native diff engine only handles windows. [[src/Tab.ts#Tab]]
 
-The CLI also exposes the older facade as `legacyCua`. The Cedar interaction uses `createAgent` and the shared driver client. [[src/cli.ts#L292-L315]]
+The CLI creates one agent for the lifetime of the REPL. Each cell routes the initial outline to its own output. [[src/cli.ts#createContext]]
 
 [Back to the overview](README.md)

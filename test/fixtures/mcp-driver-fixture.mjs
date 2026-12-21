@@ -116,7 +116,7 @@ function handle(request) {
     send({
       jsonrpc: "2.0",
       id: request.id,
-      result: { tools: ["echo", "image", "start_session", ...(mode === "token-only" ? ["get_window_state"] : [])].map(name => ({ name, inputSchema: { type: "object" } })) },
+      result: { tools: [...(mode === "agent-session" ? ["list_windows", "end_session"] : []), "echo", "image", "start_session", ...(mode === "token-only" ? ["get_window_state"] : [])].map(name => ({ name, inputSchema: { type: "object" } })) },
     });
     return;
   }
@@ -164,6 +164,13 @@ function handle(request) {
   }
   if (mode === "stderr") process.stderr.write("s".repeat(32_000));
 
+  if (mode === "agent-session") {
+    const expected = toolCalls <= 2 ? "list_windows" : "end_session";
+    if (name !== expected || args.session !== "test-owner" || toolCalls > 3) process.exit(65);
+    const receipt = name === "end_session" ? { session: args.session, active: false } : { windows: [] };
+    send({ jsonrpc: "2.0", id: request.id, result: toolResult(receipt) });
+    return;
+  }
   const reply = () => {
     if (mode === "ended-once" && name === "echo" && !endedOnce) {
       endedOnce = true;

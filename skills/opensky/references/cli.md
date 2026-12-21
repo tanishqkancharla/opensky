@@ -55,8 +55,8 @@ server. Eval waits for the submitted cell’s result; interrupting or losing the
 connection does not cancel an already dispatched action. Observe before retrying
 an action with an unknown result.
 
-Preloaded globals: `cua`, legacy `opensky` and `legacyCua`, `state`, `sleep(ms)`, `readFile`,
-`pathToFileURL`, and low-level `driver`. Use `cua` for ordinary GUI work.
+Use `cua` for GUI work. The REPL also provides `state`, `sleep(ms)`,
+`readFile` and `pathToFileURL`.
 
 ## Output
 
@@ -66,18 +66,8 @@ Binding with `cua.getApp` prints an initial outline. End later cells with
 are included only in `logs`. Values that JSON cannot represent, such as BigInt
 and cyclic objects, use an inspected string in both local and persistent eval.
 
-`getScreenshot()` returns image bytes, not a rendered shell image. To obtain a
-file URL for a host image viewer, the legacy observation supports:
-
-```js
-var shot = await opensky.get_app_state({app: "App Name", scope: "app", includeScreenshot: true});
-shot.screenshot // {url: "file:///…", width, height, …}, or null
-```
-
-Display that actual file through the host's image facility. Its indices belong
-to that legacy observation; observe through your bound `app` before continuing
-facade actions. A preloaded `cua_repl` host emits screenshots itself; use its
-provided output helpers only if explicit output is needed.
+`await app.getScreenshot()` returns image bytes. Pass the bytes to a host
+image viewer when available. Read `await app.getAXState()` again before clicking.
 
 ## Configuration
 

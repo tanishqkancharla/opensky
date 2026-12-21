@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { CuaDriverClient } from "../src/driver.js";
 import { detectTarget } from "../src/platform.js";
-import type { DriverClient } from "../src/types.js";
+import type { DriverClient } from "./legacy/types.js";
 import { createCuaReplToolRuntime } from "./cua-repl-tool.js";
 import { RecordingDriverClient } from "./driver-tape.js";
 

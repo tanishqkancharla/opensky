@@ -1,5 +1,5 @@
 /** Public CLI/MCP session admission controls, independent of capture/Chrome. */
-import {createOpenSky,CuaDriverClient} from '../../dist/index.js';
+import {createOpenSky,CuaDriverClient} from '../../evals/legacy/index.mjs';
 import {readFile,writeFile,mkdtemp} from 'node:fs/promises';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { recordDriverCalls } from "../e2e/fixtures/app-timing.js";
-import type { DriverClient, DriverResult } from "../src/types.js";
+import type { DriverClient, DriverResult } from "../evals/legacy/types.js";
 
 test("passive driver trace preserves exact calls/results and excludes image/AX payloads", async () => {
   const artifacts = await mkdtemp(join(tmpdir(), "opensky-call-trace-"));

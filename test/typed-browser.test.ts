@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { createOpenSky } from "../src/opensky.js";
-import type { DriverCall, DriverClient, DriverResult } from "../src/types.js";
+import { createOpenSky } from "../evals/legacy/opensky.js";
+import type { DriverCall, DriverClient, DriverResult } from "../evals/legacy/types.js";
 
 const SESSION = "opensky-typed-browser-test";
 const PID = 7_421;
@@ -2114,7 +2114,7 @@ function assertOrderedSubsequence(actual: string[], expected: string[]): void {
 describe("explicit typed-browser foreground input", () => {
   it("facade forwards foreground click and scroll without replacing trusted input", async () => {
     const { opensky, driver } = await harness();
-    const { createCua } = await import("../src/cua.js"); const cua = createCua(opensky);
+    const { createCua } = await import("../evals/legacy/cua.js"); const cua = createCua(opensky);
     const tab = await cua.createBrowserTab("chrome", URL); await tab.getScreenshot({ emit: false });
     await tab.click([20, 40], { deliveryMode: "foreground" });
     const click = driver.calls.findLast(call => call.tool === "browser_click")!.args;

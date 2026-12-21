@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-import { OpenSkyError } from "./errors.js";
+import { OpenSkyError } from "../../src/errors.js";
 import { opensky as defaultOpenSky, normalizeMouseButton } from "./opensky.js";
 import type {
   App as LegacyAppInfo,

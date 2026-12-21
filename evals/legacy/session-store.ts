@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { mkdirPrivate, writeFilePrivateAtomic } from "./secure-fs.js";
+import { mkdirPrivate, writeFilePrivateAtomic } from "../../src/secure-fs.js";
 import type { ResolvedApp, SnapshotElement, TargetHandle } from "./types.js";
 
 export interface PersistedSession {

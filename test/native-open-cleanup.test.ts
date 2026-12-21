@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { finishNativeOpen } from "../e2e/fixtures/native-open-outcome.js";
 import { lifecycleFacade } from "../e2e/fixtures/native-open-facade.js";
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "../evals/legacy/opensky.js";
 
 test("native open cleanup failure rejects even after the action completed", () => {
   const cleanupFailure = new Error("exact process exit was not verified");

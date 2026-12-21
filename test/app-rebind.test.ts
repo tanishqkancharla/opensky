@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
-import {createCua} from "../src/cua.js";
-import {createOpenSky} from "../src/opensky.js";
+import {createCua} from "../evals/legacy/cua.js";
+import {createOpenSky} from "../evals/legacy/opensky.js";
 import {makeHarness} from "./harness.js";
 
 for(const target of ["mac","linux"] as const) test(`${target}: fresh canonical binding after restart preserves retained process identity`,async()=>{

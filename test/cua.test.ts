@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { after, describe, it } from "node:test";
 
-import { createCua, CuaTargetClosedError, CuaUnsupportedError } from "../src/cua.js";
-import type { AppState, BrowserTabInventoryEntry, OpenSky } from "../src/types.js";
+import { createCua, CuaTargetClosedError, CuaUnsupportedError } from "../evals/legacy/cua.js";
+import type { AppState, BrowserTabInventoryEntry, OpenSky } from "../evals/legacy/types.js";
 
 class FakeOpenSky {
   calls: Array<{ method: string; args: unknown }> = [];

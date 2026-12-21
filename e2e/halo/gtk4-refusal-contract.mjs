@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {CuaDriverClient,createOpenSky,createCua} from '../../dist/index.js';
+import {CuaDriverClient,createOpenSky,createCua} from '../../evals/legacy/index.mjs';
 
 // A fresh fixture owns this negative contract. Never try coordinates or typing
 // after the ref request: refusal is not permission to replay an action.

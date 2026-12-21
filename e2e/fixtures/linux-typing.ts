@@ -5,8 +5,8 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promi
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { createOpenSky, createCua } from "../../src/index.js";
-import type { App } from "../../src/cua.js";
+import { createOpenSky, createCua } from "../../evals/legacy/index.js";
+import type { App } from "../../evals/legacy/cua.js";
 import { withNativeLinuxRepl, type NativeLinuxReplConfig } from "../../evals/parity/native-linux-repl.js";
 import { recordAppTiming, recordDriverCalls } from "./app-timing.js";
 import { assertDisposableLinuxDesktop, withOwnedLinuxApp } from "../../evals/parity/linux-app.js";

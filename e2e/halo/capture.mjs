@@ -4,7 +4,7 @@ import {writeFile, readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {spawn, execFileSync} from "node:child_process";
 import {setTimeout as sleep} from "node:timers/promises";
-import {CuaDriverClient,createOpenSky,createCua} from "../../dist/index.js";
+import {CuaDriverClient,createOpenSky,createCua} from "../../evals/legacy/index.mjs";
 const out=process.env.HALO_ARTIFACTS;
 const pid=Number(process.env.HALO_EDITOR_PID), windowId=Number(process.env.HALO_EDITOR_WINDOW);
 const driver=new CuaDriverClient({binaryPath:process.env.OPENSKY_DRIVER_PATH,socket:process.env.HALO_DRIVER_SOCKET,session:"halo-capture",autoStart:false,timeoutMs:30000});

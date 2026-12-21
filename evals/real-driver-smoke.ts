@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { CuaDriverClient } from "../src/driver.js";
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "./legacy/opensky.js";
 
 const url = process.argv[2] ?? "https://www.amazon.com";
 const includeScreenshot = process.env.OPENSKY_SCREENSHOT === "1";

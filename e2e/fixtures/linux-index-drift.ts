@@ -5,8 +5,8 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promi
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { createCua, createOpenSky } from "../../src/index.js";
-import type { App } from "../../src/cua.js";
+import { createCua, createOpenSky } from "../../evals/legacy/index.js";
+import type { App } from "../../evals/legacy/cua.js";
 import { assertDisposableLinuxDesktop, withOwnedLinuxApp } from "../../evals/parity/linux-app.js";
 const exec = promisify(execFile);
 type Fixture = { app: App; controls: {

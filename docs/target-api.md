@@ -82,7 +82,7 @@ try {
 
 | Operation | Contract |
 | --- | --- |
-| `createAgent({ maxChars?, emit?, transport?, driverOptions? })` | Default text budget of 6,000 JavaScript string units per outline, minimum 32. Optional text callback receives the binding observation. |
+| `createAgent({ maxChars?, emit?, transport?, session?, driverOptions? })` | Default text budget of 6,000 JavaScript string units per outline, minimum 32. Optional text callback receives the binding observation. |
 | `createAgent({ driver, maxChars?, emit? })` | Reuse a caller-owned driver implementing `call`. The caller owns transport cleanup. |
 | `cua.listWindows()` | Return windowId, pid, app and title. No screenshots. |
 | `cua.getApp(name \| {windowId})` | Require a single existing window. Pin its process and window IDs. Never launch or select an arbitrary match. |
@@ -136,15 +136,18 @@ creation or tab closure occurs. References expire after every action.
 The CLI and SDK reuse the session lifecycle and transport in OpenSky.
 Persistent macOS sessions and the macOS SDK use stdio MCP by default.
 One-shot CLI commands and other platforms default to CLI. Explicit MCP on
-Windows or Linux requires a daemon socket. The older facade is available
-as `legacyCua` in the REPL or `createCua(sdk)` in code. Some legacy
-operations still require capabilities absent upstream.
+Windows or Linux requires a daemon socket. The agent owns the session it creates.
+Use a unique session name or let OpenSky generate one.
+Passing `{driver}` borrows a client. Closing the agent drains in-flight calls
+and leaves that client open for its owner.
 
 | Layer | Responsibility |
 | --- | --- |
-| [Agent](../src/agent.ts) | Bind once, route exact input and reuse session state. |
-| [Native observations](../src/agent-observation.ts) | Render compact rows, retain unique IDs, refresh driver tokens and bound output. |
-| [Tabs](../src/agent-tab.ts) | Validate semantic snapshots and scope browser refs. |
+| [Agent](../src/Agent.ts) | Find windows and bind an app or tab. |
+| [Session](../src/Session.ts) | Choose the upstream client, drain pending calls and close owned resources. |
+| [App](../src/App.ts) | Route input to one window and require fresh references after input. |
+| [Native observations](../src/Observation.ts) | Render compact rows, retain unique IDs, refresh driver tokens and bound output. |
+| [Tabs](../src/Tab.ts) | Validate semantic snapshots and scope browser refs. |
 | [REPL](../src/async-repl.ts) | Retain variables and capture per-cell output. |
 | [Driver](../src/driver.ts) and [MCP](../src/mcp-driver.ts) | Discover upstream schemas, dispatch and handle transport failures. |
 

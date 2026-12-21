@@ -1,4 +1,4 @@
-import { OpenSkyError } from "./errors.js";
+import { OpenSkyError } from "../../src/errors.js";
 import type { SnapshotElement } from "./types.js";
 
 export interface ContextCursor {

@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { createCua, createOpenSky } from "../../src/index.js";
+import { createCua, createOpenSky } from "../../evals/legacy/index.js";
 import { assertDisposableLinuxDesktop, withOwnedLinuxApp } from "../../evals/parity/linux-app.js";
 
 type Status = { target: number; nearby: number };

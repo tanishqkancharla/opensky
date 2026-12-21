@@ -13,11 +13,11 @@ await app.getAXState()
 ```services [From click to diff]
 service Repl "JavaScript session" [[src/async-repl.ts#AsyncRepl.evaluate]]
   state app = SkyBench
-service Window "Bound app" [[src/agent.ts#bindWindow]]
+service Window "Bound app" [[src/App.ts#App]]
   state actionable = true
-service View "Saved view" [[src/agent-observation.ts#AgentObservation.update]]
+service View "Saved view" [[src/Observation.ts#AgentObservation.update]]
   state field = empty
-service Driver "Driver session" [[src/mcp-driver.ts#L196-L211]]
+service Driver "Driver session" [[src/mcp-driver.ts#StdioMcpDriverClient.call]]
 service Form "SkyBench" [[evals/live/SkyBench.swift]]
   state project = empty
 start "Enter the project name"
@@ -54,6 +54,6 @@ step "Return one changed row"
 ~ 1 textfield Project = Cedar
 ```
 
-OpenSky computes this diff locally. Reading `app.state` returns the last rendered text without contacting the driver. Only `getAXState()` refreshes the controls. [[src/agent.ts#L70-L97]]
+OpenSky computes this diff locally. Reading `app.state` returns the last rendered text without contacting the driver. Only `getAXState()` refreshes the controls. [[src/App.ts#App.getAXState]]
 
 [Next · Save and verify](03-save.md)

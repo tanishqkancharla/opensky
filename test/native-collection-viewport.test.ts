@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {projectNativeCollectionRows} from "../src/native-collection-viewport.js";
-import type {SnapshotElement} from "../src/types.js";
+import {projectNativeCollectionRows} from "../evals/legacy/native-collection-viewport.js";
+import type {SnapshotElement} from "../evals/legacy/types.js";
 const tree = '- AXWindow "Notes"\n  - AXTable (My Notes as List)\n    - [1] AXRow [selected]\n      - [2] AXCell\n        - AXStaticText = "Visible note"\n    - [3] AXRow\n      - [4] AXCell\n        - AXStaticText = "Offscreen note"\n    - [5] AXRow\n      - [6] AXCell\n        - AXStaticText = "Selected offscreen note"\n    - [7] AXScrollBar\n  - [8] AXTextArea = "Complete editor body"';
 const elements:SnapshotElement[] = Array.from({length:8},(_,i)=>({element_index:i+1,role:[1,3,5].includes(i+1)?"AXRow":"AXCell",element_token:`token-${i+1}`}));
 const scope={source:"AXVisibleRows",web_content:false,role:"AXTable",depth:1,row_element_indices:[1,3,5],visible_row_element_indices:[1],selected_row_element_indices:[5]};

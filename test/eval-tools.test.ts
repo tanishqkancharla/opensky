@@ -6,7 +6,7 @@ import { describe, it } from "node:test";
 
 import { createOpenSkyToolRuntime, dispatchBatchActions, OPENSKY_TOOL_NAMES, validateBatchActions } from "../evals/tools.js";
 import { CuaDriverClient } from "../src/driver.js";
-import type { DriverClient, DriverResult } from "../src/types.js";
+import type { DriverClient, DriverResult } from "../evals/legacy/types.js";
 
 describe("OpenSky tool runtime lifecycle", () => {
   it("gives agent hosts an explicit cleanup hook", async () => {

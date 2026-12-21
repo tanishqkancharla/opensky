@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createOpenSky, OpenSky } from "./opensky.js";
 import { createCua, CuaFacade } from "./cua.js";
-import { OpenSkyError } from "./errors.js";
+import { OpenSkyError } from "../../src/errors.js";
 import type { OpenSkyOptions } from "./types.js";
 
 export type DesktopActionState = "queued" | "active" | "completed" | "failed" | "cancelled" | "unknown";

@@ -1,7 +1,7 @@
 import { appendFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { App } from "../../src/cua.js";
-import type { DriverClient } from "../../src/types.js";
+import type { App } from "../../evals/legacy/cua.js";
+import type { DriverClient } from "../../evals/legacy/types.js";
 
 /** Observe public calls without substituting or changing their app behavior. */
 export function recordAppTiming(app: App, artifacts: string): App {

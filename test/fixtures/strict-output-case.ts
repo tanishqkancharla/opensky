@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { AsyncRepl } from "../../src/async-repl.js";
-import { installNodeReplOutput, type ReplOutput } from "../../src/node-repl.js";
+import { installNodeReplOutput, type ReplOutput } from "../../evals/legacy/node-repl.js";
 import { runStrictFixture } from "../strict-process.js";
 
 const cases: Record<string, () => Promise<void>> = {

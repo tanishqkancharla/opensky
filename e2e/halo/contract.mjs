@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
-import { DesktopActionQueue, CuaDriverClient, createOpenSky, createCua } from "../../dist/index.js";
+import { DesktopActionQueue, CuaDriverClient, createOpenSky, createCua } from "../../evals/legacy/index.mjs";
 const out = process.env.HALO_ARTIFACTS;
 const evidence = { sdk: process.env.GITHUB_SHA, driver: process.env.HALO_DRIVER_REF, node: process.version, wholeNode22Suite: process.env.HALO_NODE22_WHOLE_OUTCOME, results: [] };
 const state = async () => JSON.parse(await readFile(join(out, "editor-state.json"), "utf8"));

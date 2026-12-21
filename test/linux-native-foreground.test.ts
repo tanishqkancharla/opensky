@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
-import {createOpenSky} from "../src/opensky.js";
-import {createCua} from "../src/cua.js";
+import {createOpenSky} from "../evals/legacy/opensky.js";
+import {createCua} from "../evals/legacy/cua.js";
 import {OpenSkyError} from "../src/errors.js";
 import {makeHarness} from "./harness.ts";
 

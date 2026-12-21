@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { expect } from "vitest";
 import { test as selectionTest } from "./linux-selection.js";
-import type { App } from "../../src/cua.js";
+import type { App } from "../../evals/legacy/cua.js";
 
 const exec = promisify(execFile);
 const helper = fileURLToPath(new URL("./linux-x11-clipboard.py", import.meta.url));

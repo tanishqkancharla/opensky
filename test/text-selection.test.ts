@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseTextSelection } from '../src/opensky.js';
+import { parseTextSelection } from '../evals/legacy/opensky.js';
 import { makeHarness } from './harness.ts';
 
 const selection = (text = '😀', length = text.length) => ({pid: 12, window_id: 34, role: 'AXTextArea', range: {start_utf16: 7, length_utf16: length}, text, text_truncated: false});

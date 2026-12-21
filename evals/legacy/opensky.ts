@@ -5,18 +5,18 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { asArray, asRecord, CuaDriverClient } from "./driver.js";
-import { AsyncLifecycle } from "./async-lifecycle.js";
-import { StdioMcpDriverClient, type TransportCloseReceipt } from "./mcp-driver.js";
+import { asArray, asRecord, CuaDriverClient } from "../../src/driver.js";
+import { AsyncLifecycle } from "../../src/async-lifecycle.js";
+import { StdioMcpDriverClient, type TransportCloseReceipt } from "../../src/mcp-driver.js";
 import { BrowserSessionLeaseStore, legacyBrowserSessionOwnerPid } from "./browser-session-leases.js";
 import { contextBindings, contextFailure, CONTEXT_OUTLINE_BYTES, isContextToken, renderContextDirections, renderContextProjection,
   validateContextBlock, validateQueryContexts, type ContextBlock } from "./browser-context.js";
-import { invalidParams, OpenSkyError } from "./errors.js";
+import { invalidParams, OpenSkyError } from "../../src/errors.js";
 import { displayUrlAttribute } from "./display-url.js";
 import { inferScreenshotScale, readImageMeta } from "./image-meta.js";
-import { parseXdotoolKey, toHotkeyKeys, toMacDriverKey } from "./keys.js";
-import { detectTarget, homeDir } from "./platform.js";
-import { mkdirPrivate, writeFilePrivate } from "./secure-fs.js";
+import { parseXdotoolKey, toHotkeyKeys, toMacDriverKey } from "../../src/keys.js";
+import { detectTarget, homeDir } from "../../src/platform.js";
+import { mkdirPrivate, writeFilePrivate } from "../../src/secure-fs.js";
 import { SessionStore, sessionFile, type StoredSnapshot } from "./session-store.js";
 import type {
   App,

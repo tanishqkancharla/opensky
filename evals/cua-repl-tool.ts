@@ -4,10 +4,10 @@ import { defineTool } from "@earendil-works/pi-coding-agent";
 import { AsyncLifecycle } from "./async-lifecycle.js";
 import { AsyncToolCell } from "./async-tool-cell.js";
 import { AsyncRepl, AsyncReplError } from "../src/async-repl.js";
-import { installNodeReplOutput, imageOutput, type ReplOutput } from "../src/node-repl.js";
-import { createCua, type App, type Browser, type Tab } from "../src/cua.js";
-import { createOpenSky } from "../src/opensky.js";
-import type { DriverClient, OpenSkyOptions, OpenSkyTarget } from "../src/types.js";
+import { installNodeReplOutput, imageOutput, type ReplOutput } from "./legacy/node-repl.js";
+import { createCua, type App, type Browser, type Tab } from "./legacy/cua.js";
+import { createOpenSky } from "./legacy/opensky.js";
+import type { DriverClient, OpenSkyOptions, OpenSkyTarget } from "./legacy/types.js";
 
 type Content = ReplOutput;
 

@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import type { AsyncRepl } from "./async-repl.js";
+import type { AsyncRepl } from "../../src/async-repl.js";
 
 export type ReplOutput =
   | { type: "text"; text: string }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { displayUrlAttribute } from "../src/display-url.js";
+import { displayUrlAttribute } from "../evals/legacy/display-url.js";
 
 test("short destination metadata stays exact, including query and fragment", () => {
   for (const url of ["https://example.org/", "https://example.org/search?q=a%20b#results", "https://example.org/資料"]) {

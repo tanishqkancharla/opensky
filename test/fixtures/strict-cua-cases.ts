@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { createCuaReplToolRuntime, CUA_REPL_TOOL_NAMES } from "../../evals/cua-repl-tool.js";
-import type { DriverClient, DriverResult } from "../../src/types.js";
+import type { DriverClient, DriverResult } from "../../evals/legacy/types.js";
 
 import { runStrictFixture } from "../strict-process.js";
 

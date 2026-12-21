@@ -6932,3 +6932,12 @@ screen. The receipt proved that the input had succeeded while observation
 could not confirm it. SkyBench now retains that control. Affected runs and
 reruns are separated in the [benchmark](live-gui-benchmark.md). Raw events
 remain local because they contain host metadata.
+
+### UP-05 — Token-only Calculator clicks in the CLI fixture
+
+**Contract-confirmed.** The old fixture accepted a token-only click without
+updating Calculator. The fixture now resolves tokens from the current snapshot
+and changes a separate display row. The CLI test checks the returned diff.
+Historical SDK tests import their private runtime from `evals/legacy`.
+The live benchmark still imports the packaged agent. The existing live results
+predate this refactor.

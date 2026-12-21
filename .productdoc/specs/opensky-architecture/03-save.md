@@ -1,6 +1,6 @@
 # Save and verify
 
-The agent can still refer to **Save** even though the last diff showed only **Project**. OpenSky kept the full set of displayed controls behind the diff. [[src/agent-observation.ts#AgentObservation.resolve]]
+The agent can still refer to **Save** even though the last diff showed only **Project**. OpenSky kept the full set of displayed controls behind the diff. [[src/Observation.ts#AgentObservation.resolve]]
 
 ```js [Cell 3]
 await app.click({
@@ -18,13 +18,13 @@ flowchart TD
     C -->|Yes| D["Send window IDs and element token"]
     D --> R["Read the updated window"]
     R --> V["Check Submitted Cedar"]
-    %% ref node:A [[src/agent.ts#L102-L107]]
-    %% ref node:B [[src/agent.ts#L47-L54]]
-    %% ref node:S [[test/agent.test.ts#L67-L75]]
-    %% ref node:C [[src/agent-observation.ts#AgentObservation.resolve]]
+    %% ref node:A [[src/App.ts#App.click]]
+    %% ref node:B [[src/App.ts#App.click]]
+    %% ref node:S [[test/agent.test.ts#L103-L114]]
+    %% ref node:C [[src/Observation.ts#AgentObservation.resolve]]
     %% ref node:E [[test/agent-observation.test.ts]]
-    %% ref node:D [[src/agent.ts#L102-L107]]
-    %% ref node:R [[src/agent.ts#L70-L86]]
+    %% ref node:D [[src/App.ts#App.click]]
+    %% ref node:R [[src/App.ts#App.getAXState]]
     %% ref node:V [[evals/live/summary.py]]
 ```
 

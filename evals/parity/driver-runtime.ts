@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join } from "node:path";
 import { assertDisposableLinuxDesktop } from "./linux-app.js";
-import { OpenSkyDriverClient } from "../../src/driver.js";
+import { CuaDriverClient } from "../../src/driver.js";
 
 /** A verifier child receives exact owned-driver identity, never a fabricated
  * CI environment. App launch and task admission remain parent-only gates. */
@@ -25,7 +25,7 @@ export function verifyParentLinuxDriverIdentity(parent: unknown, actual: Record<
 /** Query the daemon that will actually receive actions, not the CLI's default
  * permission-status route. Never start a daemon or request a TCC grant here. */
 export async function verifyDriverRuntime(options: { binaryPath: string; socket?: string; artifacts: string; requirePermissions?: boolean; ownedLinuxPid?: number; parentLinuxIdentity?: unknown }) {
-  const driver = new OpenSkyDriverClient({
+  const driver = new CuaDriverClient({
     binaryPath: options.binaryPath, socket: options.socket,
     autoStart: false, autoInstall: false,
   });

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { CuaDriverClient } from "../src/driver.js";
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "./legacy/opensky.js";
 import { RecordingDriverClient } from "./driver-tape.js";
 
 const session = process.env.OPENSKY_SESSION ?? `opensky-browser-boundaries-${process.pid}`;

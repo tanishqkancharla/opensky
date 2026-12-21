@@ -26,8 +26,8 @@ import {
   sanitizeTreeText,
   nameAnonymousContainers,
   stabilizeElementIndices,
-} from "../src/opensky.js";
-import type { SnapshotElement } from "../src/types.js";
+} from "../evals/legacy/opensky.js";
+import type { SnapshotElement } from "../evals/legacy/types.js";
 import { OpenSkyError } from "../src/errors.js";
 import { makeHarness } from "./harness.ts";
 

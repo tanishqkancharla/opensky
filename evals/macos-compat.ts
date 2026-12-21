@@ -8,7 +8,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "./legacy/opensky.js";
 import { FleetMcpDriver } from "./mcp-driver.js";
 import { claimEvalVm, type EvalVm } from "./vm.js";
 

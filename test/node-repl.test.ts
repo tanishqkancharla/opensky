@@ -1,7 +1,7 @@
 import { runStrictCase } from "./strict-process.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createNodeReplOutput, type ReplOutput } from "../src/node-repl.js";
+import { createNodeReplOutput, type ReplOutput } from "../evals/legacy/node-repl.js";
 
 describe("Computer-compatible explicit output", () => {
   it("preserves byte views, detects image format, and keeps explicit repeated images", async () => {

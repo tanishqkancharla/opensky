@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { createOpenSky } from "../src/opensky.js";
+import { createOpenSky } from "../evals/legacy/opensky.js";
 import { makeHarness } from "./harness.ts";
 
 test("native captures send absolute paths when SDK storage paths are relative", async () => {

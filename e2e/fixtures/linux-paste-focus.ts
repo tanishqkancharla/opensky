@@ -1,6 +1,6 @@
 import { expect } from "vitest";
-import { createCua } from "../../src/index.js";
-import type { App } from "../../src/cua.js";
+import { createCua } from "../../evals/legacy/index.js";
+import type { App } from "../../evals/legacy/cua.js";
 import { test as windowTest } from "./linux-selection-guards.js";
 
 // The existing owned-window fixture leaves the target document in front.

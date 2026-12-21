@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { compactBrowserOutline, renderBrowserObservation, renderBrowserState } from "../src/opensky.js";
-import type { SnapshotElement } from "../src/types.js";
+import { compactBrowserOutline, renderBrowserObservation, renderBrowserState } from "../evals/legacy/opensky.js";
+import type { SnapshotElement } from "../evals/legacy/types.js";
 
 const complete = { snapshot: { complete: true }, page: { title: "Example", url: "https://example.com" } };
 

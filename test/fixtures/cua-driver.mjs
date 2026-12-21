@@ -322,8 +322,11 @@ function click(state, args, tool) {
   if (args.element_index !== undefined) {
     requireElement(snapshot, args);
   }
-  if (args.element_index === 13 && app.name === "Calculator") {
+  const index = args.element_index ?? snapshot.elements.find(item => args.element_token && item.element_token === args.element_token)?.element_index;
+  if (args.element_token && index === undefined) throw new Error("stale element_token");
+  if (index === 13 && app.name === "Calculator") {
     app.elements[1].value = "7";
+    app.elements.find(item => item.label === "Display").value = "7";
   }
   app.actions.push({ tool, args });
   return { effect: "confirmed", route: "accessibility" };
@@ -547,6 +550,7 @@ function defaultState() {
             frame: { x: 0, y: 0, w: 1440, h: 24 },
           },
           { element_index: 101, role: "AXMenuBarItem", label: "Calculator", value: "" },
+          { element_index: 102, role: "AXStaticText", label: "Display", value: "0" },
         ],
         actions: [],
       },

@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFile, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import { mkdirPrivate, writeFilePrivate, writeFilePrivateAtomic } from "./secure-fs.js";
+import { mkdirPrivate, writeFilePrivate, writeFilePrivateAtomic } from "../../src/secure-fs.js";
 
 const LEASE_VERSION = 2;
 const LEASE_FILE = "lease.json";

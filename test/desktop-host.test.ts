@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { DesktopActionQueue, createOpenSkyHost } from "../src/desktop-host.js";
+import { DesktopActionQueue, createOpenSkyHost } from "../evals/legacy/desktop-host.js";
 import { OpenSkyError } from "../src/errors.js";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";

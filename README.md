@@ -57,13 +57,14 @@ try {
 
 The [target API and onboarding guide](docs/target-api.md) covers window
 selection, compact diffs, browser sessions, driver transport and measurement.
-The CLI's `cua` binding now uses this API. Existing SDK imports remain
-available. In the CLI use `legacyCua` for the original facade. Some older
-methods require driver operations that upstream does not provide.
+Use `createAgent()` in the SDK and `cua` in CLI cells. This branch removes
+`createOpenSky`, `createCua`, the `./opensky` export and the old REPL globals.
+The [historical fixtures](evals/legacy/) stay outside the published package.
 
 ## Development
 
 ```sh
+npm run format:check
 npm run test:agent
 npm run build
 npm test

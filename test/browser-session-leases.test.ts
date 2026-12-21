@@ -4,7 +4,7 @@ import { mkdtemp, readdir, readFile, writeFile, rename, rm, mkdir } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { BrowserSessionLeaseStore } from "../src/browser-session-leases.js";
+import { BrowserSessionLeaseStore } from "../evals/legacy/browser-session-leases.js";
 
 const deadPid = 2_147_483_646;
 const now = () => new Date("2026-09-05T00:00:00Z");

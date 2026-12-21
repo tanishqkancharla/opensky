@@ -12,19 +12,19 @@ flowchart TD
     R --> A["createAgent · cua"]
     A --> W["Bound app · exact window"]
     W --> V["AgentObservation · rows and tokens"]
-    W --> D["OpenSky driver client · session"]
+    W --> D["Session · upstream client"]
     D --> U["Upstream Cua Driver"]
     %% ref node:T [[evals/live/server.mjs]]
     %% ref node:R [[src/async-repl.ts#AsyncRepl.evaluate]]
-    %% ref node:A [[src/agent.ts#createAgent]]
-    %% ref node:W [[src/agent.ts#bindWindow]]
-    %% ref node:V [[src/agent-observation.ts#AgentObservation]]
-    %% ref node:D [[src/opensky.ts#L139-L156]]
-    %% ref node:U [[src/mcp-driver.ts#L196-L226]]
+    %% ref node:A [[src/Agent.ts#createAgent]]
+    %% ref node:W [[src/App.ts#App]]
+    %% ref node:V [[src/Observation.ts#AgentObservation]]
+    %% ref node:D [[src/Session.ts#Session.call]]
+    %% ref node:U [[src/mcp-driver.ts#StdioMcpDriverClient.call]]
 ```
 
-1. `list_windows` finds exactly one matching window. If several match, the agent must use `cua.listWindows()` and bind an explicit `{windowId}`. [[src/agent.ts#windows]]
-2. `get_window_state` requests structured accessibility elements with screenshots off. OpenSky emits the first outline automatically in the REPL. [[src/agent.ts#L134-L150]]
+1. `list_windows` finds exactly one matching window. If several match, the agent must use `cua.listWindows()` and bind an explicit `{windowId}`. [[src/Agent.ts#Agent.listWindows]]
+2. `get_window_state` requests structured accessibility elements with screenshots off. OpenSky emits the first outline automatically in the REPL. [[src/Agent.ts#Agent.getApp]]
 
 ```text [First four rows]
 0 window SkyBench

@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { CuaDriverClient } from '../src/driver.js';
-import { createOpenSky } from '../src/opensky.js';
+import { createOpenSky } from './legacy/opensky.js';
 import { execFileSync } from 'node:child_process';
 
 // An actual owned Chrome tab, AX observation and screenshot: no model and no mock.

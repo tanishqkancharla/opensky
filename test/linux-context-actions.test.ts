@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compactLinuxContextActions, diffTrees } from "../src/opensky.js";
-import type { SnapshotElement } from "../src/types.js";
+import { compactLinuxContextActions, diffTrees } from "../evals/legacy/opensky.js";
+import type { SnapshotElement } from "../evals/legacy/types.js";
 
 const elements = [
   { element_index: 0, actions: ["showContextMenu"] },

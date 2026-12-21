@@ -11,7 +11,7 @@ import {
   type DriverTape,
 } from "../evals/driver-tape.js";
 import { replayScenario, expectedProjectionForCurrentReplay } from "../evals/replay.js";
-import type { DriverClient, DriverResult } from "../src/types.js";
+import type { DriverClient, DriverResult } from "../evals/legacy/types.js";
 import { OpenSkyError } from "../src/errors.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
