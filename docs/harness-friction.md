@@ -6941,3 +6941,13 @@ and changes a separate display row. The CLI test checks the returned diff.
 Historical SDK tests import their private runtime from `evals/legacy`.
 The live benchmark still imports the packaged agent. The existing live results
 predate this refactor.
+
+### UP-06 — Retire the fork test runtime
+
+**Contract-confirmed.** Even after the package stopped shipping the old SDK,
+the persistent REPL test constructed it. The test now uses the public agent
+and a small token-only CLI fixture. The active suite covers the upstream
+runtime and SkyBench scope rules. Fork-specific evaluation tools, their
+dependencies and CI jobs are retired. This removes their historical platform
+coverage. For the old SDK, suites and CI definitions, use commit 56a5582.
+The replacement Node jobs use fixtures and cannot establish live GUI support.

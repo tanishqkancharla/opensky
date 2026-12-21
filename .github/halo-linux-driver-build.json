@@ -1,9 +1,0 @@
-{
-  "source": "9e9219a0ca84ea195b9cf3be35b42a6379699448",
-  "run": 38920063943,
-  "artifact": "halo-ubuntu22-host-contract",
-  "binarySHA256": "014795e8f428f8da3ac767f6ce5030f8fa2d3ecac39cf5ae2eca05830045b1b1",
-  "unitLogSHA256": "d7ab157f5edd1a357796e0dec08837d36fe347474c527e2ff94ae3daf6db3ab2",
-  "platform": "Ubuntu22 x86_64",
-  "qualification": "Fresh driver build/669 Linux units and the complete bounded-grant TigerVNC shared-bus sandboxed Chrome host contract passed. Ubuntu22 host evidence; Bookworm container browser remains unverified."
-}

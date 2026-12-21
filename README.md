@@ -59,7 +59,7 @@ The [target API and onboarding guide](docs/target-api.md) covers window
 selection, compact diffs, browser sessions, driver transport and measurement.
 Use `createAgent()` in the SDK and `cua` in CLI cells. This branch removes
 `createOpenSky`, `createCua`, the `./opensky` export and the old REPL globals.
-The [historical fixtures](evals/legacy/) stay outside the published package.
+For the retired SDK and fork-specific test suites, see [the last snapshot](https://github.com/tanishqkancharla/opensky/tree/56a5582).
 
 ## Development
 
@@ -70,6 +70,5 @@ npm run build
 npm test
 ```
 
-The tests use fixtures and replay data. The [live macOS benchmark](docs/live-gui-benchmark.md) compares OpenSky, raw Cua Driver and Codex Computer Use on the same tasks. See the [friction register](docs/harness-friction.md)
-for known gaps. Older platform reports, release manifests and evaluation
-workflows refer to the historical fork and do not validate this branch.
+The tests use local fixtures. The [live macOS benchmark](docs/live-gui-benchmark.md) compares OpenSky, raw Cua Driver and Codex Computer Use on the same tasks. See the [friction register](docs/harness-friction.md)
+for known gaps. Older platform reports describe the retired fork.
