@@ -29,6 +29,7 @@ export class AsyncReplError extends Error {
 
 export interface AsyncReplOptions {
   context?: Record<string, unknown>;
+  bindings?: (emit: (text:string) => void) => Record<string, unknown>;
   timeoutMs?: number;
   /** Wall-clock limit while awaiting host actions. null allows long action batches;
    * synchronous JavaScript and microtask bursts still use timeoutMs. */
@@ -61,7 +62,7 @@ export class AsyncRepl {
     if (this.strictSandbox && options.allowNodeApis !== false) {
       throw new Error("strictSandbox requires allowNodeApis: false");
     }
-    if (this.strictSandbox && Object.keys(options.context ?? {}).length > 0) {
+    if (this.strictSandbox && (options.bindings || Object.keys(options.context ?? {}).length > 0)) {
       throw new Error("strictSandbox context must be installed through a context-native membrane");
     }
     if (this.strictSandbox) assertStrictVmSupport();
@@ -76,6 +77,7 @@ export class AsyncRepl {
       } : undefined,
     );
     if (this.strictSandbox) initializeStrictSandbox(this.sandbox);
+    if (options.bindings) Object.assign(this.sandbox, options.bindings(text => this.sandbox.console.log(text)));
   }
 
   get context(): vm.Context {
@@ -327,11 +329,12 @@ export function isRecoverableSyntaxError(error: unknown): boolean {
 
 export function startInteractiveRepl(options: {
   context: Record<string, unknown>;
+  bindings?: AsyncReplOptions["bindings"];
   prompt?: string;
   input?: NodeJS.ReadableStream;
   output?: NodeJS.WritableStream;
 }): repl.REPLServer {
-  const asyncRepl = new AsyncRepl({ context: options.context });
+  const asyncRepl = new AsyncRepl({ context: options.context, bindings: options.bindings });
   const server = repl.start({
     prompt: options.prompt ?? "opensky> ",
     input: options.input,
@@ -476,13 +479,16 @@ function assertStrictVmSupport(): void {
         microtaskMode: "afterEvaluate",
       });
       vm.runInContext("globalThis.drained = false; Promise.resolve().then(() => { globalThis.drained = true; });", probe, { timeout: 100 });
-      strictVmSupported = probe.drained === true;
+      // Some hosts drain the queue but stub the V8 hooks needed to scope
+      // capabilities to an evaluation. Reject them before accepting any cell.
+      strictVmSupported = probe.drained === true &&
+        new PromiseContext<boolean>().run(true, () => true);
     } catch {
       strictVmSupported = false;
     }
   }
   if (!strictVmSupported) {
-    throw new Error("strictSandbox requires a runtime with enforced VM microtask draining; run this evaluator with Node.js (npm run evals), not a runtime that ignores microtaskMode.");
+    throw new Error("strictSandbox requires a runtime with enforced VM microtask draining and V8 promise hooks. Run this evaluator with Node.js (npm run evals).");
   }
 }
 

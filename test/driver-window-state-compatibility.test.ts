@@ -16,6 +16,11 @@ describe("native observation response compatibility",()=>{
         const result=await driver.call("get_window_state",args);
         assert.deepEqual(result.structured?.args,{...args,...(marker?{full_output:true}:{})});
         assert.deepEqual(args,{pid:42,window_id:73,include_screenshot:false},"caller object stays intact");
+        if (marker) {
+          const image = { ...args, include_screenshot: true, screenshot_format: "jpeg" };
+          assert.deepEqual((await driver.call("get_window_state", image)).structured?.args,
+            { ...image, full_output: true }, "forward the upstream screenshot format when advertised");
+        }
         for(const explicit of [{full_output:false},{tree_format:"elements"},{since:"latest"}]){
           const call={...args,...explicit};
           assert.deepEqual((await driver.call("get_window_state",call)).structured?.args,call,"explicit caller output shape is preserved");
@@ -24,8 +29,8 @@ describe("native observation response compatibility",()=>{
       }finally{if(driver instanceof StdioMcpDriverClient) assert.equal((await driver.closeTransport()).verified,true);}
     }
   });
-  it("refuses an unknown advertised observation contract before daemon admission",async()=>{
-    const driver=new CuaDriverClient({binaryPath,autoStart:false,env:{...process.env,MCP_FIXTURE_WINDOW_STATE_VIEW:"compact-v99"}});
+  it("refuses a malformed upstream schema before daemon admission",async()=>{
+    const driver=new CuaDriverClient({binaryPath,autoStart:false,env:{...process.env,MCP_FIXTURE_WINDOW_STATE_VIEW:"malformed"}});
     await assert.rejects(driver.ensureHelper(),(error:unknown)=>{
       assert.equal((error as {code?:string}).code,"unsupported_driver_observation_contract");return true;
     });

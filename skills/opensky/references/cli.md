@@ -5,20 +5,21 @@ does not need a CLI, imports, or installation.
 
 ## Setup
 
+Install [upstream Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
+and build OpenSky from the checkout with Node.js 20 or later.
+
 ```sh
-npm install -g opensky-cua
+npm ci
+npm link
 opensky doctor
 opensky skill install -g
 ```
 
-`doctor` checks the selected OpenSky Driver and starts its daemon if needed.
-It does not download a missing driver. Build/install from the
-[tanishqkancharla/cua fork](https://github.com/tanishqkancharla/cua):
-`bash libs/cua-driver/scripts/install.sh` on macOS/Linux, or
-`libs/cua-driver/scripts/install.ps1` on Windows. Rust and platform build tools
-are required. Upstream Cua Driver is not a supported fallback.
-On macOS, Accessibility and Screen Recording belong to
-`/Applications/OpenSkyDriver.app` (OpenSky Driver).
+`doctor` checks the selected binary and starts the daemon if needed. It
+does not download software or request permissions. Use `opensky doctor --json`
+for details. On macOS check `cua-driver permissions status`. If grants are
+missing, run `cua-driver permissions grant` and follow the prompts for
+Accessibility and Screen Recording, then relaunch CuaDriver.app.
 
 ## Sessions
 
@@ -40,7 +41,7 @@ Default skill destinations are `.agents/skills`, `.cursor/skills`,
 # Keep running in a separate process for multi-turn work:
 opensky serve
 # Then, in subsequent calls:
-opensky eval 'var app = await cua.getApp("App Name"); await app.getAXState()'
+opensky eval 'var app = await cua.getApp("App Name")'
 opensky eval 'await app.getAXState()'
 ```
 
@@ -54,14 +55,13 @@ server. Eval waits for the submitted cell’s result; interrupting or losing the
 connection does not cancel an already dispatched action. Observe before retrying
 an action with an unknown result.
 
-Preloaded globals: `cua`, legacy `opensky`, `state`, `sleep(ms)`, `readFile`,
+Preloaded globals: `cua`, legacy `opensky` and `legacyCua`, `state`, `sleep(ms)`, `readFile`,
 `pathToFileURL`, and low-level `driver`. Use `cua` for ordinary GUI work.
 
 ## Output
 
-Unlike a preloaded observation tool, the CLI does not automatically attach
-images or print the initial state emitted internally by `getApp`. End the cell
-with `await app.getAXState()` to print its outline.
+Binding with `cua.getApp` prints an initial outline. End later cells with
+`await app.getAXState()` to print the updated state.
 `--json` returns a single `{ok, value?, logs, error?}` document. Console logs
 are included only in `logs`. Values that JSON cannot represent, such as BigInt
 and cyclic objects, use an inspected string in both local and persistent eval.
@@ -85,10 +85,10 @@ provided output helpers only if explicit output is needed.
   path argument is rejected. Use the
   same home for server and clients; separate homes give independent sessions.
 - `--no-serve`: use a fresh runtime even if a server exists.
-- `--driver <path>` / `OPENSKY_DRIVER_BINARY`: select an OpenSky Driver build.
+- `--driver <path>` / `OPENSKY_DRIVER_BINARY`: select an upstream Cua Driver binary.
 - `OPENSKY_DRIVER_APP_PATH`: select a macOS app bundle.
 - `--socket <path>` / `OPENSKY_DRIVER_SOCKET`: connect to a selected daemon.
-- `--transport cli|mcp`: internal driver transport; CLI is default, MCP experimental.
+- `--transport cli|mcp`: persistent macOS sessions default to MCP. Other sessions use CLI.
   An explicit transport refuses to reuse an existing REPL server.
 
 The server listens on localhost and authenticates with `repl.json` (mode 0600).

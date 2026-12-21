@@ -1,4 +1,6 @@
-# Runtime integration
+# Legacy SDK runtime integration
+
+For the current CLI binding and createAgent(), see the [target API](target-api.md).
 
 Read this when embedding OpenSky or configuring its driver transport. For agent
 interaction, start with the [skill](../skills/opensky/SKILL.md).
@@ -38,7 +40,7 @@ OpenSky never switches to a direct, in-process driver to make MCP work.
 Cross-platform, crash-recovery, and new-user GUI acceptance remain incomplete,
 so this is not a default change or parity claim.
 
-OpenSky enables the driver's bounded `existing-profile` grant when it starts its
+Legacy createOpenSky() enables the driver's bounded `existing-profile` grant when it starts its
 own daemon so `cua.listTabs()` can inventory running Chrome/Edge windows. An
 already-running daemon keeps the grants it was started with; restart it after an
 upgrade if discovery reports that existing-profile consent is unavailable.

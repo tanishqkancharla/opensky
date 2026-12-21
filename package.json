@@ -1,22 +1,20 @@
 {
   "name": "opensky-cua",
   "version": "0.2.47",
-  "description": "Open computer-use library with legacy and native-style CUA APIs, backed by OpenSky Driver",
+  "description": "Compact, stateful computer use for agents, powered by upstream Cua Driver",
   "type": "module",
   "bin": {
     "opensky": "./dist/cli.js"
   },
   "exports": {
     ".": "./dist/index.js",
-    "./opensky": "./dist/opensky.js",
-    "./driver-assets.json": "./driver-assets.json"
+    "./opensky": "./dist/opensky.js"
   },
   "files": [
     "dist",
     "skills",
-    "driver-source.json",
-    "README.md",
-    "driver-assets.json"
+    "docs/target-api.md",
+    "README.md"
   ],
   "engines": {
     "node": ">=20",
@@ -28,7 +26,8 @@
     "evals": "node --import tsx evals/cli.ts",
     "eval:replay": "node --import tsx evals/replay.ts",
     "opensky": "node --import tsx src/cli.ts",
-    "prepare": "tsc"
+    "prepare": "tsc",
+    "test:agent": "node --import tsx --test test/agent*.test.ts test/cli.test.ts test/driver-install.test.ts test/driver-assets.test.ts"
   },
   "keywords": [
     "computer-use",

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 
 if (process.argv.slice(2).join(" ") === "--version") {
-  process.stdout.write("opensky-driver fixture\n");
+  process.stdout.write("cua-driver 0.82.1\n");
   process.exit(0);
 }
 
-if (process.argv.slice(2).join(" ") === "--opensky-driver-identity") {
-  process.stdout.write(JSON.stringify({product: "opensky-driver", protocolVersion: 1}) + "\n");
+if (process.argv[2] === "describe") {
+  const properties = process.argv[3] === "click" ? { element_index: {} } : { tree_format: {} };
+  console.log("input_schema:\n" + JSON.stringify({ properties }));
   process.exit(0);
 }
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -84,7 +85,9 @@ async function dispatch(command, state) {
     case "launch_app":
       return envelope(launchApp(state, args));
     case "list_windows":
-      return envelope({ windows: windowsFor(state, args.pid) });
+      if (args.pid !== undefined) return envelope({ windows: windowsFor(state, args.pid) });
+      return envelope({ windows: state.apps.filter(app => app.running && (!args.app || args.app === app.name))
+        .flatMap(app => app.windows.map(window => ({...window, app_name:app.name}))) });
     case "close_window":
       return envelope(closeWindow(state, args));
     case "get_window_state":

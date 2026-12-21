@@ -9,6 +9,7 @@ import { CuaDriverClient } from "./driver.js";
 import { homeDir } from "./platform.js";
 import { evalOnServer, jsonSafe, ReplServer, serverAlive, type ReplEvalResponse } from "./repl-server.js";
 import { createOpenSky } from "./opensky.js";
+import { createAgent } from "./agent.js";
 import { createCua } from "./cua.js";
 import { installSkill, skillDestinations, uninstallSkill } from "./skill-install.js";
 
@@ -22,19 +23,19 @@ Usage:
   opensky run <file>          Run a .js file as an async script
   opensky serve              Start a persistent REPL server for multi-turn eval
   opensky stop               Stop the persistent REPL server
-  opensky doctor             Check OpenSky Driver setup and start its daemon if needed
+  opensky doctor             Check Cua Driver setup and start its daemon if needed
   opensky skill install      Copy the opensky skill into agent skill directories
   opensky skill add           Alias for skill install
   opensky skill uninstall    Remove installed opensky skill copies
 
 Options:
-  --json                  Print eval results as JSON
+  --json                  Print eval or doctor results as JSON
   --no-serve              Do not reuse a running persistent REPL
   --global, -g            Install into user agent skill directories instead of this project
   --home <dir>            Override OPENSKY_HOME (default ~/.opensky)
   --driver <path>        Path to the desktop helper binary
   --socket <path>        Path to an existing desktop-helper socket
-  --transport <cli|mcp>  Local driver transport (default cli; mcp is experimental)
+  --transport <cli|mcp>  Local driver transport (macOS persistent sessions default to mcp, otherwise cli)
   --help, -h              Show this help
   --version               Show version
 
@@ -43,15 +44,17 @@ Environment:
   OPENSKY_SESSION                    helper session label (default unique per runtime)
   OPENSKY_REPL_TOKEN                 token for opensky serve (generated into repl.json)
   OPENSKY_DRIVER                    override helper binary path
-  OPENSKY_DRIVER_BINARY             select an OpenSky Driver build (identity checked)
-  CUA_DRIVER_PATH                   legacy helper binary override
-  OPENSKY_DRIVER_APP_PATH           select a macOS OpenSky Driver app bundle
-  OPENSKY_DRIVER_SOCKET             connect to an existing OpenSky Driver socket
+  OPENSKY_DRIVER_BINARY             select a Cua Driver build (identity checked)
+  CUA_DRIVER_PATH                   upstream binary override
+  OPENSKY_DRIVER_APP_PATH           select a macOS Cua Driver app bundle
+  OPENSKY_DRIVER_SOCKET             connect to an existing Cua Driver socket
 
-Examples:
-  opensky eval 'await cua.getState()'
-  opensky serve              # leave running to retain bindings across eval calls
-  opensky eval --json 'var app = await cua.getApp("App Name"); await app.getAXState()'
+First run:
+  Install upstream Cua Driver from https://github.com/trycua/cua/tree/main/libs/cua-driver
+  opensky doctor             # check readiness without requesting permissions
+  opensky serve              # keep running in a separate terminal
+  opensky eval 'await cua.listWindows()'
+  opensky eval 'var app = await cua.getApp("App Name")'  # prints initial outline
   opensky eval 'await app.getAXState()'
   opensky stop
 `;
@@ -119,7 +122,7 @@ async function runEval(code: string, flags: Flags): Promise<number> {
     } else {
       const context = createContext(flags);
       opensky = context.opensky;
-      const repl = new AsyncRepl({ context: { opensky, ...context.extra }, awaitTimeoutMs: null });
+      const repl = new AsyncRepl({ context: { opensky, ...context.extra }, bindings: context.bindings, awaitTimeoutMs: null });
       const result = await repl.evaluate(source);
       response = { ok: true, value: result.value, logs: result.logs };
     }
@@ -148,9 +151,9 @@ async function runFile(file: string | undefined, flags: Flags): Promise<number> 
 }
 
 async function runRepl(flags: Flags): Promise<number> {
-  const { opensky, extra } = createContext(flags);
+  const { opensky, extra, bindings } = createContext(flags, true);
   const server = startInteractiveRepl({
-    context: { opensky, ...extra },
+    context: { opensky, ...extra }, bindings,
     prompt: "opensky> ",
   });
   return new Promise((resolve) => {
@@ -160,8 +163,8 @@ async function runRepl(flags: Flags): Promise<number> {
 
 async function runServe(flags: Flags): Promise<number> {
   const home = homeDir(flags.home);
-  const { opensky, extra } = createContext(flags);
-  const repl = new AsyncRepl({ context: { opensky, ...extra }, allowNodeApis: false, awaitTimeoutMs: null });
+  const { opensky, extra, bindings } = createContext(flags, true);
+  const repl = new AsyncRepl({ context: { opensky, ...extra }, bindings, allowNodeApis: false, awaitTimeoutMs: null });
   const server = new ReplServer(repl, home);
   const info = await server.start();
   process.stdout.write(
@@ -201,43 +204,52 @@ async function runDoctor(flags: Flags): Promise<number> {
     binaryPath: flags.driver,
     socket: flags.socket ?? process.env.OPENSKY_DRIVER_SOCKET ?? process.env.CUA_DRIVER_SOCKET,
     autoStart: true,
-    allowExistingBrowserProfiles: true,
   });
+  let binary: string | undefined;
   let helperError: string | undefined;
+  let status = { running: false, text: "unchecked" };
+  let permissions: Record<string, unknown> | null = null;
   try {
-    await driver.ensureHelper();
+    binary = await driver.ensureHelper();
     await driver.ensureDaemon();
-    if (process.platform === "darwin") {
-      await driver.grantPermissions();
-    }
+    status = await driver.status();
+    if (process.platform === "darwin") permissions = await driver.permissionStatus();
   } catch (error) {
     helperError = error instanceof Error ? error.message : String(error);
   }
-  const binary = await driver.resolveBinary();
-  const status = await driver.status();
-  const permissions = await driver.permissionStatus();
+
   const home = homeDir(flags.home);
   const repl = await serverAlive(home);
+  const needsPermissions = process.platform === "darwin" &&
+    (permissions?.accessibility !== true || permissions?.screen_recording !== true);
+  const ready = !!binary && status.running && !helperError && !needsPermissions;
+  const next = !binary
+    ? "Install upstream Cua Driver from https://github.com/trycua/cua/tree/main/libs/cua-driver or specify --driver <path>. Run opensky doctor again."
+    : helperError || !status.running
+      ? "Check cua-driver status and the configured socket, then run opensky doctor again."
+      : needsPermissions
+        ? "Check cua-driver permissions status. For missing Accessibility or Screen Recording, run cua-driver permissions grant, relaunch CuaDriver.app and rerun opensky doctor."
+        : repl ? "Run opensky eval 'await cua.listWindows()'." : "Run opensky serve, then opensky eval 'await cua.listWindows()' in another terminal.";
   const report = {
+    ready,
     target: process.platform,
-    desktopHelper: binary,
+    desktopHelper: binary ?? null,
     helperRunning: status.running,
     helperStatus: status.text,
     permissions,
     openskyHome: home,
     replServer: repl,
     ...(helperError ? { error: helperError } : {}),
+    next,
   };
-  process.stdout.write(`${inspect(report, { colors: false, depth: 4 })}\n`);
-  if (helperError || !binary || !status.running) {
-    if (process.platform === "darwin") {
-      process.stderr.write(
-        "If the helper is installed but not running, enable Accessibility and Screen Recording in System Settings for the app that appeared (OpenSky Driver), then run `opensky doctor` again.\n",
-      );
-    }
-    return 1;
+  if (flags.json) {
+    process.stdout.write(JSON.stringify(report) + "\n");
+  } else {
+    process.stdout.write(`Cua Driver ${ready ? "ready" : "needs setup"}${binary ? " (" + binary + ")" : ""}\n`);
+    if (helperError) process.stderr.write(helperError + "\n");
+    process.stdout.write(next + "\n");
   }
-  return 0;
+  return ready ? 0 : 1;
 }
 
 async function runSkill(args: string[], flags: Flags): Promise<number> {
@@ -277,26 +289,30 @@ async function runSkill(args: string[], flags: Flags): Promise<number> {
   return 1;
 }
 
-function createContext(flags: Flags) {
+function createContext(flags: Flags, persistent = false) {
   const opensky = createOpenSky({
     homeDir: flags.home,
     session: process.env.OPENSKY_SESSION,
-    transport: flags.transport,
+    transport: flags.transport ?? (persistent && process.platform === "darwin" ? "mcp" : "cli"),
     driverOptions: {
+      allowExistingBrowserProfiles: false,
       binaryPath: flags.driver,
       socket: flags.socket ?? process.env.OPENSKY_DRIVER_SOCKET ?? process.env.CUA_DRIVER_SOCKET,
       autoStart: process.env.OPENSKY_AUTOSTART !== "0",
     },
   });
   const extra = {
-    cua: createCua(opensky),
+    legacyCua: createCua(opensky),
     driver: opensky.driver,
     sleep: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
     state: {},
     readFile,
     pathToFileURL,
   };
-  return { opensky, extra };
+  const bindings = (emit: (text: string) => void) => ({
+    cua: createAgent({driver: opensky.driver, emit}),
+  });
+  return { opensky, extra, bindings };
 }
 
 function printEval(
@@ -316,7 +332,7 @@ function printEval(
     return 1;
   }
   if (value !== undefined) {
-    process.stdout.write(`${inspect(value, { depth: 6, colors: false })}\n`);
+    process.stdout.write(`${typeof value === "string" ? value : inspect(value, { depth: 6, colors: false })}\n`);
   }
   return 0;
 }

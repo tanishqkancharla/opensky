@@ -3012,7 +3012,7 @@ export class OpenSky implements OpenSkyApi {
         const metadata = asRecord(probe.structured);
         if (metadata?.probe_only !== true || typeof metadata.window_matched !== "boolean" ||
           metadata.pid !== source.pid || metadata.window_id !== candidate) {
-          throw new OpenSkyError("The desktop helper did not confirm an exact metadata-only window probe. Rebuild OpenSky Driver before observing this app with multiple visible windows.");
+          throw new OpenSkyError("The desktop helper did not confirm an exact metadata-only window probe. Use createAgent().getApp({windowId}) to bind one window explicitly.");
         }
         if (!metadata.window_matched) {
           if (candidate === focusedSheetParent) {

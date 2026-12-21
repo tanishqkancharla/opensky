@@ -25,9 +25,9 @@ export interface CuaDriverOptions {
   allowExistingBrowserProfiles?: boolean;
 }
 
-const INSTALL_HELP = "Build OpenSky Driver from https://github.com/tanishqkancharla/cua using libs/cua-driver/scripts/install.sh (install.ps1 on Windows), then run `opensky doctor`.";
+const INSTALL_HELP = "Install Cua Driver from https://github.com/trycua/cua/tree/main/libs/cua-driver, then run `opensky doctor`.";
 const PERMISSION_HELP =
-  "In System Settings, enable Accessibility and Screen Recording for the desktop helper that appeared (OpenSky Driver), then run `opensky doctor` again.";
+  "In System Settings, enable Accessibility and Screen Recording for the desktop helper that appeared (Cua Driver), then run `opensky doctor` again.";
 
 /** Node timers above this range overflow and otherwise fire almost immediately. */
 export function operationTimeoutMs(value: number | null | undefined): number | null {
@@ -41,6 +41,7 @@ export function operationTimeoutMs(value: number | null | undefined): number | n
 export class CuaDriverClient implements DriverClient {
   readonly sessionOwnership = { kind: "cli-explicit" } as const;
   private daemonReady = false;
+  private supportsScreenshotFormat = false;
   private tokenOnlyArguments = false;
   private compactWindowStateViews = false;
   private verifiedBinary?: { path: string; promise: Promise<string> };
@@ -124,13 +125,13 @@ export class CuaDriverClient implements DriverClient {
       delete payload.snapshot_id;
     }
     if (tool === "get_window_state") {
-      if (payload.screenshot_format !== undefined && payload.screenshot_format !== "png") {
+      if (!this.supportsScreenshotFormat && payload.screenshot_format !== undefined && payload.screenshot_format !== "png") {
         throw driverError("This Driver publishes native window screenshots as PNG only.", "unsupported_screenshot_format");
       }
       if (payload.screenshot_scale !== undefined) {
         throw driverError("This Driver does not accept a native window screenshot scale override.", "unsupported_screenshot_scale");
       }
-      delete payload.screenshot_format;
+      if (!this.supportsScreenshotFormat) delete payload.screenshot_format;
     }
     // The newer driver owns observation timing through its launch settings.
     delete payload.window_change_timeout_ms;
@@ -155,32 +156,27 @@ export class CuaDriverClient implements DriverClient {
     if (existing) return this.verifyBinary(existing);
     const override = this.binaryOverride();
     if (override) {
-      throw driverError(`opensky desktop helper is not installed or executable at the configured path ${JSON.stringify(override)}. ${INSTALL_HELP}`, "driver_unavailable");
+      throw driverError(`Cua Driver is not installed or executable at the configured path ${JSON.stringify(override)}. ${INSTALL_HELP}`, "driver_unavailable");
     }
-    throw driverError(`OpenSky Driver is not installed. ${INSTALL_HELP}`, "driver_unavailable");
+    throw driverError(`Cua Driver is not installed. ${INSTALL_HELP}`, "driver_unavailable");
   }
 
   /** Check offline product metadata before any daemon start, MCP or GUI call. */
   private verifyBinary(binary: string): Promise<string> {
     if (this.verifiedBinary?.path === binary) return this.verifiedBinary.promise;
     const promise = (async () => {
-      // Upstream ignores unknown flags and may enter MCP mode. Use its known,
-      // offline --version flag first so rejecting it cannot start a daemon.
       const version = await this.exec(binary, ["--version"], 4_000);
-      if (version.code !== 0 || !/^opensky-driver\s+\S+\s*$/.test(version.stdout.trim())) {
-        throw driverError(`The helper at ${JSON.stringify(binary)} is not OpenSky Driver. ${INSTALL_HELP}`);
+      if (version.code !== 0 || !/^cua-driver\s+\d+\.\d+\.\d+\S*$/.test(version.stdout.trim())) {
+        throw driverError(`The helper at ${JSON.stringify(binary)} is not Cua Driver. ${INSTALL_HELP}`);
       }
-      const result = await this.exec(binary, ["--opensky-driver-identity"], 4_000);
-      let identity: Record<string, unknown> | null | undefined;
-      try { identity = asRecord(JSON.parse(result.stdout)); } catch { /* handled below */ }
-      if (result.code !== 0 || !identity || identity.product !== "opensky-driver" || identity.protocolVersion !== 1) {
-        throw driverError(`The helper at ${JSON.stringify(binary)} is not a compatible OpenSky Driver. Upstream Cua Driver and pre-rename local builds are not supported. ${INSTALL_HELP}`);
-      }
-      if (identity.windowStateViewCompatibility !== undefined && identity.windowStateViewCompatibility !== "compact-v1") {
-        throw driverError("The helper advertises an unsupported native window observation contract; upgrade the SDK before using it.", "unsupported_driver_observation_contract");
-      }
-      this.compactWindowStateViews = identity.windowStateViewCompatibility === "compact-v1";
-      this.tokenOnlyArguments = identity.inputCompatibility === "token-only-v1";
+      // Both probes are local, cached with the binary and independent of a daemon.
+      const [click, window] = await Promise.all([
+        this.describeInputs(binary, "click"),
+        this.describeInputs(binary, "get_window_state"),
+      ]);
+      this.compactWindowStateViews = "full_output" in window;
+      this.supportsScreenshotFormat = "screenshot_format" in window;
+      this.tokenOnlyArguments = "element_token" in click && !("element_index" in click);
       return binary;
     })();
     this.verifiedBinary = { path: binary, promise };
@@ -188,6 +184,18 @@ export class CuaDriverClient implements DriverClient {
       if (this.verifiedBinary?.promise === promise) this.verifiedBinary = undefined;
     });
     return promise;
+  }
+
+  private async describeInputs(binary: string, tool: string): Promise<Record<string, unknown>> {
+    const result = await this.exec(binary, ["describe", tool], 4_000);
+    const schema = /^input_schema:\s*(\{[\s\S]*\})\s*$/m.exec(result.stdout)?.[1];
+    if (result.code === 0 && schema) {
+      try {
+        const properties = asRecord(JSON.parse(schema)?.properties);
+        if (properties) return properties;
+      } catch { /* report an unusable driver contract below */ }
+    }
+    throw driverError(`Cannot read Cua Driver's input schema for ${tool}. ${INSTALL_HELP}`, "unsupported_driver_observation_contract");
   }
 
   async listTools(): Promise<string[]> {
@@ -228,7 +236,7 @@ export class CuaDriverClient implements DriverClient {
       return;
     }
     if (this.options.autoStart === false) {
-      throw driverError("opensky desktop helper is not running. Run `opensky doctor`.");
+      throw driverError("Cua Driver is not running. Run `opensky doctor`.");
     }
 
     const binary = await this.requireBinary();
@@ -272,7 +280,7 @@ export class CuaDriverClient implements DriverClient {
       }
       await sleep(200);
     }
-    throw driverError(`Timed out waiting for the opensky desktop helper. ${PERMISSION_HELP}`);
+    throw driverError(`Timed out waiting for Cua Driver. ${PERMISSION_HELP}`);
   }
 
   async requireBinary(): Promise<string> {
@@ -286,11 +294,11 @@ export class CuaDriverClient implements DriverClient {
     }
     const appPath = this.configuredAppPath();
     if (appPath) {
-      const binary = join(appPath, "Contents", "MacOS", "opensky-driver");
+      const binary = join(appPath, "Contents", "MacOS", "cua-driver");
       return (await isExecutable(binary)) ? binary : null;
     }
     const candidates = [
-      ...pathCandidates(detectTarget() === "win" ? "opensky-driver.exe" : "opensky-driver", this.driverEnv().PATH),
+      ...pathCandidates(detectTarget() === "win" ? "cua-driver.exe" : "cua-driver", this.driverEnv().PATH),
       ...defaultHelperPaths(this.configuredAppPath()),
     ].filter((value): value is string => Boolean(value));
 
@@ -302,7 +310,7 @@ export class CuaDriverClient implements DriverClient {
 
   private binaryOverride(): string | undefined {
     const env = this.options.env ?? process.env;
-    // OpenSky configuration wins over legacy Cua aliases. Every selected binary
+    // OpenSky configuration wins over upstream Cua settings. Every selected binary
     // must pass the product identity check before it can be used.
     return this.options.binaryPath || env.OPENSKY_DRIVER_BINARY || env.OPENSKY_DRIVER || env.CUA_DRIVER_BINARY || env.CUA_DRIVER_PATH;
   }
@@ -570,13 +578,13 @@ export async function appBundleForDriver(binary: string): Promise<string | undef
 
 function defaultHelperPaths(appPath?: string): string[] {
   const home = homedir();
-  const app = appPath ?? "/Applications/OpenSkyDriver.app";
+  const app = appPath ?? "/Applications/CuaDriver.app";
   return [
-    join(home, ".local", "bin", "opensky-driver"),
-    join(home, ".local", "bin", "opensky-driver.exe"),
-    "/usr/local/bin/opensky-driver",
-    "/opt/homebrew/bin/opensky-driver",
-    join(app, "Contents/MacOS/opensky-driver"),
+    join(home, ".local", "bin", "cua-driver"),
+    join(home, ".local", "bin", "cua-driver.exe"),
+    "/usr/local/bin/cua-driver",
+    "/opt/homebrew/bin/cua-driver",
+    join(app, "Contents/MacOS/cua-driver"),
   ];
 }
 

@@ -242,7 +242,7 @@ export class StdioMcpDriverClient implements DriverClient {
       if (!initialized || typeof initialized.protocolVersion !== "string" ||
           !SUPPORTED_PROTOCOL_VERSIONS.has(initialized.protocolVersion) ||
           !capabilities || !asRecord(capabilities.tools) ||
-          asRecord(initialized.serverInfo)?.name !== "opensky-driver") {
+          asRecord(initialized.serverInfo)?.name !== "cua-driver") {
         throw driverError("desktop helper returned a malformed MCP initialize result", "mcp_protocol_error");
       }
       await this.notification("notifications/initialized", {});

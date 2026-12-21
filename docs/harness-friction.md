@@ -6876,3 +6876,31 @@ On exact same-profile Mac release binaries (base5f5c17bb, candidate9b44434c), se
 
 
 SET469 qualified: all three platform public CLI/MCP exports match base5f exactly; whole platform/contract/core/driver suites pass in40320069274. Source-pinned Bookworm archiveed7cb28f/ELF5054ba89 and fresh consumer40320077687 pass275 embedded plus existing native paste/partial/Stop/drain/rebind/GTK4 positive input and explicit refusal owners; all owned supervisors exit unforced. Stable-signed Mac source9b retains signer/grants and actual250/50ms settings, with exact original Calendar read-only capture/WindowServer health. No new input/full Mac/Windows GUI/Wayland/browser sandbox or paid-agent acceptance. Stage0.2.47; package/publication verified separately. [Evidence and limits](manifest-cache102.md).
+
+## Upstream agent runtime
+
+### UP-01 — Fork-specific startup and verbose observations (contract-confirmed)
+
+The previous runtime required a private identity command even when the
+upstream driver supported the desired operation. A plain shell binding also
+needed another explicit observation. The new driver path checks the upstream
+version and local tool schemas. The agent binding emits one bounded text view,
+then returns diffs. Doctor reports setup and permission gaps. Existing exact
+browser credentials can be used without profile preparation. The npm package
+no longer exports the fork binary manifest.
+
+Evidence comes from test/driver-install.test.ts, test/cli.test.ts and
+test/agent*.test.ts. The installed macOS 0.52.0 binary passed offline discovery.
+The 0.82.1 source informed the contracts. No live GUI speedup, new platform
+acceptance or browser launch coverage is claimed. A 120-row fixture enforces
+a character budget for one edit. The tradeoff is that ambiguous windows need
+an explicit ID and truncated views may require a query. Historical fork
+build workflows and old SDK features such as native_paste still need review.
+
+### UP-02 — Strict REPL hook availability (contract-confirmed)
+
+Bun 1.4.2 passed the finite VM microtask probe but threw when the evaluator
+first installed V8 promise hooks. Strict setup now exercises the actual
+promise-context dependency before admitting a cell. The isolated strict
+runtime probe reports unsupported on this host. Use Node for strict evaluation.
+This does not change ordinary trusted REPL execution.

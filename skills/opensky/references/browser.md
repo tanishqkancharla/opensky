@@ -1,10 +1,14 @@
 # Browser tabs and large-page context
 
+This reference covers the legacy CLI binding `legacyCua`. The compact `cua`
+binding exposes a smaller native API. Some legacy operations require tools
+that upstream Cua Driver does not provide. Check support before use.
+
 ## Lifecycle
 
 ```js
-var tab = await cua.createBrowserTab("chrome", "https://example.com", {sessionName: "Task"});
-var browser = await cua.getBrowser({id: "chrome"});
+var tab = await legacyCua.createBrowserTab("chrome", "https://example.com", {sessionName: "Task"});
+var browser = await legacyCua.getBrowser({id: "chrome"});
 await browser.documentation();
 await browser.nameSession("Task");
 await browser.tabs.list();
@@ -17,7 +21,7 @@ await blank.close();
 
 `chrome` and `edge` are supported providers. `getBrowser({url})` retains affinity
 with a live tab at that URL; otherwise it prefers installed Chrome, then Edge.
-Selection alone does not navigate. `cua.getTab(id, {browser: browserId})` selects
+Selection alone does not navigate. `legacyCua.getTab(id, {browser: browserId})` selects
 and observes an exact tab; `getState()` and `listTabs()` refresh live provider
 tabs as well as facade-owned tabs. An empty inventory means no discoverable tab
 was returned under the current provider permissions; it does not prove the user

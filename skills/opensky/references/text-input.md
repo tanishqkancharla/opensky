@@ -1,5 +1,9 @@
 # Text input and selection
 
+This reference covers the legacy CLI binding `legacyCua`. The compact `cua`
+binding exposes a smaller native API. Some legacy operations require tools
+that upstream Cua Driver does not provide. Check support before use.
+
 ## Choose the intended operation
 
 | Method | Effect |

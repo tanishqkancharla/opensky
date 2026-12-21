@@ -15,7 +15,7 @@ describe("desktop helper auto-install", () => {
       autoStart: false,
       binaryPath: "/tmp/opensky-missing-helper",
     });
-    await assert.rejects(driver.ensureHelper(), /opensky desktop helper is not installed/);
+    await assert.rejects(driver.ensureHelper(), /Cua Driver is not installed/);
   });
 
   it("does not download when an explicit --driver path is missing", async () => {
@@ -23,7 +23,7 @@ describe("desktop helper auto-install", () => {
       autoStart: false,
       binaryPath: "/tmp/opensky-missing-helper",
     });
-    await assert.rejects(driver.ensureHelper(), /opensky desktop helper is not installed/);
+    await assert.rejects(driver.ensureHelper(), /Cua Driver is not installed/);
   });
 
   it("honors binary aliases and their explicit precedence without executing a helper", async () => {
@@ -49,18 +49,31 @@ describe("desktop helper auto-install", () => {
       env[key] = "/tmp/opensky-missing-helper";
       const driver = new CuaDriverClient({ env });
       assert.equal(await driver.resolveBinary(), null);
-      await assert.rejects(driver.ensureHelper(), /opensky desktop helper is not installed/);
+      await assert.rejects(driver.ensureHelper(), /Cua Driver is not installed/);
     }
   });
 
   it("rejects another real executable before status or session operations", async () => {
     const driver = new CuaDriverClient({ binaryPath: process.execPath, autoStart: false });
-    await assert.rejects(driver.ensureHelper(), /is not OpenSky Driver/);
-    await assert.rejects(driver.status(), /is not OpenSky Driver/);
-    await assert.rejects(driver.permissionStatus(), /is not OpenSky Driver/);
+    await assert.rejects(driver.ensureHelper(), /is not Cua Driver/);
+    await assert.rejects(driver.status(), /is not Cua Driver/);
+    await assert.rejects(driver.permissionStatus(), /is not Cua Driver/);
   });
 
-  it("accepts the versioned OpenSky identity contract", async () => {
+  it("discovers an upstream CuaDriver.app without a binary override", async () => {
+    const root = await mkdtemp(join(tmpdir(), "opensky-upstream-"));
+    try {
+      const appPath = join(root, "CuaDriver.app");
+      const binary = join(appPath, "Contents", "MacOS", "cua-driver");
+      await mkdir(dirname(binary), { recursive: true });
+      await symlink(fileURLToPath(new URL("./fixtures/mcp-driver-fixture.mjs", import.meta.url)), binary);
+      assert.equal(await new CuaDriverClient({ appPath, env: { PATH: process.env.PATH } }).ensureHelper(), binary);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("accepts the upstream version and tool descriptions", async () => {
     const binaryPath = fileURLToPath(new URL("./fixtures/mcp-driver-fixture.mjs", import.meta.url));
     const driver = new CuaDriverClient({ binaryPath, autoStart: false });
     assert.equal(await driver.ensureHelper(), binaryPath);
@@ -78,10 +91,10 @@ describe("desktop helper auto-install", () => {
     assert.equal((await driver.status()).running, true);
   });
 
-  it("does not fall back when an explicit OpenSky app bundle is missing", async () => {
-    const driver = new CuaDriverClient({ appPath: "/missing/OpenSkyDriver.app", env: { PATH: process.env.PATH } });
+  it("does not fall back when an explicit Cua app bundle is missing", async () => {
+    const driver = new CuaDriverClient({ appPath: "/missing/CuaDriver.app", env: { PATH: process.env.PATH } });
     assert.equal(await driver.resolveBinary(), null);
-    await assert.rejects(driver.ensureHelper(), /OpenSky Driver is not installed/);
+    await assert.rejects(driver.ensureHelper(), /Cua Driver is not installed/);
   });
 
   it("derives the app only from the selected binary's resolved Contents/MacOS ancestry", async () => {
@@ -109,7 +122,7 @@ describe("desktop helper auto-install", () => {
     const root = await mkdtemp(join(tmpdir(), "opensky-launch-path-"));
     try {
       const app = join(root, "Driver.app");
-      const binary = join(app, "Contents", "MacOS", "opensky-driver");
+      const binary = join(app, "Contents", "MacOS", "cua-driver");
       await mkdir(dirname(binary), { recursive: true });
       await writeFile(binary, "inert launcher fixture");
       for (const [env, expected] of [

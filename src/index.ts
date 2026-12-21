@@ -1,3 +1,6 @@
+export type { AgentTab } from "./agent-tab.js";
+export { createAgent, type AgentOptions, type AgentWindow } from "./agent.js";
+export type { AgentSelector } from "./agent-observation.js";
 export { createOpenSky, opensky, OpenSky } from "./opensky.js";
 export {
   createCua,

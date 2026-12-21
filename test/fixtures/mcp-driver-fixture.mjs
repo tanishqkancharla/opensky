@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 
 if (process.argv.slice(2).join(" ") === "--version") {
-  process.stdout.write("opensky-driver fixture\n");
+  process.stdout.write("cua-driver 0.82.1\n");
   process.exit(0);
 }
 
-if (process.argv.slice(2).join(" ") === "--opensky-driver-identity") {
-  process.stdout.write(JSON.stringify({product: "opensky-driver", protocolVersion: 1, ...(process.env.MCP_FIXTURE_WINDOW_STATE_VIEW ? {windowStateViewCompatibility: process.env.MCP_FIXTURE_WINDOW_STATE_VIEW} : {}), ...(["token-only", "token-only-start"].includes(process.env.MCP_FIXTURE_MODE) ? {inputCompatibility: "token-only-v1"} : {})}) + "\n");
+if (process.argv[2] === "describe") {
+  const tokenOnly = ["token-only", "token-only-start"].includes(process.env.MCP_FIXTURE_MODE);
+  const view = process.env.MCP_FIXTURE_WINDOW_STATE_VIEW;
+  const properties = process.argv[3] === "click"
+    ? (tokenOnly ? { element_token: {} } : { element_index: {} })
+    : (view === "compact-v1" ? { full_output: {}, screenshot_format: {} } : { tree_format: {} });
+  console.log("input_schema:\n" + (view === "malformed" ? "invalid" : JSON.stringify({ properties })));
   process.exit(0);
 }
-
 // Inert newline-delimited JSON-RPC fixture. It never loads or contacts Cua.
 const argv = process.argv.slice(2);
 const mode = process.env.MCP_FIXTURE_MODE ?? "normal";
@@ -97,7 +101,7 @@ function handle(request) {
       result: {
         protocolVersion: mode === "unsupported-version" ? "1900-01-01" : "2025-06-18",
         capabilities: mode === "missing-capabilities" ? {} : { tools: {} },
-        serverInfo: { name: "opensky-driver", version: "fixture" },
+        serverInfo: { name: "cua-driver", version: "fixture" },
       },
     });
     return;

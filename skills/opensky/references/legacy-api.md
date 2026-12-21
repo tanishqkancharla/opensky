@@ -1,7 +1,7 @@
 # Legacy SDK: explicit resources and fixed targets
 
 Read this for native file opening, fixed window ownership, or existing snake_case
-scripts. Ordinary app/browser interaction uses `cua` as described in the skill.
+scripts. Ordinary native interaction uses `cua` as described in the skill.
 The CLI preloads `opensky`; direct SDK code obtains it with `createOpenSky()`.
 A restricted preloaded host may expose only `cua`; do not assume this API exists.
 
