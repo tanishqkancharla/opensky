@@ -388,7 +388,9 @@ export class StdioMcpDriverClient implements DriverClient {
 				"mcp_socket_required",
 			)
 		}
-		return this.socket ? ["--socket", this.socket, "mcp"] : ["mcp"]
+		return this.socket
+			? ["--socket", this.socket, "mcp", "--legacy-mcp"]
+			: ["mcp", "--legacy-mcp"]
 	}
 
 	private attachChild(child: ChildProcessWithoutNullStreams): void {

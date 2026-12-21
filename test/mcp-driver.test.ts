@@ -35,7 +35,11 @@ describe("persistent stdio MCP driver", () => {
 
   it("uses topology-preserving argv and requires an explicit non-mac socket", async () => {
     const mac = client("normal", {
-      env: { ...process.env, MCP_FIXTURE_MODE: "normal", EXPECT_MCP_ARGS: JSON.stringify(["mcp"]) },
+      env: {
+        ...process.env,
+        MCP_FIXTURE_MODE: "normal",
+        EXPECT_MCP_ARGS: JSON.stringify(["mcp", "--legacy-mcp"]),
+      },
     });
     assert.equal((await mac.call("echo")).structured instanceof Object, true);
     assert.equal((await mac.closeTransport()).verified, true);
@@ -46,7 +50,7 @@ describe("persistent stdio MCP driver", () => {
       env: {
         ...process.env,
         MCP_FIXTURE_MODE: "normal",
-        EXPECT_MCP_ARGS: JSON.stringify(["--socket", "/tmp/fixture-cua.sock", "mcp"]),
+        EXPECT_MCP_ARGS: JSON.stringify(["--socket", "/tmp/fixture-cua.sock", "mcp", "--legacy-mcp"]),
       },
     });
     await linux.call("echo");
@@ -58,7 +62,7 @@ describe("persistent stdio MCP driver", () => {
         ...process.env,
         CUA_DRIVER_SOCKET: "/tmp/fixture-env-cua.sock",
         MCP_FIXTURE_MODE: "normal",
-        EXPECT_MCP_ARGS: JSON.stringify(["--socket", "/tmp/fixture-env-cua.sock", "mcp"]),
+        EXPECT_MCP_ARGS: JSON.stringify(["--socket", "/tmp/fixture-env-cua.sock", "mcp", "--legacy-mcp"]),
       },
     });
     await envSocket.call("echo");
