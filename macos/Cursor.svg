@@ -43,7 +43,7 @@
     <use xlink:href="#pointer" y="11" fill="#052f99" opacity=".42" filter="url(#glow)"/>
     <g clip-path="url(#lens)">
       <!-- Refract the background into the lens and soften fine cloud detail. -->
-      <use xlink:href="#sky" transform="translate(138 -110) scale(.90)" filter="url(#frost)"/>
+      <use xlink:href="#sky" transform="translate(70 -97) scale(.88)"/>
       <use xlink:href="#pointer" fill="url(#glass)"/>
       <use xlink:href="#pointer" y="-8" fill="none" stroke="#3eeaff" stroke-width="18" filter="url(#glow)" opacity=".72"/>
       <use xlink:href="#pointer" fill="none" stroke="white" stroke-width="27" opacity=".52" filter="url(#glow)"/>

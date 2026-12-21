@@ -6972,3 +6972,14 @@ by +0.83 ms on average. Ten additional route pairs showed a possible
 +7.1 ms increase, concentrated in the first bind. This check omits inference
 and cannot measure model token consumption. See the
 [report](live-gui-benchmark.md#paired-sdk-measurements).
+
+### UP-09 — macOS permission identity
+
+**Boundary-confirmed.** Standalone CuaDriver.app owns both its onboarding
+and system permission requests. The OpenSky host now starts the unmodified
+upstream driver with `--embedded` and a dedicated socket. On macOS with
+0.82.1, doctor reported host attribution and the responsible bundle
+`dev.opensky.desktop`. The setup window and icon were visually checked.
+Both grants were off. This verifies attribution before consent, leaving
+the system prompt appearance and post-grant desktop actions unverified.
+Explicit driver and socket overrides still select standalone operation.

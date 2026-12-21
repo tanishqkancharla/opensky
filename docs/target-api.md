@@ -24,7 +24,9 @@ node dist/cli.js serve
 ```
 
 The build runs during npm's prepare step. Doctor checks the binary, starts the
-daemon if necessary and reports the next step. On macOS the permission grants
+daemon if necessary and reports the next step. On macOS, [OpenSky.app](https://github.com/tanishqkancharla/opensky/tree/main/macos)
+owns permission requests when selected. Set `OPENSKY_APP_PATH` to the built
+bundle or install it in Applications. With the standalone driver the grants
 belong to CuaDriver.app. Doctor checks them without requesting access. Use
 `--driver /absolute/path/to/cua-driver` or `OPENSKY_DRIVER_BINARY` to override
 discovery. Clear old environment overrides pointing to the fork.

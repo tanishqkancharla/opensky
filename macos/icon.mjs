@@ -6,8 +6,49 @@ const svg = (body) =>
 const render = (xml, width) =>
 	new Resvg(xml, { fitTo: { mode: "width", value: width } }).render()
 
-const image = read("Sky.png").toString("base64")
-const sky = `<image id="sky" width="1024" height="1024" xlink:href="data:image/png;base64,${image}"/>`
+// Interleave the three low bits of each coordinate into an 8×8 Bayer matrix.
+function bayer(x, y) {
+	let rank = 0
+	for (let bit = 0; bit < 3; bit++) {
+		const a = (x >> bit) & 1,
+			b = (y >> bit) & 1
+		rank = 4 * rank + 2 * (a ^ b) + b
+	}
+	return (rank + 0.5) / 64
+}
+
+// Sample the cloud shapes once. Red separates white clouds from saturated sky.
+function clouds(size) {
+	const grid = 1024 / size
+	const image = read("Clouds.png").toString("base64")
+	const pixels = render(
+		svg(
+			`<image width="1024" height="1024" xlink:href="data:image/png;base64,${image}"/>`,
+		),
+		grid,
+	).pixels
+	let path = ""
+	for (let y = 0; y < grid; y++)
+		for (let x = 0; x < grid; x++) {
+			const red = pixels[4 * (y * grid + x)] / 255
+			const tone = Math.max(0, (red - 0.045) / 0.925)
+			if (tone > bayer(x, y))
+				path += `M${x * size} ${y * size}h${size}v${size}h-${size}Z`
+		}
+	return path
+}
+
+const sky = `<defs>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#003acb"/><stop offset=".65" stop-color="#006aff"/><stop offset="1" stop-color="#1294ff"/>
+</linearGradient>
+<g id="sky"><rect width="1024" height="1024" fill="url(#blue)"/><path d="${clouds(8)}" fill="#f8fbff"/></g>
+</defs><use xlink:href="#sky"/>`
+writeFileSync(
+	new URL("Sky.png", import.meta.url),
+	render(svg(sky), 1024).asPng(),
+)
+
 const cursor = read("Cursor.svg").toString()
 
 // The macOS template has a centered 824-point surface on a 1024-point canvas.

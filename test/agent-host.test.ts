@@ -60,7 +60,12 @@ test(
 			PATH: process.env.PATH,
 			OPENSKY_APP_PATH: app,
 			EXPECT_STATUS_ARGS: JSON.stringify(["--socket", socket, "status"]),
-			EXPECT_MCP_ARGS: JSON.stringify(["--socket", socket, "mcp"]),
+			EXPECT_MCP_ARGS: JSON.stringify([
+				"--socket",
+				socket,
+				"mcp",
+				"--legacy-mcp",
+			]),
 		}
 		const driver = new CuaDriverClient({ env, autoStart: false })
 		assert.equal(await driver.ensureHelper(), binary)

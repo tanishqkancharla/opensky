@@ -17,9 +17,9 @@ opensky skill install -g
 
 `doctor` checks the selected binary and starts the daemon if needed. It
 does not download software or request permissions. Use `opensky doctor --json`
-for details. On macOS check `cua-driver permissions status`. If grants are
-missing, run `cua-driver permissions grant` and follow the prompts for
-Accessibility and Screen Recording, then relaunch CuaDriver.app.
+for details. On macOS, when using OpenSky.app, review permissions for
+OpenSky in its menu bar settings. With standalone CuaDriver.app, use
+`cua-driver permissions status`. Leave permission decisions to the user.
 
 ## Sessions
 

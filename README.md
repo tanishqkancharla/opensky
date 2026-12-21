@@ -1,9 +1,14 @@
+<img src="macos/OpenSky.png" width="108" alt="OpenSky app icon">
+
 # OpenSky
 
 OpenSky gives an agent a persistent JavaScript session for computer use.
 Bind a window once, act on numbered controls and read only what changed.
 [Upstream Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
 handles input and capture.
+
+On macOS, [build OpenSky.app](macos/README.md) to manage permissions under
+the OpenSky name. The standalone driver is also supported.
 
 ## Run from this checkout
 
@@ -18,7 +23,7 @@ node dist/cli.js serve
 
 Doctor can start the driver. It checks macOS permissions without prompting.
 If you used the old fork, clear any `OPENSKY_DRIVER_BINARY` or socket override
-pointing to it. On macOS grant permissions to CuaDriver.app.
+pointing to it. For standalone macOS setup, permissions belong to CuaDriver.app.
 
 Leave the server running. In a second terminal, use the same checkout and
 an already-open window. Replace Calculator with a name from the inventory.

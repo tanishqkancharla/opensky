@@ -1,0 +1,47 @@
+# OpenSky for macOS
+
+OpenSky.app owns the setup window and runs a signed copy of upstream
+CuaDriver.app in [embedded mode](https://cua.ai/docs/cua-driver/reference/cli/serve-and-configure).
+The binary is unchanged. The menu bar arrow opens settings and lets you quit.
+The driver uses standard mode and a separate socket under
+`~/Library/Application Support/OpenSky`.
+
+## Build and run
+
+Use macOS 13 or later, Xcode Command Line Tools, Node.js 22.19+ and a signed
+upstream CuaDriver.app with embedded mode. Tested with upstream 0.82.1.
+From the repository root, quit any earlier OpenSky build and run
+
+```sh
+npm ci
+npm run build:mac -- /Applications/CuaDriver.app
+export OPENSKY_APP_PATH="$PWD/build/OpenSky.app"
+node dist/cli.js doctor
+```
+
+The build verifies Cua's signing identity and creates an ad hoc signed app
+for local development. Set `OPENSKY_SIGN_IDENTITY` to a signing identity for
+a signed build. Local builds are not notarized. Rebuilding may require
+permission review again. Avoid moving the app after granting access.
+
+You can also put OpenSky.app in `/Applications` or `~/Applications` for
+automatic discovery. Clear old binary, driver app and socket overrides first.
+Explicit driver configuration takes priority over OpenSky.app. Restart any
+existing REPL server after changing the host.
+
+Doctor starts the host and reads its permission status. In the setup window,
+choose **Review** for the permissions you want to grant to **OpenSky**. Use
+the macOS controls to choose the apps it can control. Screen Recording lets
+the driver capture screen content. Quit and reopen OpenSky if macOS requests
+it. Old Cua Driver grants apply only to the standalone app. In
+`doctor --json`, check that `permissions.source.responsible_bundle_id` is
+`dev.opensky.desktop`. The bundled executable path still includes CuaDriver.
+
+## Icon
+
+Run `npm run icon` to regenerate the two 1024 px assets. The renderer samples
+[cloud artwork](Clouds.png) on a 128 × 128 grid and applies an 8 × 8 Bayer
+matrix to produce [Sky.png](Sky.png), the cursor-free dithered background.
+[Cursor.svg](Cursor.svg) clips a displaced copy of that sky to the pointer,
+then layers the translucent fill, highlights and shadows. The macOS build
+converts [OpenSky.png](OpenSky.png) to a multi-resolution ICNS file.
