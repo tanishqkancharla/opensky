@@ -25,7 +25,8 @@ if (!argv.includes("mcp")) {
   }
   if (mode === "token-only-start" && argv.includes("status") && !(await import("node:fs")).existsSync(process.env.START_RECEIPT)) process.exit(1);
   if (argv.includes("call")) {
-    const index=argv.indexOf("call"), raw=argv[index+1]==="--raw", name=argv[index+(raw?2:1)], args=JSON.parse(argv[index+(raw?3:2)]);
+    if (argv.includes("--raw")) process.exit(64);
+    const index=argv.indexOf("call"), name=argv[index+1], args=JSON.parse(argv[index+2]);
     process.stdout.write(JSON.stringify(toolResult({name,args,sequence:1}))+"\n");
     process.exit(0);
   }

@@ -69,6 +69,6 @@ npm run build
 npm test
 ```
 
-The tests use fixtures and replay data. See the [friction register](docs/harness-friction.md)
+The tests use fixtures and replay data. The [live macOS benchmark](docs/live-gui-benchmark.md) compares OpenSky, raw Cua Driver and Codex Computer Use on the same tasks. See the [friction register](docs/harness-friction.md)
 for known gaps. Older platform reports, release manifests and evaluation
 workflows refer to the historical fork and do not validate this branch.

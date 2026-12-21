@@ -89,6 +89,7 @@ describe("desktop helper auto-install", () => {
       EXPECT_STATUS_ARGS: JSON.stringify(["--socket", "/tmp/opensky-selected.sock", "status"]),
     } });
     assert.equal((await driver.status()).running, true);
+    assert.equal((await driver.permissionStatus())?.name, "check_permissions");
   });
 
   it("does not fall back when an explicit Cua app bundle is missing", async () => {

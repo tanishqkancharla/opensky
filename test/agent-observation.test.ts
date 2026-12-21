@@ -62,3 +62,11 @@ test("tokenless, duplicate and changed-identity rows cannot dispatch stale input
   view.update({ elements: [{ ...save, element_token: undefined }] });
   assert.throws(() => view.resolve({name:"Save"}), /token/i);
 });
+
+test("unchanged duplicate chrome does not flood diffs or expose stale indices", () => {
+  const view = new AgentObservation();
+  const elements = [1,2,3].map(element_index => ({role:"AXButton",element_index,element_token:"s:"+element_index}));
+  view.update({elements});
+  assert.equal(view.update({elements}), "No change");
+  assert.throws(() => view.resolve(1), /stale/i);
+});

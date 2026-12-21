@@ -9,6 +9,7 @@ export interface AgentSelector {
 
 interface Row {
   id: number;
+  sourceIndex: number;
   key: string;
   role: string;
   name: string;
@@ -54,6 +55,7 @@ function uniqueKeys<T extends { key: string }>(rows: Iterable<T>) {
 /** One instance per exact window. No driver tokens appear in model-facing text. */
 export class AgentObservation {
   private rows = new Map<number, Row>();
+  private readonly ambiguous = new Set<number>();
   private nextId = 0;
   private fresh = true;
   private readonly maxChars: number;
@@ -89,13 +91,21 @@ export class AgentObservation {
     });
     const before = uniqueKeys(previous.values());
     const after = uniqueKeys(incoming);
+    // Match visually identical duplicate rows only for rendering. Never
+    // silently rebind their old numeric handles to a different control.
+    const byIndex = new Map([...previous.values()].map(row => [row.sourceIndex, row]));
+    this.ambiguous.clear();
     const initial = this.nextId === 0;
     const rows = new Map<number, Row>();
     for (const item of incoming) {
-      const old = after.get(item.key) && before.get(item.key);
+      const sameSlot = byIndex.get(item.index);
+      const duplicate = !full && after.get(item.key) === null && before.get(item.key) === null &&
+        sameSlot?.key === item.key && sameSlot.line === sameSlot.id + " " + item.summary;
+      const old = duplicate ? sameSlot : after.get(item.key) && before.get(item.key);
       const id = old?.id ?? (initial ? item.index : this.nextId++);
       this.nextId = Math.max(this.nextId, id + 1);
-      rows.set(id, { ...item, id, line: `${id} ${item.summary}` });
+      if (duplicate) this.ambiguous.add(id);
+      rows.set(id, { ...item, sourceIndex:item.index, id, line: `${id} ${item.summary}` });
     }
 
     const lines: string[] = [];
@@ -135,7 +145,7 @@ export class AgentObservation {
     let row: Row | undefined;
     if (typeof target === "number") {
       row = this.rows.get(target);
-      if (!row) throw new OpenSkyError(`Stale index ${target}. Refresh the window state.`, "stale_element");
+      if (!row || this.ambiguous.has(target)) throw new OpenSkyError(`Stale index ${target}. Refresh the window state.`, "stale_element");
     } else {
       const role = roleName(target?.role);
       const name = text(target?.name).toLowerCase();

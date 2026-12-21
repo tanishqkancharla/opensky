@@ -154,7 +154,7 @@ describe("parseDriverRefusal", () => {
       return true;
     });
     assert.equal(calls.length, 1);
-    assert.equal(calls[0][2], "browser_pointer");
+    assert.equal(calls[0][1], "browser_pointer");
   });
 
   it("never treats unstructured session-recovery prose as permission to replay", async () => {
@@ -174,7 +174,7 @@ describe("parseDriverRefusal", () => {
       transport.execDriver = async args => { calls.push(args); return reply; };
       await assert.rejects(driver.call("type_text", { text: "contract fixture" }));
       assert.equal(calls.length, 1, "only a structured pre-dispatch refusal can authorize replay");
-      assert.equal(calls[0][2], "type_text");
+      assert.equal(calls[0][1], "type_text");
     }
   });
 
@@ -201,8 +201,8 @@ describe("parseDriverRefusal", () => {
       const call = driver.call("get_window_state", { session: requestedSession });
       if (expectedCalls === 3) {
         await call;
-        assert.equal(calls[1][2], "start_session");
-        assert.deepEqual(JSON.parse(calls[1][3]), { session: "unit-session" });
+        assert.equal(calls[1][1], "start_session");
+        assert.deepEqual(JSON.parse(calls[1][2]), { session: "unit-session" });
         assert.deepEqual(calls[2], calls[0]);
       } else await assert.rejects(call, OpenSkyError);
       assert.equal(calls.length, expectedCalls);

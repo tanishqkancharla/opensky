@@ -217,7 +217,12 @@ export class CuaDriverClient implements DriverClient {
     const binary = await this.resolveBinary();
     if (!binary) return null;
     await this.verifyBinary(binary);
-    const result = await this.exec(binary, this.withSocket(["permissions", "status", "--json"]), 4_000);
+    // permissions status always addresses the default app, never an explicit socket.
+    const env = this.options.env ?? process.env;
+    if (this.options.socket || env.OPENSKY_DRIVER_SOCKET || env.CUA_DRIVER_SOCKET) {
+      return asRecord((await this.call("check_permissions")).structured) ?? null;
+    }
+    const result = await this.exec(binary, ["permissions", "status", "--json"], 4_000);
     try {
       return JSON.parse(result.stdout) as Record<string, unknown>;
     } catch {
@@ -339,7 +344,7 @@ export class CuaDriverClient implements DriverClient {
   }
 
   private callArgs(tool: string, args: Record<string, unknown>): string[] {
-    return this.withSocket(["call", "--raw", tool, JSON.stringify(args)]);
+    return this.withSocket(["call", tool, JSON.stringify(args)]);
   }
 
   private withSocket(args: string[]): string[] {

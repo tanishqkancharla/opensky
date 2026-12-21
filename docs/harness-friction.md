@@ -6904,3 +6904,31 @@ first installed V8 promise hooks. Strict setup now exercises the actual
 promise-context dependency before admitting a cell. The isolated strict
 runtime probe reports unsupported on this host. Use Node for strict evaluation.
 This does not change ordinary trusted REPL execution.
+
+### UP-03 — Live upstream CLI and compact observations (live-confirmed, macOS)
+
+The 0.82.1 CLI rejected the old call --raw flag. Its permissions status
+command also rejected --socket and would otherwise have checked the installed
+0.52.0 app. Use the default structured call output and route explicit-socket
+checks through check_permissions. The installed CLI and MCP probes and
+SkyBench's two-stage selection exercised these paths. See the
+[benchmark](live-gui-benchmark.md) and driver-install and window-state tests.
+
+Three indistinguishable system buttons produced six spurious diff rows
+after a single click. Retain visually identical duplicates at the same
+source position only for diff rendering. Reject their old numeric handles
+until a full refresh. This is deliberately conservative when identity is
+unavailable. See test/agent-observation.test.ts. No new Linux, Windows or
+screenshot acceptance is implied.
+
+### UP-04 — Separating test infrastructure from task failures (macOS)
+
+The initial exec pilot could not process tool approvals. The measured
+controller uses per-call requests on Codex app-server. Early guard code
+rejected valid raw getApp({pid,windowId}) calls and shorthand run_steps
+batches. test/live-scope.test.ts now covers both and mismatched targets.
+The test application also removed its own status control when advancing a
+screen. The receipt proved that the input had succeeded while observation
+could not confirm it. SkyBench now retains that control. Affected runs and
+reruns are separated in the [benchmark](live-gui-benchmark.md). Raw events
+remain local because they contain host metadata.

@@ -1,0 +1,57 @@
+"""Create an auditable summary without recording account IDs or model transcripts."""
+import json
+import sys
+from pathlib import Path
+from statistics import mean
+
+def records(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+def collect(directory):
+    for row in records(directory / "results.jsonl"):
+        name = row["task"] + "-" + row["arm"]
+        events = records(directory / (name + ".jsonl"))
+        steps = [e["params"]["tokenUsage"]["total"] for e in events
+                 if e.get("method") == "thread/tokenUsage/updated"]
+        items = [e["params"]["item"] for e in events if e.get("method") == "item/completed"]
+        calls = [i for i in items if i["type"] == "mcpToolCall"]
+        assert all(i["type"] in ("userMessage", "agentMessage", "mcpToolCall", "reasoning") for i in items), name
+        assert all(i["server"] == "desktop" for i in calls), name
+        assert steps and steps[-1] == row["usage"] and row["rc"] == "completed", name
+        assert all(a["totalTokens"] < b["totalTokens"] for a,b in zip(steps,steps[1:])), name
+        assert len(calls) == row["calls"], name
+        durations = [c["durationMs"] for c in calls]
+        # Verify that a tool result actually showed the expected status.
+        expected = {"choice":"Mango", "route":"Madrid Afternoon", "form":"Cedar"}[row["task"]]
+        visible = any("Submitted " + expected in json.dumps(c.get("result")) for c in calls)
+        assert row["success"] == (row["actual"] == expected)
+        yield {
+            "task": row["task"], "arm": row["arm"], "success": row["success"],
+            "status_seen": visible, "answer": row["answer"], "receipt": row["actual"],
+            "seconds": row["wall_s"], "tool_seconds": round(sum(durations)/1000,3),
+            "model_steps": len(steps), "tools": [c["tool"] for c in calls],
+            "call_ms": durations,
+            "result_chars": [sum(len(block.get("text", "")) for block in
+                                 (c.get("result") or {}).get("content", [])) for c in calls],
+            "tool_errors": sum(bool(c.get("error") or (c.get("result") or {}).get("isError")) for c in calls),
+            "usage": row["usage"], "step_tokens": [s["totalTokens"] - (steps[i-1]["totalTokens"] if i else 0)
+                                                  for i,s in enumerate(steps)],
+        }
+
+if __name__ == "__main__":
+    rows = list(collect(Path(sys.argv[1])))
+    for arm in ("sky", "raw", "native"):
+        runs = [r for r in rows if r["arm"] == arm]
+        if not runs:
+            continue
+        print(arm, len(runs), "runs", sum(r["success"] for r in runs), "passed")
+        for metric in ("seconds", "tool_seconds", "model_steps"):
+            print(metric, round(mean(r[metric] for r in runs),3))
+        for metric in ("totalTokens", "cachedInputTokens", "outputTokens"):
+            print(metric, round(mean(r["usage"][metric] for r in runs),1))
+        print("uncached input + output", round(mean(
+            r["usage"]["totalTokens"] - r["usage"]["cachedInputTokens"] for r in runs),1))
+        print("result characters", round(mean(sum(r["result_chars"]) for r in runs),1))
+        print("calls", round(mean(len(r["tools"]) for r in runs),2))
+    if len(sys.argv)>2:
+        Path(sys.argv[2]).write_text(json.dumps(rows, indent=2)+"\n")

@@ -1,0 +1,392 @@
+[
+  {
+    "task": "choice",
+    "arm": "sky",
+    "success": true,
+    "status_seen": true,
+    "answer": "Mango",
+    "receipt": "Mango",
+    "seconds": 12.349,
+    "tool_seconds": 0.512,
+    "model_steps": 4,
+    "tools": [
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      156,
+      356
+    ],
+    "result_chars": [
+      286,
+      43
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 47590,
+      "inputTokens": 47434,
+      "cachedInputTokens": 46756,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 156,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11661,
+      11849,
+      12013,
+      12067
+    ]
+  },
+  {
+    "task": "choice",
+    "arm": "raw",
+    "success": true,
+    "status_seen": true,
+    "answer": "Mango",
+    "receipt": "Mango",
+    "seconds": 19.213,
+    "tool_seconds": 0.472,
+    "model_steps": 7,
+    "tools": [
+      "run_script",
+      "get_window_state",
+      "run_steps",
+      "run_script",
+      "get_window_state"
+    ],
+    "call_ms": [
+      106,
+      43,
+      2,
+      303,
+      18
+    ],
+    "result_chars": [
+      301,
+      1183,
+      58,
+      177,
+      1191
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 149428,
+      "inputTokens": 149123,
+      "cachedInputTokens": 133892,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 305,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11693,
+      21748,
+      22086,
+      23044,
+      23152,
+      23398,
+      24307
+    ]
+  },
+  {
+    "task": "choice",
+    "arm": "native",
+    "success": true,
+    "status_seen": true,
+    "answer": "Mango",
+    "receipt": "Mango",
+    "seconds": 20.933,
+    "tool_seconds": 9.107,
+    "model_steps": 5,
+    "tools": [
+      "js",
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      5307,
+      2546,
+      1254
+    ],
+    "result_chars": [
+      20366,
+      314,
+      28
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 79191,
+      "inputTokens": 79020,
+      "cachedInputTokens": 69822,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 171,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11657,
+      12929,
+      18095,
+      18230,
+      18280
+    ]
+  },
+  {
+    "task": "form",
+    "arm": "raw",
+    "success": true,
+    "status_seen": true,
+    "answer": "Cedar",
+    "receipt": "Cedar",
+    "seconds": 13.469,
+    "tool_seconds": 0.548,
+    "model_steps": 4,
+    "tools": [
+      "run_script",
+      "run_script"
+    ],
+    "call_ms": [
+      98,
+      450
+    ],
+    "result_chars": [
+      2137,
+      2402
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 81785,
+      "inputTokens": 81587,
+      "cachedInputTokens": 65645,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 198,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11687,
+      21743,
+      23328,
+      25027
+    ]
+  },
+  {
+    "task": "form",
+    "arm": "native",
+    "success": true,
+    "status_seen": true,
+    "answer": "Cedar",
+    "receipt": "Cedar",
+    "seconds": 25.76,
+    "tool_seconds": 11.996,
+    "model_steps": 6,
+    "tools": [
+      "js",
+      "js",
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      5248,
+      2095,
+      2343,
+      2310
+    ],
+    "result_chars": [
+      20236,
+      58,
+      380,
+      28
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 97578,
+      "inputTokens": 97342,
+      "cachedInputTokens": 88032,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 236,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11663,
+      12930,
+      18073,
+      18184,
+      18339,
+      18389
+    ]
+  },
+  {
+    "task": "form",
+    "arm": "sky",
+    "success": true,
+    "status_seen": true,
+    "answer": "Cedar",
+    "receipt": "Cedar",
+    "seconds": 12.551,
+    "tool_seconds": 0.882,
+    "model_steps": 5,
+    "tools": [
+      "js",
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      128,
+      421,
+      333
+    ],
+    "result_chars": [
+      181,
+      29,
+      42
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 59727,
+      "inputTokens": 59527,
+      "cachedInputTokens": 58781,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 200,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11671,
+      11854,
+      11992,
+      12078,
+      12132
+    ]
+  },
+  {
+    "task": "route",
+    "arm": "native",
+    "success": true,
+    "status_seen": true,
+    "answer": "Madrid Afternoon",
+    "receipt": "Madrid Afternoon",
+    "seconds": 26.984,
+    "tool_seconds": 13.964,
+    "model_steps": 6,
+    "tools": [
+      "js",
+      "js",
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      6936,
+      2764,
+      1775,
+      2489
+    ],
+    "result_chars": [
+      20269,
+      400,
+      324,
+      28
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 97740,
+      "inputTokens": 97529,
+      "cachedInputTokens": 90482,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 211,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11672,
+      12939,
+      18073,
+      18246,
+      18380,
+      18430
+    ]
+  },
+  {
+    "task": "route",
+    "arm": "sky",
+    "success": true,
+    "status_seen": true,
+    "answer": "Madrid Afternoon",
+    "receipt": "Madrid Afternoon",
+    "seconds": 13.168,
+    "tool_seconds": 0.824,
+    "model_steps": 5,
+    "tools": [
+      "js",
+      "js",
+      "js"
+    ],
+    "call_ms": [
+      147,
+      353,
+      324
+    ],
+    "result_chars": [
+      195,
+      116,
+      54
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 59815,
+      "inputTokens": 59617,
+      "cachedInputTokens": 58832,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 198,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11673,
+      11861,
+      11994,
+      12116,
+      12171
+    ]
+  },
+  {
+    "task": "route",
+    "arm": "raw",
+    "success": true,
+    "status_seen": true,
+    "answer": "Madrid Afternoon",
+    "receipt": "Madrid Afternoon",
+    "seconds": 14.707,
+    "tool_seconds": 0.799,
+    "model_steps": 6,
+    "tools": [
+      "run_script",
+      "get_window_state",
+      "run_steps",
+      "run_steps"
+    ],
+    "call_ms": [
+      96,
+      48,
+      328,
+      327
+    ],
+    "result_chars": [
+      301,
+      924,
+      858,
+      624
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 126239,
+      "inputTokens": 125981,
+      "cachedInputTokens": 113009,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 258,
+      "reasoningOutputTokens": 0
+    },
+    "step_tokens": [
+      11696,
+      21746,
+      22084,
+      22833,
+      23653,
+      24227
+    ]
+  }
+]

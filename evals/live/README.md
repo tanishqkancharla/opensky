@@ -1,0 +1,83 @@
+# SkyBench on macOS
+
+This small benchmark measures agent behavior on live, disposable AppKit windows.
+It needs a GUI login, an authorized Cua Driver, the bundled Codex Computer Use
+plugin, an authenticated Codex CLI with access to the selected model, Node,
+Python 3 and Swift. It consumes model usage. Close any existing SkyBench windows
+before running. No task needs your own documents or browser profile.
+
+## Prepare
+
+From the repository root run `npm ci`. Place the verified upstream
+CuaDriver.app bundle at `.tmp/live/CuaDriver.app` (a symlink is fine).
+The recorded run used [0.82.1 for Apple Silicon](https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.82.1).
+The GitHub archive `cua-driver-rs-0.82.1-darwin-arm64.tar.gz` had SHA-256
+`cee062a47806f6b38ede6dba5847e2f6060712675478a26e67ef3a2c9abc0a8e`.
+
+```sh
+mkdir -p .tmp/live/SkyBench.app/Contents/MacOS /tmp/opensky-live-821-work
+cp evals/live/Info.plist .tmp/live/SkyBench.app/Contents/
+swiftc evals/live/SkyBench.swift -o .tmp/live/SkyBench.app/Contents/MacOS/SkyBench
+cd .tmp/live
+codesign --verify --deep --strict "$(realpath CuaDriver.app)"
+driver="$PWD/CuaDriver.app/Contents/MacOS/cua-driver"
+socket=/tmp/opensky-live-821.sock
+"$driver" --version
+open -gn "$(realpath CuaDriver.app)" --args serve --socket "$socket" \
+  --pid-file /tmp/opensky-live-821.pid --no-overlay --no-automation-prompts
+"$driver" --socket "$socket" call check_permissions '{}'
+```
+
+Wait for startup if necessary. Check the reported executable and both grants.
+Use a dedicated socket, leave standard permission mode enabled and keep the
+working directory empty of unrelated files. The script expects the bundled
+plugin at `~/.codex/plugins/cache/openai-bundled/unified-computer-use/*/.mcp.json`.
+
+## Run and inspect
+
+```sh
+python3 -u ../../evals/live/run.py scored
+python3 ../../evals/live/summary.py scored scored-summary.json
+"$driver" --socket "$socket" stop
+```
+
+Each run directory must be new. To debug one arm append a name such as
+`form-sky` to the run command. Keep diagnostic runs separate from measured
+trials. The controller closes each fixture process in a finally block.
+Raw events and traces can contain private host metadata. Keep them local.
+The summary exports aggregate usage, model step counts, tool timing and
+synthetic task outcomes without session IDs.
+
+## Design
+
+- Each trial has one user prompt, a new ephemeral Codex app-server thread,
+  one scoped desktop MCP server and a freshly launched test window.
+- SkyBench writes the selected value to a separate receipt when its AppKit
+  handler runs. The grader requires an exact value and independently checks
+  for the submitted status in returned tool content.
+- OpenSky runs its built agent in the persistent AsyncRepl. Raw Cua Driver
+  uses its original MCP tools, including run_script and run_steps. Native
+  uses the installed unified Computer Use plugin's JS tool. A shared proxy
+  limits exposed tools and JS calls to the fixture workflow. This is a task
+  guard for trusted local experiments, not a general-purpose sandbox.
+- The controller handles matching per-call desktop requests and low-risk
+  SkyBench app requests. It never requests permanent permission. Native
+  service review and completion calls stay in the measured time.
+- Wall time includes starting the agent server, model inference, MCP
+  initialization, interaction, response and agent shutdown. App launch,
+  grading and shared driver startup are excluded. Tool time sums app-server
+  durations and includes any tool-side approvals.
+- Agent turns are individual inference steps counted from increasing
+  thread/tokenUsage/updated totals. A commentary step or final answer counts.
+  The entire trial is one user turn. Token totals include cached input.
+  Each attempt has a 120-second watchdog. An incomplete attempt needs
+  separate review and must not be silently dropped.
+
+## Recorded comparison
+
+The [live report](../../docs/live-gui-benchmark.md) describes the interrupted
+diagnostic block, the complete matrix and the matched selection rerun.
+`python3 evals/live/compare.py` from the project root reproduces its two tables
+from the checked-in summaries. For a fresh campaign, use a new directory and
+run all nine arms. Only use compare.py's block substitution when reproducing
+the specific recorded comparison.
