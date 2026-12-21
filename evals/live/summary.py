@@ -34,7 +34,17 @@ def collect(directory):
         expected = {"choice":"Mango", "route":"Madrid Afternoon", "form":"Cedar"}[row["task"]]
         visible = any("Submitted " + expected in json.dumps(c.get("result")) for c in calls)
         assert row["success"] == (row["actual"] == expected)
+        extra = {}
+        if row["arm"] == "pi":
+            inner = records(directory / (name + ".trace.inner"))
+            nested = [e for e in inner if "call" in e]
+            done = {e["done"]: e for e in inner if "done" in e}
+            assert nested and len(nested) == len(done)
+            assert all(e["call"] in done for e in nested)
+            extra["mcp_tools"] = [e["name"] for e in nested]
+            extra["mcp_errors"] = sum(bool(e.get("error")) for e in done.values())
         yield {
+            **extra,
             "task": row["task"], "arm": row["arm"], "success": row["success"],
             "status_seen": visible, "answer": row["answer"], "receipt": row["actual"],
             "seconds": row["wall_s"], "tool_seconds": round(sum(durations)/1000,3),
@@ -49,11 +59,11 @@ def collect(directory):
 
 if __name__ == "__main__":
     rows = list(collect(Path(sys.argv[1])))
-    for arm in ("sky", "raw", "native"):
+    for arm in ("sky", "raw", "native", "pi"):
         runs = [r for r in rows if r["arm"] == arm]
         if not runs:
             continue
-        print(arm, len(runs), "runs", sum(r["success"] and r["status_seen"] for r in runs), "passed")
+        print(arm, len(runs), "runs", sum(r["success"] and r["status_seen"] and r["answer"] == r["receipt"] for r in runs), "passed")
         for metric in ("seconds", "tool_seconds", "model_steps"):
             print(metric, round(mean(r[metric] for r in runs),3))
         for metric in ("totalTokens", "cachedInputTokens", "outputTokens"):

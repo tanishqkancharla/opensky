@@ -6998,3 +6998,15 @@ stale controls, isolation, tab routing, images and session cleanup.
 **Live-confirmed.** A scripted MCP client completed the choice, form and
 route tasks in SkyBench on macOS with Cua Driver 0.82.1. This checks
 native behavior only. It measures neither model cost nor agent speed.
+
+### UP-11 — Compare Pi code mode at the model boundary
+
+**Live-confirmed.** A code-mode tool invocation can contain several desktop
+requests. Counting each as a model call inflates the interaction count.
+The proxy records both levels. Pi executed 14 scoped MCP requests in eight
+model tool calls on three verified SkyBench tasks. The grader now checks
+the final answer alongside the receipt and visible status. Raw Cua Driver
+explicitly selects its full MCP surface. The REPL stale-view retry and
+native indexed typing error remain in the [results](live-gui-benchmark.md).
+Pi used the shared Codex inference host because no Pi provider was signed
+in. Standalone Pi latency and prompt size remain unmeasured.

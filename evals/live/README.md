@@ -112,3 +112,38 @@ status, and compares every returned string in each pair. Only compare complete
 pairs from a successful run. `work_ms` includes agent creation, binding
 (`bind_ms`), actions and the final observation. `close_ms` measures shutdown
 separately. Launch, model inference and grading are excluded.
+
+## Pi code mode with OpenSky MCP
+
+Use the same preparation above. Install Pi separately so it stays out of
+the OpenSky runtime. From the repository root, with the dedicated driver
+running, run the two blocks serially.
+
+```sh
+npm install --prefix .tmp/pi-check @earendil-works/pi-coding-agent@1.10.0
+cd .tmp/live
+python3 -u ../../evals/live/run.py baselines
+python3 -u ../../evals/live/run.py pi-block choice-pi form-pi route-pi
+python3 ../../evals/live/summary.py baselines base.json
+python3 ../../evals/live/summary.py pi-block pi.json
+python3 -c 'import json; print(json.dumps(json.load(open("base.json")) + json.load(open("pi.json")), indent=2))' > matrix.json
+python3 ../../evals/live/compare.py "$PWD/matrix.json"
+CuaDriver.app/Contents/MacOS/cua-driver --socket /tmp/opensky-live-821.sock stop
+```
+
+The fourth arm embeds Pi's code-mode tool, sandbox and MCP extension in
+the same Codex app-server loop. The adapter passes each model-issued call
+to Pi with its tool ID and arguments. Pi talks to the built OpenSky CLI
+over stdio through a second fixture guard. Only SkyBench bindings are
+allowed. The guard resolves the name to the verified window ID and
+excludes screenshots and navigation. Pi has an isolated configuration
+per trial. It does not run a separate model or use your Pi login.
+
+The model sees Pi's code-mode instructions and a brief OpenSky usage hint,
+similar to the REPL's usage hint. This measures an embedded runtime,
+excluding standalone Pi's system prompt, tool discovery defaults and
+inference loop. Compare calls at the model boundary. Each Pi call can
+contain multiple MCP requests, recorded separately in `mcp_tools`.
+Keep the `.trace.inner` files until grading. A pass requires the AppKit
+receipt, the expected Submitted text in a tool result, and the exact
+final answer.

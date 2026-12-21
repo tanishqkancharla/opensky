@@ -1,5 +1,44 @@
 # Live macOS computer-use comparison
 
+## Pi code mode and OpenSky MCP
+
+All [12 fresh trials](../evals/live/codemode.json) passed on the same
+three AppKit tasks. Pi code mode used the fewest total tokens and raw
+Cua Driver finished fastest. Each row shows means per task.
+
+| Interface | Passed | Total tokens | Cached input | Output | Model steps | Tool calls | Tool time | Wall time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenSky REPL | 3/3 | 59,766 | 50,453 | 191 | 5.00 | 3.00 | 0.64 s | 12.02 s |
+| Cua Driver | 3/3 | 97,142 | 81,703 | 212 | 4.67 | 2.67 | 0.61 s | 10.56 s |
+| Codex Computer Use | 3/3 | 91,516 | 79,671 | 209 | 5.67 | 3.67 | 8.46 s | 20.16 s |
+| Pi code mode + OpenSky MCP | 3/3 | 57,265 | 55,729 | 269 | 4.67 | 2.67 | 0.74 s | 12.18 s |
+
+Pi 1.10.0 ran the JavaScript sandbox and MCP client. With no standalone
+Pi provider configured, the benchmark used Codex app-server 0.167.0-alpha.3.2
+for inference on all four arms (gpt-6.1-sol, low effort). This keeps
+the host and usage counters shared. It excludes standalone Pi's own
+prompt and agent loop. OpenSky was built from d5fcf2a with Cua Driver
+0.82.1. The [runner](../evals/live/README.md#pi-code-mode-with-opensky-mcp)
+limits actions to SkyBench. Each pass requires a correct AppKit receipt,
+visible Submitted text and the exact final answer.
+
+Pi issued 14 MCP requests inside eight code-mode calls. It returned a
+fresh view after typing before clicking Save. The REPL tried Save on a
+stale view and needed one extra model step to recover. Codex Computer Use
+recovered from unsupported indexed typing. Those retries count.
+
+The form alone accounts for Pi's 4.2% overall token advantage over the
+REPL. On selection and route, the two took equal steps and the REPL
+used slightly fewer tokens. Their mean wall times differed by 0.16 s.
+Pi used 41.1% fewer total tokens than raw Cua Driver and 37.4% fewer
+than Codex Computer Use.
+
+The nine baseline trials rotated order within task. Pi ran last as
+a separate block. Its cache was especially warm, averaging 1,536
+uncached input plus output tokens versus 9,314 for the REPL. One trial
+per cell and uncontrolled caching limit conclusions about costs and
+speed. Tool time includes approvals and excludes model inference.
+
 ## After the runtime refactor
 
 The [new nine-trial matrix](../evals/live/refactor.json) used the same model,

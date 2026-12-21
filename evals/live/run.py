@@ -24,6 +24,8 @@ def run_one(task,arm):
         j=json.dumps
         config='mcp_servers={desktop={command="node",args=['+j(str(server))+'],required=true,env={'+','.join(k+'='+j(v) for k,v in env.items())+'}}}'
         prompt='Use only the desktop MCP tools. Only operate the already open SkyBench test app. '+tasks[task][0]+' Verify the Submitted status in the UI, then reply only with the submitted value. Use text accessibility observations only, no screenshots. For JS use only direct awaited calls on cua and app, with simple literals and variable declarations. No shell, network, other apps or files.'
+        if arm == 'pi':
+            prompt=prompt.replace('For JS use only direct awaited calls on cua and app, with simple literals and variable declarations.', 'Use Pi code mode with only the opensky MCP tools.')
         start=time.monotonic()
         with (run/(name+'.jsonl')).open('w') as out,(run/(name+'.err')).open('w') as err:
             rc,final,usages=execute(config,model,prompt,out,err)
@@ -38,6 +40,7 @@ def run_one(task,arm):
         app.terminate()
         app.wait(timeout=5)
 arms=['sky','raw','native']
+if any(a.endswith('-pi') for a in sys.argv[2:]): arms.append('pi')
 for i,t in enumerate(tasks):
     for a in arms[i:]+arms[:i]:
         if len(sys.argv)==2 or t+'-'+a in sys.argv[2:]:run_one(t,a)
