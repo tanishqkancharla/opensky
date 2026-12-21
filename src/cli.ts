@@ -52,6 +52,7 @@ Environment:
   OPENSKY_SESSION                    helper session label (default unique per runtime)
   OPENSKY_REPL_TOKEN                 token for opensky serve (generated into repl.json)
   OPENSKY_DRIVER                    override helper binary path
+  OPENSKY_APP_PATH                  select an OpenSky.app build on macOS
   OPENSKY_DRIVER_BINARY             select a Cua Driver build (identity checked)
   CUA_DRIVER_PATH                   upstream binary override
   OPENSKY_DRIVER_APP_PATH           select a macOS Cua Driver app bundle
@@ -274,15 +275,18 @@ async function runDoctor(flags: Flags): Promise<number> {
 		(permissions?.accessibility !== true ||
 			permissions?.screen_recording !== true)
 	const ready = !!binary && status.running && !helperError && !needsPermissions
-	const next = !binary
-		? "Install upstream Cua Driver from https://github.com/trycua/cua/tree/main/libs/cua-driver or specify --driver <path>. Run opensky doctor again."
-		: helperError || !status.running
-			? "Check cua-driver status and the configured socket, then run opensky doctor again."
-			: needsPermissions
-				? "Check cua-driver permissions status. For missing Accessibility or Screen Recording, run cua-driver permissions grant, relaunch CuaDriver.app and rerun opensky doctor."
-				: repl
-					? "Run opensky eval 'await cua.listWindows()'."
-					: "Run opensky serve, then opensky eval 'await cua.listWindows()' in another terminal."
+	const next =
+		driver.host && !ready
+			? "Open OpenSky.app and review Accessibility and Screen Recording for OpenSky, then run opensky doctor."
+			: !binary
+				? "Install upstream Cua Driver from https://github.com/trycua/cua/tree/main/libs/cua-driver or specify --driver <path>. Run opensky doctor again."
+				: helperError || !status.running
+					? "Check cua-driver status and the configured socket, then run opensky doctor again."
+					: needsPermissions
+						? "Check cua-driver permissions status. For missing Accessibility or Screen Recording, run cua-driver permissions grant, relaunch CuaDriver.app and rerun opensky doctor."
+						: repl
+							? "Run opensky eval 'await cua.listWindows()'."
+							: "Run opensky serve, then opensky eval 'await cua.listWindows()' in another terminal."
 	const report = {
 		ready,
 		target: process.platform,
@@ -299,7 +303,7 @@ async function runDoctor(flags: Flags): Promise<number> {
 		process.stdout.write(JSON.stringify(report) + "\n")
 	} else {
 		process.stdout.write(
-			`Cua Driver ${ready ? "ready" : "needs setup"}${binary ? " (" + binary + ")" : ""}\n`,
+			`${driver.host ? "OpenSky" : "Cua Driver"} ${ready ? "ready" : "needs setup"}${binary ? " (" + binary + ")" : ""}\n`,
 		)
 		if (helperError) process.stderr.write(helperError + "\n")
 		process.stdout.write(next + "\n")

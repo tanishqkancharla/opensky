@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process"
-import { constants } from "node:fs"
+import { constants, existsSync } from "node:fs"
 import { access, realpath } from "node:fs/promises"
 import { homedir } from "node:os"
 import { basename, delimiter, dirname, join } from "node:path"
@@ -72,7 +72,38 @@ export class CuaDriverClient implements DriverClient {
 
 	private readonly callTimeoutMs: number | null
 
+	readonly host?: string
+	readonly socket?: string
+
 	constructor(private readonly options: CuaDriverOptions = {}) {
+		const env = options.env ?? process.env
+		this.socket =
+			options.socket ?? env.OPENSKY_DRIVER_SOCKET ?? env.CUA_DRIVER_SOCKET
+		if (
+			detectTarget() === "mac" &&
+			!this.socket &&
+			!this.binaryOverride() &&
+			!this.configuredAppPath()
+		) {
+			this.host =
+				env.OPENSKY_APP_PATH ||
+				[
+					"/Applications/OpenSky.app",
+					join(homedir(), "Applications/OpenSky.app"),
+				].find((path) =>
+					existsSync(
+						join(
+							path,
+							"Contents/Helpers/CuaDriver.app/Contents/MacOS/cua-driver",
+						),
+					),
+				)
+			if (this.host)
+				this.socket = join(
+					homedir(),
+					"Library/Application Support/OpenSky/driver.sock",
+				)
+		}
 		this.callTimeoutMs = operationTimeoutMs(options.timeoutMs)
 	}
 
@@ -225,6 +256,11 @@ export class CuaDriverClient implements DriverClient {
 	async ensureHelper(): Promise<string> {
 		const existing = await this.resolveBinary()
 		if (existing) return this.verifyBinary(existing)
+		if (this.host)
+			throw driverError(
+				`Missing bundled driver in ${this.host}. Rebuild OpenSky.app.`,
+				"driver_unavailable",
+			)
 		const override = this.binaryOverride()
 		if (override) {
 			throw driverError(
@@ -320,6 +356,7 @@ export class CuaDriverClient implements DriverClient {
 		stderr: string
 		code: number
 	}> {
+		if (this.host) return this.exec("/usr/bin/open", [this.host], 4000)
 		const binary = await this.ensureHelper()
 		return this.exec(binary, this.withSocket(["permissions", "grant"]), 120_000)
 	}
@@ -329,12 +366,7 @@ export class CuaDriverClient implements DriverClient {
 		if (!binary) return null
 		await this.verifyBinary(binary)
 		// permissions status always addresses the default app, never an explicit socket.
-		const env = this.options.env ?? process.env
-		if (
-			this.options.socket ||
-			env.OPENSKY_DRIVER_SOCKET ||
-			env.CUA_DRIVER_SOCKET
-		) {
+		if (this.socket) {
 			return asRecord((await this.call("check_permissions")).structured) ?? null
 		}
 		const result = await this.exec(
@@ -375,7 +407,11 @@ export class CuaDriverClient implements DriverClient {
 				: []),
 		]
 		const target = detectTarget()
-		if (target === "mac") {
+		if (this.host) {
+			const result = await this.exec("/usr/bin/open", ["-g", this.host], 4000)
+			if (result.code !== 0)
+				throw driverError("Could not open OpenSky.app. " + result.stderr)
+		} else if (target === "mac") {
 			const appPath = await appBundleForDriver(binary)
 			// Reuse an in-flight helper launch. `open -n` creates competing daemon
 			// instances when multiple first-run commands arrive together.
@@ -422,6 +458,10 @@ export class CuaDriverClient implements DriverClient {
 			}
 			await sleep(200)
 		}
+		if (this.host)
+			throw driverError(
+				"Open OpenSky.app to finish setup, then run opensky doctor.",
+			)
 		throw driverError(`Timed out waiting for Cua Driver. ${PERMISSION_HELP}`)
 	}
 
@@ -467,6 +507,7 @@ export class CuaDriverClient implements DriverClient {
 	}
 
 	private configuredAppPath(): string | undefined {
+		if (this.host) return join(this.host, "Contents/Helpers/CuaDriver.app")
 		const env = this.options.env ?? process.env
 		return (
 			this.options.appPath ||
@@ -500,11 +541,7 @@ export class CuaDriverClient implements DriverClient {
 	}
 
 	private withSocket(args: string[]): string[] {
-		const env = this.options.env ?? process.env
-		const socket =
-			this.options.socket ?? env.OPENSKY_DRIVER_SOCKET ?? env.CUA_DRIVER_SOCKET
-		if (!socket) return args
-		return ["--socket", socket, ...args]
+		return this.socket ? ["--socket", this.socket, ...args] : args
 	}
 
 	private async execDriver(args: string[], timeoutMs: number | null) {

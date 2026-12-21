@@ -25,7 +25,9 @@
     "prepare": "tsc",
     "test:agent": "node --import tsx --test test/agent*.test.ts test/cli.test.ts test/driver-install.test.ts test/driver-assets.test.ts",
     "format": "oxfmt --write src test/agent*.test.ts test/cli.test.ts",
-    "format:check": "oxfmt --check src test/agent*.test.ts test/cli.test.ts"
+    "format:check": "oxfmt --check src test/agent*.test.ts test/cli.test.ts",
+    "build:mac": "bash macos/build.sh",
+    "icon": "node macos/icon.mjs"
   },
   "keywords": [
     "computer-use",
@@ -46,6 +48,7 @@
     "url": "https://github.com/tanishqkancharla/opensky/issues"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.13.10",
     "oxfmt": "^0.54.0",
     "tsx": "^4.23.13",

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="pointer" d="M256 379
+      C230 286 286 230 379 256
+      C483 285 624 338 711 384
+      C758 409 774 437 774 475
+      C774 526 736 555 682 571
+      C619 589 589 619 571 682
+      C555 736 526 774 475 774
+      C437 774 409 758 384 711
+      C338 624 285 483 256 379Z"/>
+    <linearGradient id="glass" x1="18%" y1="0%" x2="68%" y2="92%">
+      <stop stop-color="white" stop-opacity=".91"/>
+      <stop offset=".22" stop-color="#e0f6ff" stop-opacity=".57"/>
+      <stop offset=".65" stop-color="#a2e4ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#f1ffff" stop-opacity=".76"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="25%" y1="6%" x2="67%" y2="93%">
+      <stop stop-color="white"/>
+      <stop offset=".4" stop-color="#f8ffff" stop-opacity=".68"/>
+      <stop offset=".62" stop-color="#81dfff"/>
+      <stop offset=".83" stop-color="#efffff"/>
+      <stop offset="1" stop-color="#9dfaff"/>
+    </linearGradient>
+    <linearGradient id="caustic" x1="10%" y1="10%" x2="80%" y2="90%">
+      <stop stop-color="white" stop-opacity=".96"/>
+      <stop offset=".40" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".60" stop-color="#d3fcff" stop-opacity=".18"/>
+      <stop offset=".79" stop-color="white" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#76faff" stop-opacity=".14"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="frost"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <clipPath id="lens"><use xlink:href="#pointer"/></clipPath>
+  </defs>
+  <g transform="translate(27 15)">
+    <use xlink:href="#pointer" y="34" fill="#001466" opacity=".50" filter="url(#soft)"/>
+    <use xlink:href="#pointer" y="11" fill="#052f99" opacity=".42" filter="url(#glow)"/>
+    <g clip-path="url(#lens)">
+      <!-- Refract the background into the lens and soften fine cloud detail. -->
+      <use xlink:href="#sky" transform="translate(138 -110) scale(.90)" filter="url(#frost)"/>
+      <use xlink:href="#pointer" fill="url(#glass)"/>
+      <use xlink:href="#pointer" y="-8" fill="none" stroke="#3eeaff" stroke-width="18" filter="url(#glow)" opacity=".72"/>
+      <use xlink:href="#pointer" fill="none" stroke="white" stroke-width="27" opacity=".52" filter="url(#glow)"/>
+      <use xlink:href="#pointer" y="8" fill="none" stroke="white" stroke-width="9" opacity=".52" filter="url(#glow)"/>
+      <use xlink:href="#pointer" transform="translate(16 14) scale(.958)" fill="none" stroke="url(#caustic)" stroke-width="9" filter="url(#frost)"/>
+      <use xlink:href="#pointer" transform="translate(15 13) scale(.958)" fill="none" stroke="url(#caustic)" stroke-width="2.5"/>
+      <use xlink:href="#pointer" y="-9" fill="none" stroke="#008dff" stroke-width="8" opacity=".52" filter="url(#frost)"/>
+    </g>
+    <use xlink:href="#pointer" fill="none" stroke="url(#edge)" stroke-width="5"/>
+  </g>
+</svg>

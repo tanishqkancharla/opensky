@@ -112,18 +112,13 @@ export class StdioMcpDriverClient implements DriverClient {
 	constructor(options: StdioMcpDriverOptions = {}) {
 		this.env = { ...(options.env ?? process.env) }
 		this.target = exactTarget(options.target ?? detectTarget())
-		this.socket = explicitSocket(
-			options.socket ??
-				this.env.OPENSKY_DRIVER_SOCKET ??
-				this.env.CUA_DRIVER_SOCKET,
-		)
 		this.session = optionalNonemptyString(options.session, "session")
 		this.helper = new CuaDriverClient({
 			...options,
 			env: this.env,
 			session: this.session,
-			socket: this.socket,
 		})
+		this.socket = explicitSocket(this.helper.socket)
 		this.maxLineBytes = positiveInteger(
 			options.maxLineBytes,
 			DEFAULT_MAX_LINE_BYTES,
