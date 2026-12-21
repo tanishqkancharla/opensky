@@ -77,19 +77,19 @@ const cursor = `
     <stop offset="1" stop-color="#87f6ff"/>
   </linearGradient>
   <radialGradient id="dome" cx=".27" cy=".16" r=".82">
-    <stop stop-color="white" stop-opacity=".43"/>
+    <stop stop-color="white" stop-opacity=".26"/>
     <stop offset=".6" stop-color="#e5fbff" stop-opacity=".04"/>
     <stop offset=".83" stop-color="#0143cb" stop-opacity=".20"/>
     <stop offset="1" stop-color="#16ceff" stop-opacity=".21"/>
   </radialGradient>
   <linearGradient id="glass" x1="0" y1="0" x2=".65" y2="1">
-    <stop stop-color="white" stop-opacity=".61"/>
+    <stop stop-color="white" stop-opacity=".44"/>
     <stop offset=".42" stop-color="#dcfaff" stop-opacity=".28"/>
     <stop offset=".78" stop-color="#84dfff" stop-opacity=".17"/>
     <stop offset="1" stop-color="white" stop-opacity=".42"/>
   </linearGradient>
   <linearGradient id="rim" x1=".2" y1="0" x2=".7" y2=".97">
-    <stop stop-color="white"/>
+    <stop stop-color="#daefff" stop-opacity=".78"/>
     <stop offset=".3" stop-color="#bdefff" stop-opacity=".72"/>
     <stop offset=".54" stop-color="#5ce2ff" stop-opacity=".38"/>
     <stop offset=".79" stop-color="white"/>
@@ -105,8 +105,8 @@ const cursor = `
   <image width="1024" height="1024" xlink:href="data:image/png;base64,${lens}"/>
   <use xlink:href="#pointer" fill="url(#glass)"/>
   <use xlink:href="#pointer" fill="url(#dome)"/>
-  <path d="M296 374 Q296 277 414 296 Q318 306 296 374" fill="white" opacity=".93" filter="url(#polish)"/>
-  <path d="M424 299 Q524 327 617 375 Q502 333 424 299" fill="white" opacity=".63" filter="url(#polish)"/>
+  <path d="M296 374 Q296 277 414 296 Q318 306 296 374" fill="white" opacity=".22" filter="url(#polish)"/>
+  <path d="M424 299 Q524 327 617 375 Q502 333 424 299" fill="white" opacity=".36" filter="url(#polish)"/>
   <path d="M713 430 Q792 467 761 524 Q774 480 713 430" fill="white" opacity=".84" filter="url(#polish)"/>
   <path d="M427 718 Q480 798 548 743 Q479 820 427 718" fill="#bcffff" filter="url(#glow)"/>
   <use xlink:href="#pointer" fill="none" stroke="url(#rim)" stroke-width="23" filter="url(#glow)"/>

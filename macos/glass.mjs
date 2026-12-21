@@ -96,7 +96,8 @@ export function specular(pixels, { offsets, surface }) {
 		const dot = (0.6 * dx + 0.8 * dy) / length
 		const edge = Math.exp(-(((surface[i] - 0.588) / 0.033) ** 2))
 		const sheen = Math.exp(-(((surface[i] - 0.65) / 0.15) ** 2))
-		const light = (0.65 * edge + 0.32 * sheen) * Math.abs(dot) ** 5
+		const intensity = dot < 0 ? 0.32 : 1
+		const light = intensity * (0.65 * edge + 0.32 * sheen) * Math.abs(dot) ** 5
 		for (let c = 0; c < 3; c++) {
 			const j = i * 4 + c
 			pixels[j] = Math.round(pixels[j] + (255 - pixels[j]) * light)
