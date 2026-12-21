@@ -6951,3 +6951,13 @@ runtime and SkyBench scope rules. Fork-specific evaluation tools, their
 dependencies and CI jobs are retired. This removes their historical platform
 coverage. For the old SDK, suites and CI definitions, use commit 56a5582.
 The replacement Node jobs use fixtures and cannot establish live GUI support.
+
+### UP-07 — Recovered tool errors in SkyBench summaries
+
+**Live-confirmed.** During the post-refactor form trial the native provider
+rejected indexed typing on macOS. The agent recovered and verified Cedar.
+The proxy trace recorded the error while the app-server result exposed plain
+text. The summary originally counted zero errors. It now joins serial requests
+to proxy replies by ID, counts a failed call once across both layers and uses
+both the receipt and UI status for printed pass counts. The new matrix records
+one native form error. Historical summaries retain their original accounting.

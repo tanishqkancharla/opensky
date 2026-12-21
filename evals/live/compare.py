@@ -1,5 +1,6 @@
 """Print the matched trial table, using the complete repeated selection block."""
 import json
+import sys
 from pathlib import Path
 from statistics import mean
 
@@ -14,7 +15,9 @@ def matched():
     return rows
 
 if __name__ == "__main__":
-    rows = matched()
+    rows = matched() if len(sys.argv) == 1 else json.loads(Path(sys.argv[1]).read_text())
+    expected = {(task,arm) for task in ("choice","form","route") for arm in ("sky","raw","native")}
+    assert len(rows) == 9 and {(r["task"], r["arm"]) for r in rows} == expected
     names = {"sky": "OpenSky", "raw": "Cua Driver", "native": "Codex Computer Use"}
     print("| Interface | Passed | Total tokens | Cached input | Output | Model steps | Tool calls | Tool time | Wall time |")
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")

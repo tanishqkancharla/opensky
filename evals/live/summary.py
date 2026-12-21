@@ -20,6 +20,15 @@ def collect(directory):
         assert steps and steps[-1] == row["usage"] and row["rc"] == "completed", name
         assert all(a["totalTokens"] < b["totalTokens"] for a,b in zip(steps,steps[1:])), name
         assert len(calls) == row["calls"], name
+        # The host can return an upstream isError as an ordinary text block.
+        # Align the serial fixture calls and count each failure only once.
+        trace = records(directory / (name + ".trace"))
+        sent = [event["call"] for event in trace if "call" in event]
+        replies = {event["done"]: event for event in trace if "done" in event}
+        assert len(sent) == len(calls) == len(replies) and set(sent) == set(replies), name
+        errors = sum(bool(replies[key].get("error") or call.get("error") or
+                          (call.get("result") or {}).get("isError"))
+                     for key, call in zip(sent, calls))
         durations = [c["durationMs"] for c in calls]
         # Verify that a tool result actually showed the expected status.
         expected = {"choice":"Mango", "route":"Madrid Afternoon", "form":"Cedar"}[row["task"]]
@@ -33,7 +42,7 @@ def collect(directory):
             "call_ms": durations,
             "result_chars": [sum(len(block.get("text", "")) for block in
                                  (c.get("result") or {}).get("content", [])) for c in calls],
-            "tool_errors": sum(bool(c.get("error") or (c.get("result") or {}).get("isError")) for c in calls),
+            "tool_errors": errors,
             "usage": row["usage"], "step_tokens": [s["totalTokens"] - (steps[i-1]["totalTokens"] if i else 0)
                                                   for i,s in enumerate(steps)],
         }
@@ -44,7 +53,7 @@ if __name__ == "__main__":
         runs = [r for r in rows if r["arm"] == arm]
         if not runs:
             continue
-        print(arm, len(runs), "runs", sum(r["success"] for r in runs), "passed")
+        print(arm, len(runs), "runs", sum(r["success"] and r["status_seen"] for r in runs), "passed")
         for metric in ("seconds", "tool_seconds", "model_steps"):
             print(metric, round(mean(r[metric] for r in runs),3))
         for metric in ("totalTokens", "cachedInputTokens", "outputTokens"):
