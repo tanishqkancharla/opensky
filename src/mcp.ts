@@ -61,8 +61,13 @@ export function createOpenSkyServer(
 	const server = new McpServer(
 		{ name: "opensky", version },
 		{
-			instructions:
-				"Control desktop windows and existing tabs. Bind once, await each input, then observe. References expire after input. Never retry uncertain input without observing. Handles last only for this connection.",
+			instructions: [
+				"Control desktop windows and existing tabs. Bind once and keep the handle for this connection.",
+				"Combine known actions and the next observe in one code-mode call.",
+				"Await calls in order. Check isError after each call and stop on failure.",
+				"References expire after input. Refresh before another click. Never retry uncertain input without observing.",
+				"Return only structuredContent.state from bind and observe. Use structuredContent.windows for list_windows.",
+			].join(" "),
 		},
 	)
 	const targets = new Map<string, App | Tab>()

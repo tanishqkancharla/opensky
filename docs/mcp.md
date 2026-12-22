@@ -46,6 +46,16 @@ With a linked CLI, the command is `opensky mcp`. No `opensky serve` process
 is needed. Flags `--driver`, `--socket` and `--transport` configure the upstream
 driver connection. The client always talks to OpenSky over stdio.
 
+## Batching in code mode
+
+OpenSky sends batching guidance during MCP initialization. Reconnect after
+updating the server. Keep the handle in the client, combine known actions
+with the next observation, and return just the state text to the model.
+For instance, click a field, type and observe in one script. If the next
+click depends on that observation, inspect the new controls first. Await
+each operation and stop on `isError`. Earlier actions can already have
+taken effect. A batch is a sequence of ordinary tool calls.
+
 ## One interaction
 
 With Calculator open, this Pi script finds the 7 button locally, clicks it

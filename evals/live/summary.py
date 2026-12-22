@@ -43,6 +43,11 @@ def collect(directory):
         extra = {"model": row["model"]} if "model" in row else {}
         if "batch_hint" in row:
             extra["batch_hint"] = row["batch_hint"]
+            extra["server_hint_seen"] = any(
+                e.get("type") == "tool_execution_end" and e["toolName"] == "codemode"
+                and "Combine known actions and the next observe" in json.dumps(e["result"]["content"])
+                for e in events
+            )
         if row["arm"] in ("pi", "standalone"):
             inner = records(directory / (name + ".trace.inner"))
             nested = [e for e in inner if "call" in e]

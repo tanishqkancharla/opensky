@@ -13,6 +13,8 @@ model='gpt-6.1-sol'
 run=root/sys.argv[1]
 run.mkdir()
 def run_one(task,arm):
+    if '"CGSSessionScreenIsLocked"=Yes' in sp.check_output(["ioreg", "-n", "Root", "-d1"], text=True):
+        raise RuntimeError("Unlock the macOS desktop before running SkyBench")
     name=task+'-'+arm
     receipt=run/(name+'.txt')
     trace=run/(name+'.trace')

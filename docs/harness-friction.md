@@ -7036,3 +7036,18 @@ three fresh standalone trials passed. A separate prompt experiment reduced
 turns and returned text on average while increasing generated tokens.
 The [report](live-gui-benchmark.md) keeps the two blocks separate. Pi and
 Codex host differences prevent attributing the token gap to OpenSky alone.
+
+### UP-14 — Send batching guidance during MCP initialization
+
+The original standalone experiment added batching advice to the task.
+OpenSky now supplies it at connection time. The stdio contract checks
+ordering, error handling, reference refresh and compact output. Pi traces
+record whether code-mode discovery returned the hint. The prompt flag
+still refers exclusively to an extra user instruction.
+
+**Boundary-confirmed.** All three discovery responses contained the hint
+in a diagnostic block on a locked VM. The windows were listed but their
+accessibility trees were empty. No task produced a receipt (0/3). SkyBench
+now checks the macOS lock flag before launching each trial. We also
+clarified that list_windows returns windows after Pi tried to read state
+from its result. The locked runs cannot measure batching performance.

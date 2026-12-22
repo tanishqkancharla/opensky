@@ -30,6 +30,20 @@ test("opensky mcp exposes structured desktop calls over stdio without an evaluat
 	})
 	await client.connect(transport)
 	t.after(() => client.close())
+	const instructions = client.getInstructions() ?? ""
+	assert.match(
+		instructions,
+		/Combine known actions and the next observe in one code-mode call/,
+	)
+	assert.match(
+		instructions,
+		/Check isError after each call and stop on failure/,
+	)
+	assert.match(instructions, /Refresh before another click/)
+	assert.match(
+		instructions,
+		/Return only structuredContent\.state from bind and observe/,
+	)
 	const { tools } = await client.listTools()
 	assert.deepEqual(tools.map((t) => t.name).sort(), [
 		"bind",

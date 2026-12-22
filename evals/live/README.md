@@ -3,7 +3,7 @@
 This small benchmark measures agent behavior on live, disposable AppKit windows.
 It needs a GUI login, an authorized Cua Driver, the bundled Codex Computer Use
 plugin, an authenticated Codex CLI with access to the selected model, Node,
-Python 3 and Swift. It consumes model usage. Close any existing SkyBench windows
+Python 3 and Swift. It consumes model usage. Keep the desktop unlocked. The controller checks for the macOS lock flag before each trial. Close any existing SkyBench windows
 before running. No task needs your own documents or browser profile.
 
 ## Prepare
@@ -189,7 +189,14 @@ duration. Nested MCP calls are reported separately. Pi and Codex provide
 different system instructions, cache behavior and timing boundaries.
 Use the embedded run to compare the interfaces under a shared host.
 
-### Optional batching experiment
+### Server instructions and historical prompt experiment
+
+The default server now supplies batching guidance. Leave
+`SKYBENCH_BATCH_HINT` unset for ordinary measurements. The `batch_hint`
+field refers only to additional text in the **user prompt**. For the
+original comparison without any server guidance, build the server from
+`12740da` before running the two blocks below.
+
 
 Before stopping the daemon, repeat the standalone block with a short
 instruction to group known actions and observe, check errors and return
