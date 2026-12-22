@@ -1,0 +1,159 @@
+[
+  {
+    "model": "gpt-6.1-sol",
+    "batch_hint": true,
+    "mcp_tools": [
+      "bind",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "choice",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Mango",
+    "receipt": "Mango",
+    "seconds": 11.455,
+    "tool_seconds": 0.564,
+    "model_steps": 4,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      69,
+      167,
+      328
+    ],
+    "result_chars": [
+      2273,
+      333,
+      90
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 6914,
+      "inputTokens": 6746,
+      "cachedInputTokens": 4741,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 168
+    },
+    "step_tokens": [
+      1175,
+      1778,
+      1959,
+      2002
+    ]
+  },
+  {
+    "model": "gpt-6.1-sol",
+    "batch_hint": true,
+    "mcp_tools": [
+      "bind",
+      "click",
+      "type_text",
+      "observe",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "form",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Cedar",
+    "receipt": "Cedar",
+    "seconds": 18.131,
+    "tool_seconds": 1.007,
+    "model_steps": 5,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      63,
+      180,
+      465,
+      299
+    ],
+    "result_chars": [
+      2273,
+      228,
+      76,
+      89
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 9208,
+      "inputTokens": 8906,
+      "cachedInputTokens": 6754,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 302
+    },
+    "step_tokens": [
+      1181,
+      1783,
+      1995,
+      2103,
+      2146
+    ]
+  },
+  {
+    "model": "gpt-6.1-sol",
+    "batch_hint": true,
+    "mcp_tools": [
+      "bind",
+      "click",
+      "observe",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "route",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Madrid Afternoon",
+    "receipt": "Madrid Afternoon",
+    "seconds": 13.413,
+    "tool_seconds": 0.879,
+    "model_steps": 5,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      66,
+      183,
+      329,
+      301
+    ],
+    "result_chars": [
+      2273,
+      242,
+      163,
+      101
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 9154,
+      "inputTokens": 8899,
+      "cachedInputTokens": 6754,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 255
+    },
+    "step_tokens": [
+      1183,
+      1786,
+      1951,
+      2095,
+      2139
+    ]
+  }
+]

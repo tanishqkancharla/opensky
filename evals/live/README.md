@@ -188,3 +188,20 @@ reads and writes. Each completed code-mode call contributes one tool
 duration. Nested MCP calls are reported separately. Pi and Codex provide
 different system instructions, cache behavior and timing boundaries.
 Use the embedded run to compare the interfaces under a shared host.
+
+### Optional batching experiment
+
+Before stopping the daemon, repeat the standalone block with a short
+instruction to group known actions and observe, check errors and return
+only the changed state. Keep the measurements separate from default runs.
+
+```sh
+SKYBENCH_BATCH_HINT=1 python3 -u ../../evals/live/run.py pi-hint choice-standalone form-standalone route-standalone
+python3 ../../evals/live/summary.py pi-hint standalone-hint.json
+```
+
+Pi emits nested tool completions with a parent ID. The grader checks
+that these requests belong to OpenSky and that their parent completed.
+Only the outer code-mode call contributes tool time. Run
+`python3 -m unittest discover -s evals/live` from the repo root to test
+event accounting.

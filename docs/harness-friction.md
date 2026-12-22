@@ -7023,6 +7023,16 @@ usage. The parser rejects model changes and incomplete sessions.
 
 **Contract-confirmed.** Synthetic event tests check cache accounting,
 model identity and incomplete responses. **Live-confirmed baselines.**
-All [nine fresh Codex-hosted trials](../evals/live/standalone-base.json)
+All [nine fresh Codex-hosted trials](../evals/live/standalone.json)
 passed with upstream 0.82.1. The native form recovered from an unsupported
 indexed typing request. These baselines alone establish no Pi CLI result.
+
+### UP-13 — Account for nested Pi tool events
+
+**Live-confirmed.** The first standalone selection completed but grading
+stopped on Pi's nested MCP completion events. The parser now checks parent
+IDs and counts only outer script durations. After a regression test, all
+three fresh standalone trials passed. A separate prompt experiment reduced
+turns and returned text on average while increasing generated tokens.
+The [report](live-gui-benchmark.md) keeps the two blocks separate. Pi and
+Codex host differences prevent attributing the token gap to OpenSky alone.

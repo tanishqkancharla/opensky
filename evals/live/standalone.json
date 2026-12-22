@@ -397,5 +397,178 @@
       23645,
       24213
     ]
+  },
+  {
+    "model": "gpt-6.1-sol",
+    "mcp_tools": [
+      "bind",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "choice",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Mango",
+    "receipt": "Mango",
+    "seconds": 12.704,
+    "tool_seconds": 0.603,
+    "model_steps": 5,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      65,
+      182,
+      276,
+      80
+    ],
+    "result_chars": [
+      2273,
+      828,
+      120,
+      312
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 9056,
+      "inputTokens": 8936,
+      "cachedInputTokens": 6757,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 120
+    },
+    "step_tokens": [
+      1133,
+      1707,
+      1984,
+      2059,
+      2173
+    ],
+    "batch_hint": false
+  },
+  {
+    "model": "gpt-6.1-sol",
+    "mcp_tools": [
+      "bind",
+      "click",
+      "type_text",
+      "observe",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "form",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Cedar",
+    "receipt": "Cedar",
+    "seconds": 19.293,
+    "tool_seconds": 1.202,
+    "model_steps": 8,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      65,
+      163,
+      368,
+      190,
+      82,
+      264,
+      70
+    ],
+    "result_chars": [
+      2273,
+      1020,
+      120,
+      120,
+      714,
+      120,
+      751
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 17164,
+      "inputTokens": 16937,
+      "cachedInputTokens": 14105,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 227
+    },
+    "step_tokens": [
+      1139,
+      1716,
+      2066,
+      2146,
+      2223,
+      2490,
+      2567,
+      2817
+    ],
+    "batch_hint": false
+  },
+  {
+    "model": "gpt-6.1-sol",
+    "mcp_tools": [
+      "bind",
+      "click",
+      "observe",
+      "click",
+      "observe"
+    ],
+    "mcp_errors": 0,
+    "task": "route",
+    "arm": "standalone",
+    "success": true,
+    "status_seen": true,
+    "answer": "Madrid Afternoon",
+    "receipt": "Madrid Afternoon",
+    "seconds": 13.076,
+    "tool_seconds": 0.869,
+    "model_steps": 5,
+    "tools": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "codemode"
+    ],
+    "call_ms": [
+      66,
+      166,
+      330,
+      307
+    ],
+    "result_chars": [
+      2273,
+      634,
+      470,
+      334
+    ],
+    "tool_errors": 0,
+    "usage": {
+      "totalTokens": 9299,
+      "inputTokens": 9137,
+      "cachedInputTokens": 6832,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 162
+    },
+    "step_tokens": [
+      1141,
+      1715,
+      1961,
+      2183,
+      2299
+    ],
+    "batch_hint": false
   }
 ]

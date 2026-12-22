@@ -41,6 +41,8 @@ def collect(directory):
         visible = any("Submitted " + expected in json.dumps(c.get("result")) for c in calls)
         assert row["success"] == (row["actual"] == expected)
         extra = {"model": row["model"]} if "model" in row else {}
+        if "batch_hint" in row:
+            extra["batch_hint"] = row["batch_hint"]
         if row["arm"] in ("pi", "standalone"):
             inner = records(directory / (name + ".trace.inner"))
             nested = [e for e in inner if "call" in e]

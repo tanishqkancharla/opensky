@@ -27,6 +27,11 @@ def run_one(task,arm):
         prompt='Use only the desktop MCP tools. Only operate the already open SkyBench test app. '+tasks[task][0]+' Verify the Submitted status in the UI, then reply only with the submitted value. Use text accessibility observations only, no screenshots. For JS use only direct awaited calls on cua and app, with simple literals and variable declarations. No shell, network, other apps or files.'
         if arm in ('pi','standalone'):
             prompt=prompt.replace('For JS use only direct awaited calls on cua and app, with simple literals and variable declarations.', 'Use Pi code mode with only the opensky MCP tools.')
+        hint = arm == 'standalone' and os.getenv("SKYBENCH_BATCH_HINT") == "1"
+        if hint:
+            prompt += (" Combine known actions and the next observe in one code-mode call. "
+                       "Check isError after each call and stop on failure. "
+                       "Refresh before another click. Return only structuredContent.state from reads.")
         start=time.monotonic()
         with (run/(name+'.jsonl')).open('w') as out,(run/(name+'.err')).open('w') as err:
             if arm == 'standalone':
@@ -41,6 +46,7 @@ def run_one(task,arm):
         row['model']=model
         if arm=='standalone':
             row.pop('errors')
+            row['batch_hint']=hint
         print(json.dumps(row),flush=True)
         with (run/'results.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
     finally:

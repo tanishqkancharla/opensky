@@ -10,6 +10,7 @@ PI = Path(__file__).resolve().parents[2] / ".tmp/pi-check/node_modules/.bin/pi"
 
 def parse(events, model):
     steps, calls = [], []
+    parents, outer = set(), set()
     answer = ""
     total = dict(totalTokens=0, inputTokens=0, cachedInputTokens=0,
                  cacheWriteInputTokens=0, outputTokens=0)
@@ -30,9 +31,16 @@ def parse(events, model):
             steps.append(total.copy())
             answer = "".join(b["text"] for b in msg["content"] if b["type"] == "text").strip()
         elif event["type"] == "tool_execution_end":
+            # Pi emits inner MCP calls too. Their time is part of the script.
+            if event.get("parentToolCallId"):
+                assert event["toolName"].startswith("mcp__opensky__")
+                parents.add(event["parentToolCallId"])
+                continue
             assert event["toolName"] == "codemode"
+            outer.add(event["toolCallId"])
             calls.append(dict(tool=event["toolName"], result=event["result"],
                               error=event["isError"], durationMs=event["durationMs"]))
+    assert parents <= outer
     if not steps or not any(e["type"] == "agent_settled" and not e["aborted"] for e in events):
         raise RuntimeError("Incomplete Pi session")
     return steps, calls, answer

@@ -1,6 +1,52 @@
 # Live macOS computer-use comparison
 
-## Pi code mode and OpenSky MCP
+## Standalone Pi with OpenSky MCP
+
+Standalone Pi used **11,840 total tokens per task**, 78.7% fewer than the
+OpenSky REPL. The REPL finished 2.79 seconds faster per task. All
+[12 trials](../evals/live/standalone.json) passed the AppKit receipt,
+visible status and exact answer checks. These are means for selection,
+form entry and a two-step route.
+
+| Interface | Passed | Total tokens | Cached input | Output | Model steps | Tool calls | Tool time | Wall time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenSky REPL | 3/3 | 55,673 | 47,176 | 175 | 4.67 | 2.67 | 0.65 s | 12.24 s |
+| Cua Driver | 3/3 | 110,077 | 93,733 | 225 | 5.33 | 3.33 | 0.62 s | 12.84 s |
+| Codex Computer Use | 3/3 | 97,726 | 88,848 | 223 | 6.00 | 4.00 | 12.35 s | 25.09 s |
+| Standalone Pi + OpenSky MCP | 3/3 | 11,840 | 9,231 | 170 | 6.00 | 5.00 | 0.89 s | 15.02 s |
+
+Pi 1.10.0 ran its own CLI, model loop and code-mode sandbox through the
+openai-codex provider. The other three arms used Codex app-server.
+All requested gpt-6.1-sol with low reasoning effort. The upstream driver
+was 0.82.1. The baselines ran first, followed by Pi. System prompts,
+tool discovery, cache hits and timing boundaries differ between hosts.
+These are whole-agent measurements. They cannot isolate the effect of MCP.
+Total tokens include cache reads. Pi averaged 2,608 tokens excluding
+cached input, compared with 8,497 for the REPL.
+
+Pi started each task by looking up the OpenSky API. It made 15 code-mode
+calls containing 14 MCP requests. The form used seven calls, one for API
+discovery and six for individual requests. On the route it combined each
+click with a read. The native baseline recovered from an unsupported
+indexed typing request on the form.
+
+### Separate batching experiment
+
+A [second Pi block](../evals/live/standalone-hint.json) added a brief
+prompt to combine known actions with a read, stop on errors, refresh
+before another click and return only the changed state. All three passed.
+Mean total tokens fell 28.8% to 8,425, model steps fell from 6.00 to 4.67
+and wall time fell from 15.02 to 14.33 seconds. Output tokens rose from
+170 to 242. The hint changed both grouping and output selection. One
+run per task and fixed block order limit conclusions about speed.
+
+An earlier selection attempt submitted Mango but the parser rejected
+nested Pi events before recording wall time. That attempt included a
+refused unfiltered inventory request. We restarted the entire Pi block
+after fixing the parser. Nested calls now contribute only to the MCP
+trace, avoiding duplicate timing. See the [reproduction instructions](../evals/live/README.md#standalone-pi-with-a-chatgpt-subscription).
+
+## Embedded Pi code mode and OpenSky MCP
 
 All [12 fresh trials](../evals/live/codemode.json) passed on the same
 three AppKit tasks. Pi code mode used the fewest total tokens and raw
