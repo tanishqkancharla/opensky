@@ -17,6 +17,17 @@ contents="$app/Contents"
 icons="$stage/OpenSky.iconset"
 mkdir -p "$contents"/{MacOS,Resources,Helpers} "$icons"
 cp macos/Info.plist "$contents/"
+node macos/cursor.mjs "$stage/pointer"
+driver="$upstream/Contents/MacOS/cua-driver"
+theme="$contents/Resources/dev.opensky.pointer.cua-theme"
+"$driver" cursor-theme build "$stage/pointer/cursor.lottie" --output "$theme"
+"$driver" cursor-theme preview "$theme" --output "$stage/preview"
+for frame in "$stage/preview/"*.png; do
+  cmp "$stage/preview/idle.png" "$frame" || {
+    echo "The pointer must stay steady across actions." >&2
+    exit 1
+  }
+done
 for size in 16 32 128 256 512; do
   for scale in 1 2; do
     suffix=""

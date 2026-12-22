@@ -108,8 +108,11 @@ final class Host: NSObject, NSApplicationDelegate {
         driver.arguments = ["serve", "--embedded", "--host-bundle-id", Bundle.main.bundleIdentifier!,
                             "--socket", folder.appendingPathComponent("driver.sock").path,
                             "--pid-file", folder.appendingPathComponent("driver.pid").path,
-                            "--no-overlay", "--permission-mode", "standard"]
+                            "--permission-mode", "standard",
+                            "--cursor-theme", "dev.opensky.pointer", "--cursor-reduced-motion", "on",
+                            "--glide-ms", "150", "--dwell-ms", "70", "--idle-hide-ms", "1600"]
         var env = ProcessInfo.processInfo.environment
+        env["CUA_DRIVER_CURSOR_THEME_DIR"] = Bundle.main.resourceURL!.path
         env["CUA_DRIVER_WINDOW_CHANGE_TIMEOUT_MS"] = "250"
         env["CUA_DRIVER_WINDOW_CHANGE_POLL_MS"] = "50"
         driver.environment = env

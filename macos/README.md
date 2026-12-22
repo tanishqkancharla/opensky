@@ -44,6 +44,20 @@ Once doctor reports ready, launch `node dist/cli.js mcp` through your
 Pass `OPENSKY_APP_PATH` to that client too if the build is outside
 Applications. Restart existing connections after switching driver hosts.
 
+## Live agent cursor
+
+OpenSky.app ships a [compact rounded pointer](cursor.mjs) for its embedded
+driver. The tip marks the action target. The artwork stays the same when
+the agent clicks, types or scrolls. Reduced motion suppresses idle bobbing
+and rotation. The driver is configured for a 150 ms glide, 70 ms click
+dwell and 1.6 s idle timeout.
+
+The build compiles the [upstream v2 theme](https://github.com/trycua/cua/blob/cua-driver-rs-v0.82.1/libs/cua-driver/docs/cursor-themes.md)
+into the app resources and compares all twelve rendered states with idle.
+The host sets the theme directory for its child process only. Existing
+standalone drivers, benchmark sockets and the system mouse pointer keep
+their settings. Quit and reopen the rebuilt app to use the new theme.
+
 ## Icon
 
 Run `npm run icon` to regenerate the two 1024 px assets. The renderer samples
