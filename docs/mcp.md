@@ -24,7 +24,8 @@ pi --tools +codemode
 Pi also supports [project-local registration](https://docs.pi.dev/latest/mcp)
 with `pi mcp add --local`. If Pi needs a model provider, run
 `pi auth login openai-codex` and finish ChatGPT sign-in in your browser.
-Verify with `pi auth check --provider openai-codex`. Model sign-in and
+For a remote host, use `pi auth login openai-codex --no-browser` and
+enter the device code in your own browser. Verify with `pi auth check --provider openai-codex`. Model sign-in and
 desktop permission grants are independent.
 
 Other MCP clients can launch OpenSky directly.

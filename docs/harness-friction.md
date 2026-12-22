@@ -7012,3 +7012,17 @@ explicitly selects its full MCP surface. The REPL stale-view retry and
 native indexed typing error remain in the [results](live-gui-benchmark.md).
 Pi used the shared Codex inference host because no Pi provider was signed
 in. Standalone Pi latency and prompt size remain unmeasured.
+
+### UP-12 — Separate standalone Pi usage from embedded code mode
+
+The embedded comparison measures Pi's sandbox inside the Codex host.
+The standalone runner starts Pi in JSON mode with its own subscription
+profile, writes a temporary fixture-only MCP configuration and counts
+completed assistant messages. Counting streaming updates would duplicate
+usage. The parser rejects model changes and incomplete sessions.
+
+**Contract-confirmed.** Synthetic event tests check cache accounting,
+model identity and incomplete responses. **Live-confirmed baselines.**
+All [nine fresh Codex-hosted trials](../evals/live/standalone-base.json)
+passed with upstream 0.82.1. The native form recovered from an unsupported
+indexed typing request. These baselines alone establish no Pi CLI result.

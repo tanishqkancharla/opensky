@@ -147,3 +147,44 @@ contain multiple MCP requests, recorded separately in `mcp_tools`.
 Keep the `.trace.inner` files until grading. A pass requires the AppKit
 receipt, the expected Submitted text in a tool result, and the exact
 final answer.
+
+## Standalone Pi with a ChatGPT subscription
+
+This variant runs Pi's CLI as the agent, including its own prompt, model
+requests, code mode and MCP client. Install Pi as above. From the repo
+root, create a separate profile and sign in through the browser.
+
+```sh
+export PI_CODING_AGENT_DIR="$HOME/.pi/opensky-bench"
+pi_bin="$PWD/.tmp/pi-check/node_modules/.bin/pi"
+"$pi_bin" auth login openai-codex
+"$pi_bin" auth check --provider openai-codex
+"$pi_bin" --list-models
+```
+
+For a remote VM, use `"$pi_bin" auth login openai-codex --no-browser`
+and follow the device-code prompt. Keep the same profile when checking
+the login or signing out with `"$pi_bin" auth logout openai-codex`.
+
+Use the same model ID as the Codex baselines. Verify availability before
+running. The benchmark creates a temporary mcp.json in this profile and
+refuses to overwrite an existing file. Leave the profile free of other
+extensions. Start the shared test daemon as above, then run
+
+```sh
+cd .tmp/live
+python3 -u ../../evals/live/run.py standalone-base
+python3 -u ../../evals/live/run.py standalone-pi choice-standalone form-standalone route-standalone
+python3 ../../evals/live/summary.py standalone-base standalone-base.json
+python3 ../../evals/live/summary.py standalone-pi standalone-pi.json
+python3 -c 'import json; print(json.dumps(json.load(open("standalone-base.json")) + json.load(open("standalone-pi.json")), indent=2))' > standalone.json
+python3 ../../evals/live/compare.py "$PWD/standalone.json"
+CuaDriver.app/Contents/MacOS/cua-driver --socket /tmp/opensky-live-821.sock stop
+```
+
+Pi JSON mode emits cumulative updates within each response. Count only
+completed assistant messages and sum their usage once, including cache
+reads and writes. Each completed code-mode call contributes one tool
+duration. Nested MCP calls are reported separately. Pi and Codex provide
+different system instructions, cache behavior and timing boundaries.
+Use the embedded run to compare the interfaces under a shared host.

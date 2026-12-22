@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from standalone import parse
 from statistics import mean
 
 def records(path):
@@ -11,31 +12,36 @@ def collect(directory):
     for row in records(directory / "results.jsonl"):
         name = row["task"] + "-" + row["arm"]
         events = records(directory / (name + ".jsonl"))
-        steps = [e["params"]["tokenUsage"]["total"] for e in events
-                 if e.get("method") == "thread/tokenUsage/updated"]
-        items = [e["params"]["item"] for e in events if e.get("method") == "item/completed"]
-        calls = [i for i in items if i["type"] == "mcpToolCall"]
-        assert all(i["type"] in ("userMessage", "agentMessage", "mcpToolCall", "reasoning") for i in items), name
-        assert all(i["server"] == "desktop" for i in calls), name
+        if row["arm"] == "standalone":
+            steps, calls, answer = parse(events, row["model"])
+            assert answer == row["answer"]
+            errors = sum(bool(c["error"]) for c in calls)
+        else:
+            steps = [e["params"]["tokenUsage"]["total"] for e in events
+                     if e.get("method") == "thread/tokenUsage/updated"]
+            items = [e["params"]["item"] for e in events if e.get("method") == "item/completed"]
+            calls = [i for i in items if i["type"] == "mcpToolCall"]
+            assert all(i["type"] in ("userMessage", "agentMessage", "mcpToolCall", "reasoning") for i in items), name
+            assert all(i["server"] == "desktop" for i in calls), name
+            # The host can return an upstream isError as an ordinary text block.
+            # Align the serial fixture calls and count each failure only once.
+            trace = records(directory / (name + ".trace"))
+            sent = [event["call"] for event in trace if "call" in event]
+            replies = {event["done"]: event for event in trace if "done" in event}
+            assert len(sent) == len(calls) == len(replies) and set(sent) == set(replies), name
+            errors = sum(bool(replies[key].get("error") or call.get("error") or
+                              (call.get("result") or {}).get("isError"))
+                         for key, call in zip(sent, calls))
         assert steps and steps[-1] == row["usage"] and row["rc"] == "completed", name
         assert all(a["totalTokens"] < b["totalTokens"] for a,b in zip(steps,steps[1:])), name
         assert len(calls) == row["calls"], name
-        # The host can return an upstream isError as an ordinary text block.
-        # Align the serial fixture calls and count each failure only once.
-        trace = records(directory / (name + ".trace"))
-        sent = [event["call"] for event in trace if "call" in event]
-        replies = {event["done"]: event for event in trace if "done" in event}
-        assert len(sent) == len(calls) == len(replies) and set(sent) == set(replies), name
-        errors = sum(bool(replies[key].get("error") or call.get("error") or
-                          (call.get("result") or {}).get("isError"))
-                     for key, call in zip(sent, calls))
         durations = [c["durationMs"] for c in calls]
         # Verify that a tool result actually showed the expected status.
         expected = {"choice":"Mango", "route":"Madrid Afternoon", "form":"Cedar"}[row["task"]]
         visible = any("Submitted " + expected in json.dumps(c.get("result")) for c in calls)
         assert row["success"] == (row["actual"] == expected)
-        extra = {}
-        if row["arm"] == "pi":
+        extra = {"model": row["model"]} if "model" in row else {}
+        if row["arm"] in ("pi", "standalone"):
             inner = records(directory / (name + ".trace.inner"))
             nested = [e for e in inner if "call" in e]
             done = {e["done"]: e for e in inner if "done" in e}
@@ -59,7 +65,7 @@ def collect(directory):
 
 if __name__ == "__main__":
     rows = list(collect(Path(sys.argv[1])))
-    for arm in ("sky", "raw", "native", "pi"):
+    for arm in ("sky", "raw", "native", "pi", "standalone"):
         runs = [r for r in rows if r["arm"] == arm]
         if not runs:
             continue

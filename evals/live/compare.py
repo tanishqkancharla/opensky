@@ -19,6 +19,8 @@ if __name__ == "__main__":
     names = {"sky": "OpenSky REPL", "raw": "Cua Driver", "native": "Codex Computer Use"}
     if any(r["arm"] == "pi" for r in rows):
         names["pi"] = "Pi code mode + OpenSky MCP"
+    if any(r["arm"] == "standalone" for r in rows):
+        names["standalone"] = "Standalone Pi + OpenSky MCP"
     expected = {(task, arm) for task in ("choice", "form", "route") for arm in names}
     assert len(rows) == len(expected) and {(r["task"], r["arm"]) for r in rows} == expected
     def verified(r):
