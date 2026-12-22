@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Mac window captures with the pointer outside the window
 
 Issue [75](https://github.com/tanishqkancharla/opensky/issues/75) reproduces upstream [5476](https://github.com/trycua/cua/issues/5476) through the actual signed Mac driver and public SDK. Backport [757ae8c](https://github.com/trycua/cua/commit/757ae8cedb87f8c8d2441f748aee7236767b18a0), authored by Francesco Bonacci, excludes the hardware pointer from ScreenCaptureKit single-window configurations. Original author/coauthor history is retained in fork `fc1b38e8bd1f5fbbde865c62c4f703c736624775`.

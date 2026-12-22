@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # GTK4 read-only point ownership remains unproven
 
 [Fresh Bookworm run40174593340](https://github.com/tanishqkancharla/opensky/actions/runs/40174593340), SDK harness `fdb55619e82c5604493176d2b48e61b3e6176d75`, unchanged driver `096490a1721a4fe693623531f9ba0cf5e20806d0`. [Structured evidence](gtk4-point-protocol100.json).

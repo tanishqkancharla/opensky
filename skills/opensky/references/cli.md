@@ -6,7 +6,7 @@ does not need a CLI, imports, or installation.
 ## Setup
 
 Install [upstream Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
-and build OpenSky from the checkout with Node.js 20 or later.
+and build OpenSky from the checkout with Node.js 22.19 or later.
 
 ```sh
 npm ci
@@ -25,6 +25,7 @@ OpenSky in its menu bar settings. With standalone CuaDriver.app, use
 
 | Command | Behavior |
 | --- | --- |
+| `opensky mcp` | Serve structured tools over stdio for one MCP client |
 | `opensky` / `opensky repl` | Interactive async REPL |
 | `opensky serve` | Persistent local session; leave running in its own process |
 | `opensky eval '<code>'` / `opensky -e '<code>'` | Reuse a live server, otherwise create a fresh runtime |
@@ -76,6 +77,7 @@ image viewer when available. Read `await app.getAXState()` again before clicking
   same home for server and clients; separate homes give independent sessions.
 - `--no-serve`: use a fresh runtime even if a server exists.
 - `--driver <path>` / `OPENSKY_DRIVER_BINARY`: select an upstream Cua Driver binary.
+- `OPENSKY_APP_PATH` selects the OpenSky host app on macOS.
 - `OPENSKY_DRIVER_APP_PATH`: select a macOS app bundle.
 - `--socket <path>` / `OPENSKY_DRIVER_SOCKET`: connect to a selected daemon.
 - `--transport cli|mcp`: persistent macOS sessions default to MCP. Other sessions use CLI.

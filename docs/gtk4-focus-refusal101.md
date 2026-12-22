@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # GTK4 unsupported focus: explicit SDK refusal
 
 ## Supported scope

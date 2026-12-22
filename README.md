@@ -1,11 +1,19 @@
-<img src="macos/OpenSky.png" width="108" alt="OpenSky app icon">
+<img src="https://raw.githubusercontent.com/tanishqkancharla/opensky/main/macos/OpenSky.png" width="108" alt="OpenSky app icon">
 
 # OpenSky
 
-OpenSky gives agents compact, stateful computer use through MCP, a JavaScript REPL or the SDK.
-Bind a window once, act on numbered controls and read only what changed.
-[Upstream Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
-handles input and capture.
+Token-efficient computer use for agents. Bind an open window, act on
+numbered controls and read only what changed. OpenSky keeps the window
+identity and driver tokens in memory. [Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver)
+handles desktop input and capture.
+
+| Your environment | Entry point | What persists |
+| --- | --- | --- |
+| Pi or another MCP client | [`opensky mcp`](docs/mcp.md) | Window and tab handles per connection |
+| Shell-based agent | [`opensky serve`](#run-the-repl-from-this-checkout) | JavaScript bindings across calls |
+| TypeScript or JavaScript app | [`createAgent()`](#sdk) | An agent owned by your application |
+
+[Documentation](docs/README.md) · [Architecture](.productdoc/specs/opensky-architecture/README.md) · [Live benchmarks](docs/live-gui-benchmark.md)
 
 On macOS, [build OpenSky.app](macos/README.md) to manage permissions under
 the OpenSky name. The standalone driver is also supported.
@@ -78,7 +86,7 @@ try {
 
 The [target API and onboarding guide](docs/target-api.md) covers window
 selection, compact diffs, browser sessions, driver transport and measurement.
-Use `createAgent()` in the SDK and `cua` in CLI cells. This branch removes
+Use `createAgent()` in the SDK and `cua` in CLI cells. The upstream runtime replaces
 `createOpenSky`, `createCua`, the `./opensky` export and the old REPL globals.
 For the retired SDK and fork-specific test suites, see [the last snapshot](https://github.com/tanishqkancharla/opensky/tree/56a5582).
 
@@ -91,5 +99,7 @@ npm run build
 npm test
 ```
 
-The tests use local fixtures. The [live macOS benchmark](docs/live-gui-benchmark.md) compares OpenSky, raw Cua Driver and Codex Computer Use on the same tasks. See the [friction register](docs/harness-friction.md)
+The tests use local fixtures. The [live macOS benchmark](docs/live-gui-benchmark.md)
+compares Pi code mode with OpenSky MCP, the OpenSky REPL, raw Cua Driver
+and Codex Computer Use. See the [friction register](docs/harness-friction.md)
 for known gaps. Older platform reports describe the retired fork.

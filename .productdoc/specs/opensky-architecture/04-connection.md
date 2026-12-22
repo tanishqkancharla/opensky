@@ -4,6 +4,9 @@ The benchmark ran the agent inside a persistent JavaScript tool. A developer can
 
 ```mermaid [Runtime ownership]
 flowchart TD
+    H["Pi · code mode"] --> S["OpenSky MCP server"]
+    S --> A
+    %% ref node:S [[src/mcp.ts#createOpenSkyServer]]
     C["CLI · serve"] --> A["createAgent"]
     A --> G["Agent"]
     G --> W["App · exact window"]
@@ -25,12 +28,13 @@ flowchart TD
 
 | Entry point | Default on macOS | Cleanup |
 | --- | --- | --- |
-| SDK or benchmark | Persistent MCP | `cua.close()` |
+| MCP server | Persistent MCP to Cua Driver | Client disconnect |
+| SDK or REPL benchmark | Persistent MCP | `cua.close()` |
 | Interactive CLI or server | Persistent MCP | Exit or `opensky stop` |
 | Standalone eval | CLI subprocess | After the cell |
 | Injected driver | Caller chooses | Caller owns transport |
 
-MCP is the Model Context Protocol. Its client reuses a process across calls. Other platforms default to the CLI transport. Closing an agent stops new calls and drains active work. [[src/async-lifecycle.ts#AsyncLifecycle.close]]
+OpenSky serves MCP tools to the harness. Separately, it can act as an MCP client of the upstream driver. Its client reuses a process across calls. Other platforms default to the CLI transport. Closing an agent stops new calls and drains active work. [[src/async-lifecycle.ts#AsyncLifecycle.close]]
 
 ## Browser boundary
 

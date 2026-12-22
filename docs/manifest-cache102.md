@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Static tool contract cache — OpenSky 0.2.47
 
 ## Change and supported API

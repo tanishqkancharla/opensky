@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Linux visibility correction smoke
 
 Candidate driver source: 2ff75ef21a5173935fd4cbd1b69fa6094299211d

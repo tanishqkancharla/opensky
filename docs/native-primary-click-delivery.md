@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Native Mac primary button delivery — current scoped policy and rejected experiment
 
 Intake: https://github.com/tanishqkancharla/opensky/issues/27. Driver source 190060e03437333cccf4e62b26fd72ca664f8867, installed executable SHA256 6d947a84efa55bfc9a996c658ed6b1207410b25524563826b2ae7421b3342de0. No Rust changes for this experiment.

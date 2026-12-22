@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Impress grading validation
 
 This is saved-file grader acceptance, not desktop SDK acceptance or an agent

@@ -21,7 +21,13 @@ pi mcp list
 pi --tools +codemode
 ```
 
-Other [MCP clients](https://docs.pi.dev/latest/mcp) can launch it directly.
+Pi also supports [project-local registration](https://docs.pi.dev/latest/mcp)
+with `pi mcp add --local`. If Pi needs a model provider, run
+`pi auth login openai-codex` and finish ChatGPT sign-in in your browser.
+Verify with `pi auth check --provider openai-codex`. Model sign-in and
+desktop permission grants are independent.
+
+Other MCP clients can launch OpenSky directly.
 Replace the absolute path with your checkout location.
 
 ```json
@@ -70,7 +76,7 @@ what to do next, especially after an error or timeout.
 
 ## Tools
 
-| Tool | Arguments | Result |
+| Tool | Arguments | Behavior |
 | --- | --- | --- |
 | list_windows | optional exact app | windows with IDs |
 | bind | one of app, windowId, tab {targetId, tabId} | handle, state and native window metadata when available |

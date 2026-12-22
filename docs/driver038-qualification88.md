@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # OpenSky 0.2.40: driver 0.38 qualification
 
 SDK qualified runtime: `ce39bd064bc8b3ed9d078823a298300d64342088`. Driver: `95b620a301c23af9da5f771c7c3f0a448a91590c`. The fork merges canonical driver 0.38.0 (`85e2b1318bd77ccf3cfa88ccdf875a4bb7eaed19`) while preserving contributor history, exact resource ownership, stable Mac signing, source-only installers and uncertain-input safety. [Structured evidence](driver038-qualification88.json).

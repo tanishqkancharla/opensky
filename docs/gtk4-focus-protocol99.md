@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # GTK4 focus protocol: confirmed unsupported on the tested Debian library
 
 This is an independent toolkit diagnostic, **not a semantic-click fix or SDK focus acceptance**. [Structured evidence](gtk4-focus-protocol99.json). [Fresh run40160142461](https://github.com/tanishqkancharla/opensky/actions/runs/40160142461), SDK harness `7c33e876b047b7faa30fbd775f25ad95fb86ce1e`, unchanged driver `096490a1721a4fe693623531f9ba0cf5e20806d0` (0.38.0). Release0.2.45 remains supported without asset changes.

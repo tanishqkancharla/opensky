@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Linux parity objective and current evidence
 
 Linux remains the priority under the user's September 8 direction. Compare

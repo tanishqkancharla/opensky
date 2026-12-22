@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Native collection viewport observations
 
 Native Mac tables and outlines can contain loaded rows outside the viewport.

@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Background menu target guards and daemon reply budgets
 
 [SDK 0.2.34 is released](https://github.com/tanishqkancharla/opensky/releases/tag/v0.2.34) with immutable source-addressed assets and verified signed asset attestations.

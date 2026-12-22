@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Withhold uncertain native typing retry counts
 
 OpenSky 0.2.43 selects driver `9efa30f02189b33f2b09370e9cc0daaab25972ea` (0.38.0), extending the Mac typing safety fix. Qualified SDK source is `6fbe949cce9c6c007d18da4297dcb8373bc27778`. The TypeScript runtime is unchanged. [Structured application receipts](native-partial-typing93.json).

@@ -37,6 +37,13 @@ it. Old Cua Driver grants apply only to the standalone app. In
 `doctor --json`, check that `permissions.source.responsible_bundle_id` is
 `dev.opensky.desktop`. The bundled executable path still includes CuaDriver.
 
+## Connect a client
+
+Once doctor reports ready, launch `node dist/cli.js mcp` through your
+[MCP client](../docs/mcp.md) or start a [REPL](../docs/target-api.md).
+Pass `OPENSKY_APP_PATH` to that client too if the build is outside
+Applications. Restart existing connections after switching driver hosts.
+
 ## Icon
 
 Run `npm run icon` to regenerate the two 1024 px assets. The renderer samples

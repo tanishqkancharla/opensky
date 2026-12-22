@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Web typing: retained values cannot prove partial delivery
 
 Mac driver source `1e63ff2d7b0f0e5267cea2e216d5fa2cf0c537c4` fixes a demonstrated unsafe suffix-retry recommendation. OpenSky 0.2.41 selects this exact source. [Release assets](https://github.com/tanishqkancharla/opensky/releases/tag/v0.2.41).

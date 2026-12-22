@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Computer observations and TypeScript changes
 
 Observed on 2026-09-06 UTC (2026-09-05 Pacific) through the live Computer

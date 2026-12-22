@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Deferred driver and backend work
 
 The 2026-09-06 rename makes OpenSky Driver the exclusive native backend.

@@ -1,9 +1,16 @@
 ---
 name: opensky
-description: Operate native app windows through OpenSky’s persistent JavaScript REPL and upstream Cua Driver. Use for observing, clicking and typing in a desktop UI.
+description: Operate native app windows through OpenSky MCP or its persistent JavaScript REPL on upstream Cua Driver. Use for observing, clicking and typing in a desktop UI.
 ---
 
 # OpenSky
+
+If OpenSky MCP is connected, use its tools directly. Bind an app or exact
+window ID, retain the returned handle and read the first state. Call
+`click` with a current ID or selector, then `observe` before another click.
+Check `isError` before reading `structuredContent`. Request `elements: true`
+for local filtering. Release the handle when finished. Keep loops and
+branching in the host's code mode. Skip the REPL setup below.
 
 When the host provides a preloaded `cua` object, use it directly. For a shell
 host, run `opensky doctor` once, then keep `opensky serve` alive in its own

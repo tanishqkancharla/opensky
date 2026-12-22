@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Inspect a completed desktop run in one command
 
 `e2e/ci/summarize-desktop-run.py` reads the original Vitest report, driver identity, cleanup

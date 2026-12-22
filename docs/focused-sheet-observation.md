@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 ## Focused follow-up: exact Move To sheet observation on Driver 0.34.0
 
 Two controlled real TextEdit runs reproduce the current failure. After File > Move To, AXFocusedWindow is an AXSheet with its own CGWindowID. The same AXSheet exposes AXWindow and AXParent pointing to the original document AXWindow, same PID; that document also contains the identical sheet as an AXChild. Driver get_window_state probe does not match the sheet surface, and SDK app-scope observation falls through to an unrelated restored sdk-draft.txt window. The Move To dispatch itself has not been shown to target the wrong document; the demonstrated failure is subsequent observation routing. Original RTF identity and bytes remained unchanged; exact owned app cleanup passed.

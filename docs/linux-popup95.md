@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Owned native popup keyboard input on TigerVNC
 
 This is additional real application coverage of released OpenSky 0.2.44 / driver 0.38.0, not a runtime fix or comparative benchmark.

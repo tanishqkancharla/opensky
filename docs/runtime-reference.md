@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Legacy SDK runtime integration
 
 For the current CLI binding and createAgent(), see the [target API](target-api.md).

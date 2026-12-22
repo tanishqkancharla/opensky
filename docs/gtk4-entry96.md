@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # GTK4 coordinates and supported Linux input routes
 
 OpenSky **0.2.45**, SDK consumer `e79e1ebbcc16b4ca3871e4a0a10ec02ed3148dca`, driver **`096490a1721a4fe693623531f9ba0cf5e20806d0`** (0.38.0). [Structured evidence](gtk4-entry96.json). [Fresh Bookworm consumer40045288833](https://github.com/tanishqkancharla/opensky/actions/runs/40045288833). The immutable binary was built in40043907707 with SDK59876bf3; consumer reuse does not change that identity.

@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # macOS SDK validation — September 14, 2026
 
 **16 of 18 distinct checks passed: all nine standalone Chrome checks and seven

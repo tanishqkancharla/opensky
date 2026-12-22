@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 ## Current 0.2.45 archive
 
 Driver `096490a1721a4fe693623531f9ba0cf5e20806d0` (0.38.0). Archive SHA-256 `0fb7f9b6c1cb79b4e2e16293f8203806e14415fe7affeb97d2f26ceb7ee55eb4`; executable SHA-256 `207f8347b0ba20c51a3a95809cf016b48b0a30ff2d3294f85b38f9c0574ade0f`. Fresh Bookworm consumer40045288833 verifies bounded native effects and capture-bound foreground pixel input; original build40043907707 retains SDK59876bf3. [Current scope and remaining GTK4 ref-focus limitation](gtk4-entry96.md), [asset manifest](../driver-assets.json). Earlier records remain historical.

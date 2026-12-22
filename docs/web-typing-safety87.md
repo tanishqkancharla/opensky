@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Web typing safety in OpenSky 0.2.39
 
 Exact driver `4a9dc4da3225f7880c58b45a4be719e837954fe1` (0.37.0) preserves injaneity's upstream3133bbbff fix. An unchanged AX value in a web field cannot prove zero delivery. The old driver consumed all seven trusted characters of `Alpha87` but returned `type_text_incomplete`, `delivered_chars:0`, `retry_from_character:0`, `retryable:true`. The fixed driver reports `effect:unverifiable` and omits those three fields. Observe actual state before further input; no replay or rollback occurs.

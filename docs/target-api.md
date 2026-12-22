@@ -19,7 +19,7 @@ can filter structured controls and return just the relevant changes.
 ## First session
 
 Install upstream Cua Driver following its platform instructions. For a source
-checkout with Node 20 or newer, run these commands at the repository root.
+checkout with Node 22.19 or newer, run these commands at the repository root.
 
 ```sh
 npm ci
@@ -139,7 +139,7 @@ creation or tab closure occurs. References expire after every action.
 
 ## Implementation and measurement
 
-The CLI and SDK reuse the session lifecycle and transport in OpenSky.
+The MCP server, CLI and SDK reuse the session lifecycle and transport in OpenSky.
 Persistent macOS sessions and the macOS SDK use stdio MCP by default.
 One-shot CLI commands and other platforms default to CLI. Explicit MCP on
 Windows or Linux requires a daemon socket. The agent owns the session it creates.
@@ -149,6 +149,7 @@ and leaves that client open for its owner.
 
 | Layer | Responsibility |
 | --- | --- |
+| [MCP server](../src/mcp.ts) | Expose structured tools and connection-local handles over stdio. |
 | [Agent](../src/Agent.ts) | Find windows and bind an app or tab. |
 | [Session](../src/Session.ts) | Choose the upstream client, drain pending calls and close owned resources. |
 | [App](../src/App.ts) | Route input to one window and require fresh references after input. |
@@ -165,13 +166,13 @@ original characters. Character counts are a repeatable proxy for context.
 
 ### Next experiments
 
-1. Measure the same tasks with upstream MCP, upstream run_script and OpenSky.
+1. Repeat the live matrix with randomized order and larger windows.
    Hold model, permissions, starting UI, driver version and task checker fixed.
    Track task success, model turns, tokenizer counts, images, driver calls and
    median and p95 elapsed time. Report cold startup separately.
 2. Try upstream run_steps for deterministic action batches and native
    incremental reads for large windows. Keep the exact-token and output tests.
-3. Add browser discovery and consent-aware binding, screenshot output for
+3. Add browser discovery and consent-aware binding, tab screenshots for
    multimodal hosts, and additional input methods as upstream permits.
    Test each public workflow before implementing it.
 

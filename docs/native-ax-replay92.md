@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Stop after an acknowledged but unverified AX edit
 
 OpenSky 0.2.42 selects driver `2947bad8071540f3dc53fa44ec586a6735bb528a` (0.38.0), fixing duplicate background typing on macOS. Qualified SDK source is `303da7c6ac83c103d19aff89e49cc3c61d991f63`; the TypeScript runtime remains byte-identical to 0.2.41. [Structured before/after evidence](native-ax-replay92.json).

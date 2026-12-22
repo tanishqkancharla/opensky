@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 ## Current tested distribution: SDK 0.2.45 / Driver 0.38.0
 
 Driver `096490a1721a4fe693623531f9ba0cf5e20806d0`; qualified SDK `e79e1ebbcc16b4ca3871e4a0a10ec02ed3148dca`. [Exact native calls, evidence and limits](gtk4-entry96.md). Bookworm run40045288833 verifies native paste, timeout/Stop/drain, queued cancellation, rebind, GTK4 keyboard and capture-bound foreground pixel entry, consumed-capture/stale-reference refusals and cleanup with bounded grants. GTK4 semantic entry focus remains unconfirmed/open #76; sandboxed Bookworm Chrome remains unqualified. The persistent-host lifecycle API below is unchanged.

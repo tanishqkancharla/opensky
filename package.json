@@ -1,7 +1,7 @@
 {
   "name": "opensky-cua",
   "version": "0.2.47",
-  "description": "Compact, stateful computer use for agents, powered by upstream Cua Driver",
+  "description": "Token-efficient computer use for agents. A local MCP server, JavaScript REPL and TypeScript SDK built on upstream Cua Driver.",
   "type": "module",
   "bin": {
     "opensky": "./dist/cli.js"
@@ -24,7 +24,7 @@
     "test": "node --import tsx --test --test-timeout=60000 test/*.test.ts",
     "opensky": "node --import tsx src/cli.ts",
     "prepare": "tsc",
-    "test:agent": "node --import tsx --test test/agent*.test.ts test/cli.test.ts test/driver-install.test.ts test/driver-assets.test.ts",
+    "test:agent": "node --import tsx --test test/agent*.test.ts test/cli.test.ts test/driver-install.test.ts test/driver-assets.test.ts test/mcp.test.ts",
     "format": "oxfmt --write src test/agent*.test.ts test/cli.test.ts test/mcp.test.ts",
     "format:check": "oxfmt --check src test/agent*.test.ts test/cli.test.ts test/mcp.test.ts",
     "build:mac": "bash macos/build.sh",
@@ -32,11 +32,15 @@
   },
   "keywords": [
     "computer-use",
+    "mcp",
+    "mcp-server",
+    "desktop-automation",
     "cua-driver",
-    "opensky",
+    "ai-agents",
+    "typescript",
+    "accessibility",
     "repl",
-    "skill",
-    "accessibility"
+    "pi-coding-agent"
   ],
   "license": "MIT",
   "author": "Tanishq Kancharla",

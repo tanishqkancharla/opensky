@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Linux V14 paired measurement
 
 V14 completed **20 matched Linux tasks / 40 arms** with clean final measurement verification: OpenSky passed **18/20 (90%)** and native Computer Use passed **16/20 (80%)**. OpenSky passed **16/16 native-success tasks**; there are no native-only successes in this measurement. The repaired [SDK CI gate](https://github.com/tanishqkancharla/opensky/actions/runs/34784123429) passed **27/27 cases** across three desktops using the exact V14 driver binary. Saved Unicode text, unchanged keyboard maps, and all 27 app cleanups were verified. Earlier failures remain retained: CI 34782011989 failed package setup, and CI 34782566739 exposed six obsolete dialog test assumptions plus one intermittent Unicode truncation. The dialog tests are corrected; the Unicode cause remains unresolved despite six subsequent successful traced attempts (three warm, three CI).

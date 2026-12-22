@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Current macOS SDK validation
 
 The [broader September 14 run](macos-broad-validation-2026-09-14.md) passed 16 of 18 distinct checks: nine standalone Chrome cases and seven native cases. Two native document openings failed before input; both were safely cleaned up and remain failures. This supersedes any impression that the earlier successful smokes establish uniformly reliable opening.

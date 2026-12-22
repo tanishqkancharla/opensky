@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Driver 0.37 qualification for OpenSky 0.2.38
 
 SDK runtime `c185f2600ec8a526ccc6e771a68164191e836076` selects exact driver `fb777b006e0c63d3e060c87ec31be7c580fc6155` (0.37.0). Canonical driver 0.37 history is merged, preserving OpenSky's grants, browser keyboard/clipboard routes, native plaintext paste, uncertain-input completion/drain semantics and stable Mac signing identity. Upstream screenshot-prefetch recovery (`97991403`, injaneity) reuses a verified prefetch or captures once after the AX walk when it is invalid/unavailable. Deterministic PNG owners cover recovery; an exact real Calendar observation publishes capture_id. No whole-task performance gain is inferred.

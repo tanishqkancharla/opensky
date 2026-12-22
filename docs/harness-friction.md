@@ -1,6 +1,8 @@
 # OpenSky harness friction register
 
-Maintained: 2026-09-15. This is the evidence ledger for friction found while comparing OpenSky/Pi with native Computer Use. It records fixes, safety workarounds, and open gaps; it is not a parity claim.
+For the current upstream runtime, see the UP entries at the end. Earlier entries preserve the retired fork’s evidence.
+
+This is the evidence ledger for friction found while comparing OpenSky/Pi with native Computer Use. It records fixes, safety workarounds, and open gaps; it is not a parity claim.
 
 ## How to read this register
 

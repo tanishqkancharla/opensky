@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Linux Unicode typing during application stalls
 
 A reproduced X11 typing failure silently omitted the em dash from

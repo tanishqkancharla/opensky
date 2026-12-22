@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # Linux V15 paired measurement
 
 **OpenSky passed 17/20 tasks (85%); native Computer Use passed 15/20 (75%).** OpenSky passed every native-success task. The final audit verified all 20 matched pairs, 40 distinct scored attempts, 40 distinct reservations, unchanged source/environment/scoring fingerprints, saved outcomes and owned-app/container cleanup. There were no unscored or retried attempts in this full campaign.

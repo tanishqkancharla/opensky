@@ -17,6 +17,10 @@ await app.getAXState()
 
 The old status disappeared and a new one confirmed the submission. The live macOS benchmark took three calls to the JavaScript tool for this task. Each call ran a block of code called a cell.
 
+The same workflow is available through [[src/mcp.ts#createOpenSkyServer]].
+The client holds a handle, calls `click` and `observe`, and reads the diff
+from `structuredContent.state`. The following trace uses the REPL.
+
 ## Follow the interaction
 
 - [Bind the window](01-bind.md) — See how a variable survives between calls and which window it controls.

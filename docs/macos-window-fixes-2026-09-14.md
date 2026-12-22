@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # macOS active-window fixes — September 14, 2026
 
 OpenSky now prefers the exact accessibility-focused native window over stacking

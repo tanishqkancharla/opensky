@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # OpenSky 0.2.44 Mac maintenance
 
 OpenSky 0.2.44 selects driver `13505413d11c40cc91092df5c0bcb7e2cfc3e289`, porting two upstream Mac changes while preserving local ownership and typing safeguards. Qualified SDK source is `6443595604624c73cb5b395a8e89fda0f9db5aca`. The canonical component release remains 0.38.0; these are selected post-release commits. [Structured evidence](upstream-mac-maintenance94.json).

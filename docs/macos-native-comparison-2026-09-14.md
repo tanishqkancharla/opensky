@@ -1,3 +1,5 @@
+> **Historical report.** For the current upstream runtime, see the [OpenSky guides](README.md).
+
 # macOS native Computer Use comparison — 2026-09-14
 
 Native Computer Use completed both editing workflows associated with the two
